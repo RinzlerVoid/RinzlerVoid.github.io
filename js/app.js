@@ -106,7 +106,7 @@
     if (!catalog[lang]) lang = "es";
     currentLang = lang;
     document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
-    const d = catalog[lang] || catalog.es || {};
+    const d = Object.assign({}, catalog.es || {}, catalog.en || {}, catalog[lang] || {});
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
