@@ -278,13 +278,14 @@
     if (document.querySelector(".nx-support-widget")) return;
     const widget = document.createElement("aside");
     widget.className = "nx-support-widget";
+    const supportGlyph = '<svg class="nx-support-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.25l2.1 4.65L18.75 11l-4.65 2.1L12 17.75l-2.1-4.65L5.25 11l4.65-2.1L12 4.25Z"/><path d="M17.2 6.8h2.05M4.75 17.25h2.05M17.9 17.15l1.45 1.45M4.65 4.6l1.45 1.45"/></svg>';
     widget.innerHTML = `
       <div class="nx-support-backdrop" data-support-close></div>
       <section class="nx-support-panel" id="nx-support-dialog" role="dialog" aria-modal="true" aria-labelledby="nx-support-title" aria-hidden="true" inert>
         <div class="nx-support-glow"></div>
         <div class="nx-support-head">
           <div class="nx-support-brand">
-            <div class="nx-support-orb"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM21 13h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2zM16 20c0 2-2 2-4 2"/></svg></div>
+            <div class="nx-support-orb">${supportGlyph}</div>
             <div><span class="nx-support-eyebrow">NEKRONEX // SUPPORT</span><strong id="nx-support-title" data-support-ui="support"></strong><small data-support-ui="channel"></small></div>
           </div>
           <button class="nx-support-close" type="button" aria-label="Close" data-support-close>×</button>
@@ -299,7 +300,7 @@
             <button type="button" class="nx-support-category" data-category="otro">＋ <span data-support-ui="other"></span></button>
             <button type="button" class="nx-support-category" data-category="urban">◈ <span data-support-ui="urban"></span></button>
             <button type="button" class="nx-support-category" data-category="mellis">◇ <span data-support-ui="mellis"></span></button>
-            <button type="button" class="nx-support-category nx-support-category-launcher" data-category="launcher"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM21 13h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2zM16 20c0 2-2 2-4 2"/></svg><span data-support-ui="launcher"></span></button>
+            <button type="button" class="nx-support-category nx-support-category-launcher" data-category="launcher">${supportGlyph}<span data-support-ui="launcher"></span></button>
           </div>
           <input type="hidden" name="category" value="tecnico">
           <div class="nx-support-section-title"><span>02</span><span data-support-ui="templates"></span></div>
@@ -314,7 +315,7 @@
           <div class="nx-support-actions"><button type="button" class="nx-support-secondary" data-support-close></button><button type="submit" class="nx-support-primary"><span data-support-ui="email_action"></span><span>↗</span></button></div>
         </form>
       </section>
-      <button class="nx-support-launcher" type="button" aria-label="Open support" aria-expanded="false" aria-controls="nx-support-dialog"><span class="nx-support-launcher-ring"></span><span class="nx-support-launcher-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM21 13h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2zM16 20c0 2-2 2-4 2"/></svg></span><span class="nx-support-launcher-label" data-support-ui="support"></span></button>`;
+      <button class="nx-support-launcher" type="button" aria-label="Open support" aria-expanded="false" aria-controls="nx-support-dialog"><span class="nx-support-launcher-ring"></span><span class="nx-support-launcher-icon">${supportGlyph}</span><span class="nx-support-launcher-label" data-support-ui="support"></span></button>`;
     document.body.appendChild(widget);
 
     const panel = widget.querySelector(".nx-support-panel");
