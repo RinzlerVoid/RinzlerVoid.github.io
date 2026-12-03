@@ -85,7 +85,7 @@
     ]
   };
 
-  let currentLang = localStorage.getItem(LANG_KEY) || localStorage.getItem("nyvex-language") || "es";
+  let currentLang = storage.get(LANG_KEY) || storage.get("nyvex-language") || "es";
   if (!uiText[currentLang] || !(window.translations && window.translations[currentLang])) currentLang = "es";
 
   function dict() {
@@ -115,6 +115,14 @@
       if (el.hasAttribute("data-i18n-html")) el.innerHTML = value;
       else el.textContent = value;
     });
+
+    // Localized metadata and accessible labels (including legal documents).
+    for (const attribute of ["content", "aria-label"]) {
+      document.querySelectorAll(`[data-i18n-${attribute}]`).forEach((el) => {
+        const key = el.getAttribute(`data-i18n-${attribute}`);
+        if (key && d[key] != null) el.setAttribute(attribute, String(d[key]));
+      });
+    }
 
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
       const key = el.getAttribute("data-i18n-placeholder");
@@ -444,13 +452,14 @@ return;
     banner.querySelector("[data-i18n='cookie_description']")?.replaceChildren(document.createTextNode(copy.description));
     banner.querySelector("[data-i18n='cookie_reject']")?.replaceChildren(document.createTextNode(copy.reject));
     banner.querySelector("[data-i18n='cookie_accept']")?.replaceChildren(document.createTextNode(copy.accept));
+    banner.querySelector("[data-i18n='nx_cookie_more']")?.replaceChildren(document.createTextNode(d.nx_cookie_more || "Más información"));
   }
 
   function setupCookies() {
     if (storage.get(COOKIE_KEY)) return;
     const banner = document.createElement("aside");
     banner.className = "nx-cookie-banner";
-    banner.innerHTML = `<div><span class="nx-cookie-icon">◌</span><div><strong data-i18n="cookie_title">Privacidad y almacenamiento local</strong><p data-i18n="cookie_description">Usamos almacenamiento local para recordar idioma y preferencias.</p></div></div><div><button class="nx-cookie-secondary" data-cookie-reject data-i18n="cookie_reject">Rechazar</button><button class="nx-cookie-primary" data-cookie-accept data-i18n="cookie_accept">Aceptar</button></div>`;
+    banner.innerHTML = `<div><span class="nx-cookie-icon">◌</span><div><strong data-i18n="cookie_title">Privacidad y almacenamiento local</strong><p data-i18n="cookie_description">Usamos almacenamiento local para recordar idioma y preferencias.</p><a href="/legal/cookies/" data-i18n="nx_cookie_more" style="color:var(--cyan);text-decoration:underline">Más información</a></div></div><div><button class="nx-cookie-secondary" data-cookie-reject data-i18n="cookie_reject">Rechazar</button><button class="nx-cookie-primary" data-cookie-accept data-i18n="cookie_accept">Aceptar</button></div>`;
     document.body.appendChild(banner);
     renderCookieLanguage();
     const close = (choice) => { storage.set(COOKIE_KEY, choice); banner.remove(); };
