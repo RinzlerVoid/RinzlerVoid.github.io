@@ -271,22 +271,8 @@
     });
   }
 
-  function setupSmoothAnchors() {
-    document.querySelectorAll('a[href^="#"]').forEach((link) => {
-      link.addEventListener("click", (event) => {
-        const selector = link.getAttribute("href");
-        if (!selector || selector === "#") return;
-        const target = document.querySelector(selector);
-        if (!target) return;
-        event.preventDefault();
-        target.scrollIntoView({
-          behavior: "auto",
-          block: "start"
-        });
-
-});
-    });
-  }
+  // Native hash navigation preserves deep links, history and browser accessibility.
+  function setupSmoothAnchors() { /* CSS handles scroll positioning. */ }
 
   function createSupportWidget() {
     if (document.querySelector(".nx-support-widget")) return;
@@ -468,6 +454,7 @@ return;
   }
 
   function boot() {
+    if (window.__nxAuthFeedbackActive) return;
     // Run each essential step in isolation so one failing
     // module (say, the cookie panel or support widget) can never block
     // translatePage() from running — that's what was leaving the

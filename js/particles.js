@@ -4,7 +4,7 @@
 (() => {
   "use strict";
   const motionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-  if (motionQuery?.matches) return;
+  if (window.__nxAuthFeedbackActive) return;
 
   const canvas = document.createElement("canvas");
   canvas.className = "nx-particle-field";
@@ -42,21 +42,21 @@
   function resize() {
     width = window.innerWidth;
     height = window.innerHeight;
-    scale = Math.min(window.devicePixelRatio || 1, 1.25);
+    scale = Math.min(window.devicePixelRatio || 1, mobile() ? 1 : 1.25);
     canvas.width = Math.floor(width * scale);
     canvas.height = Math.floor(height * scale);
     canvas.style.width = width + "px";
     canvas.style.height = "100vh";
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     const target = mobile()
-      ? Math.min(26, Math.max(17, Math.floor(width * height / 33000)))
-      : Math.min(46, Math.max(28, Math.floor(width * height / 30000)));
+      ? Math.min(23, Math.max(12, Math.floor(width * height / 34000)))
+      : Math.min(48, Math.max(22, Math.floor(width * height / 33000)));
     points = Array.from({ length: target }, makePoint);
   }
 
   function draw(time) {
     raf = 0;
-    if (document.hidden) return;
+    if (document.hidden || motionQuery?.matches) return;
     ctx.clearRect(0, 0, width, height);
     const maxDistance = mobile() ? 92 : 132;
     const maxDistanceSq = maxDistance * maxDistance;
@@ -106,7 +106,7 @@
   }
 
   function start() {
-    if (!raf && !timer && !document.hidden) {
+    if (!raf && !timer && !document.hidden && !motionQuery?.matches) {
       raf = requestAnimationFrame(draw);
     }
   }
@@ -117,14 +117,13 @@
     timer = 0;
   }
 
-  resize();
-  start();
+  if (motionQuery?.matches) canvas.remove();
+  else { resize(); start(); }
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => {
       stop();
-      resize();
-      start();
+      if (!motionQuery?.matches) { resize(); start(); }
     }, 160);
   }, { passive: true });
   document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
@@ -132,6 +131,10 @@
     if (event.matches) {
       stop();
       canvas.remove();
+    } else {
+      if (!canvas.isConnected) document.body.prepend(canvas);
+      resize();
+      start();
     }
   });
 })();
