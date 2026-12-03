@@ -146,7 +146,7 @@
     storage.set(LANG_KEY, lang);
     storage.set("nyvex-language", lang);
     window.dispatchEvent(new CustomEvent("nekronex:language", { detail: { lang } }));
-    try { renderSupportLanguage(); } catch {}
+    try { document.querySelector(".nx-support-widget")?._render?.(); } catch {}
     try { renderCookieLanguage(); } catch {}
   }
   function setupLanguage() {
@@ -280,40 +280,41 @@
     widget.className = "nx-support-widget";
     widget.innerHTML = `
       <div class="nx-support-backdrop" data-support-close></div>
-      <section class="nx-support-panel" aria-label="NekroNex Support" aria-hidden="true">
+      <section class="nx-support-panel" id="nx-support-dialog" role="dialog" aria-modal="true" aria-labelledby="nx-support-title" aria-hidden="true" inert>
         <div class="nx-support-glow"></div>
         <div class="nx-support-head">
           <div class="nx-support-brand">
-            <div class="nx-support-orb">✦</div>
-            <div><span class="nx-support-eyebrow">NEKRONEX // SUPPORT</span><strong data-support-ui="support"></strong><small data-support-ui="response"></small></div>
+            <div class="nx-support-orb"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM21 13h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2zM16 20c0 2-2 2-4 2"/></svg></div>
+            <div><span class="nx-support-eyebrow">NEKRONEX // SUPPORT</span><strong id="nx-support-title" data-support-ui="support"></strong><small data-support-ui="channel"></small></div>
           </div>
           <button class="nx-support-close" type="button" aria-label="Close" data-support-close>×</button>
         </div>
-        <div class="nx-support-status"><i></i><span>ONLINE</span><span>•</span><span>SECURE CHANNEL</span></div>
+        <div class="nx-support-status"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-support-ui="delivery"></span></div>
         <form class="nx-support-form" novalidate>
-          <div class="nx-support-section-title"><span>01</span><span data-support-ui="category"></span></div>
-          <div class="nx-support-categories">
+          <div class="nx-support-section-title"><span>01</span><span id="nx-support-category-title" data-support-ui="category"></span></div>
+          <div class="nx-support-categories" role="group" aria-labelledby="nx-support-category-title">
             <button type="button" class="nx-support-category active" data-category="tecnico">🛠️ <span data-support-ui="technical"></span></button>
             <button type="button" class="nx-support-category" data-category="bug">◈ <span data-support-ui="bug"></span></button>
             <button type="button" class="nx-support-category" data-category="general">✦ <span data-support-ui="general"></span></button>
             <button type="button" class="nx-support-category" data-category="otro">＋ <span data-support-ui="other"></span></button>
             <button type="button" class="nx-support-category" data-category="urban">◈ <span data-support-ui="urban"></span></button>
             <button type="button" class="nx-support-category" data-category="mellis">◇ <span data-support-ui="mellis"></span></button>
+            <button type="button" class="nx-support-category nx-support-category-launcher" data-category="launcher"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM21 13h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2zM16 20c0 2-2 2-4 2"/></svg><span data-support-ui="launcher"></span></button>
           </div>
           <input type="hidden" name="category" value="tecnico">
           <div class="nx-support-section-title"><span>02</span><span data-support-ui="templates"></span></div>
           <div class="nx-support-templates"></div>
-          <div class="nx-support-fields">
+          <div class="nx-support-section-title"><span>03</span><span data-support-ui="details"></span></div><div class="nx-support-fields">
             <label><span data-support-ui="name"></span><input name="name" autocomplete="name" required></label>
             <label><span data-support-ui="email"></span><input type="email" name="email" autocomplete="email" required></label>
             <label class="wide"><span data-support-ui="subject"></span><input name="subject" required></label>
             <label class="wide"><span data-support-ui="message"></span><textarea name="message" rows="5" required></textarea></label>
           </div>
-          <p class="nx-support-status-msg" data-support-status hidden></p>
-          <div class="nx-support-actions"><button type="button" class="nx-support-secondary" data-support-close></button><button type="submit" class="nx-support-primary"><span data-support-ui="send"></span><span>↗</span></button></div>
+          <p class="nx-support-privacy-note" data-support-ui="privacy"></p><a class="nx-support-privacy-link" href="/legal/privacy/" data-i18n="privacy"></a><p class="nx-support-status-msg" role="status" aria-live="polite" data-support-status hidden></p>
+          <div class="nx-support-actions"><button type="button" class="nx-support-secondary" data-support-close></button><button type="submit" class="nx-support-primary"><span data-support-ui="email_action"></span><span>↗</span></button></div>
         </form>
       </section>
-      <button class="nx-support-launcher" type="button" aria-label="Open support" aria-expanded="false"><span class="nx-support-launcher-ring"></span><span class="nx-support-launcher-icon">✦</span><span class="nx-support-launcher-label">SUPPORT</span></button>`;
+      <button class="nx-support-launcher" type="button" aria-label="Open support" aria-expanded="false" aria-controls="nx-support-dialog"><span class="nx-support-launcher-ring"></span><span class="nx-support-launcher-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM21 13h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2zM16 20c0 2-2 2-4 2"/></svg></span><span class="nx-support-launcher-label" data-support-ui="support"></span></button>`;
     document.body.appendChild(widget);
 
     const panel = widget.querySelector(".nx-support-panel");
@@ -323,20 +324,41 @@
     const categoryInput = form.querySelector('[name="category"]');
     const templatesBox = widget.querySelector(".nx-support-templates");
 
+    let previousFocus = null;
+    const inerted = new Set();
     function setOpen(open) {
+      if (open === widget.classList.contains("is-open")) return;
+      if (open) previousFocus = document.activeElement;
       widget.classList.toggle("is-open", open);
+      panel.inert = !open;
       panel.setAttribute("aria-hidden", String(!open));
       launcher.setAttribute("aria-expanded", String(open));
       document.body.classList.toggle("nx-support-open", open);
-
-if (open) {
-
-        form.querySelector('[name="name"]')?.focus();
+      if (open) {
+        for (const el of document.body.children) {
+          if (el !== widget && !el.inert && !["SCRIPT", "STYLE", "LINK"].includes(el.tagName)) { el.inert = true; inerted.add(el); }
+        }
+        launcher.inert = true;
+        panel.scrollTop = 0;
+        panel.querySelector(".nx-support-close").focus({preventScroll:true});
+      } else {
+        for (const el of inerted) el.inert = false;
+        inerted.clear(); launcher.inert = false;
+        (previousFocus?.isConnected && previousFocus !== document.body ? previousFocus : launcher).focus({preventScroll:true});
       }
     }
-
-    launcher.addEventListener("click", () => setOpen(!widget.classList.contains("is-open")));
+    launcher.addEventListener("click", () => setOpen(true));
+    document.querySelectorAll("[data-open-support]").forEach(el => el.addEventListener("click", () => setOpen(true)));
     widget.querySelectorAll("[data-support-close]").forEach((el) => el.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", event => {
+      if (!widget.classList.contains("is-open")) return;
+      if (event.key === "Escape") { event.preventDefault(); setOpen(false); return; }
+      if (event.key !== "Tab") return;
+      const items = [...panel.querySelectorAll('button:not([disabled]), a[href], input:not([type="hidden"]), textarea')].filter(el => el.getClientRects().length);
+      const first = items[0], last = items.at(-1);
+      if (event.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {event.preventDefault(); last?.focus();}
+      else if (!event.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) {event.preventDefault(); first?.focus();}
+    });
 
     widget.querySelectorAll(".nx-support-category").forEach((button) => {
       button.addEventListener("click", () => {
@@ -346,7 +368,7 @@ if (open) {
         const subject = form.querySelector('[name="subject"]');
         if (subject && !subject.value && (categoryInput.value === "urban" || categoryInput.value === "mellis")) {
           const title = categoryInput.value === "urban" ? "Urban Studio" : "Melli’s Store";
-          subject.value = `Consulta sobre ${title}`;
+          subject.value = `${getTranslationCatalog()[currentLang]?.nx_sp_contact_about || "Consulta sobre"} ${title}`;
         }
         renderSupportLanguage();
       });
@@ -356,10 +378,11 @@ if (open) {
       event.preventDefault();
       const copy = uiText[currentLang] || uiText.es;
       const data = new FormData(form);
-      if (!data.get("name") || !data.get("email") || !data.get("subject") || !data.get("message")) {
+      if (!form.checkValidity() || ["name","email","subject","message"].some(key => !String(data.get(key) || "").trim())) {
         status.hidden = false;
         status.className = "nx-support-status-msg error";
-        status.textContent = copy.missing;
+        status.textContent = getTranslationCatalog()[currentLang]?.nx_sp_invalid || copy.missing;
+        form.reportValidity();
 
 return;
       }
@@ -368,7 +391,7 @@ return;
       status.textContent = copy.sent;
 
       const subject = encodeURIComponent(`[NEKRONEX Support] ${data.get("subject")}`);
-      const body = encodeURIComponent(`Nombre: ${data.get("name")}\nEmail: ${data.get("email")}\nCategoría: ${data.get("category")}\n\n${data.get("message")}`);
+      const body = encodeURIComponent(`${copy.name}: ${data.get("name")}\n${copy.email}: ${data.get("email")}\n${copy.category}: ${data.get("category")}\n\n${data.get("message")}`);
       window.location.href = `mailto:nekronex.support@gmail.com?subject=${subject}&body=${body}`;
     });
 
@@ -377,9 +400,13 @@ return;
 
     function renderSupportLanguage() {
       const copy = uiText[currentLang] || uiText.es;
+      const extra = getTranslationCatalog()[currentLang] || {};
+      launcher.setAttribute("aria-label", copy.support);
+      panel.querySelector(".nx-support-close").setAttribute("aria-label", copy.back);
+      widget.querySelectorAll(".nx-support-category").forEach(b => b.setAttribute("aria-pressed", String(b.classList.contains("active"))));
       widget.querySelectorAll("[data-support-ui]").forEach((el) => {
         const key = el.getAttribute("data-support-ui");
-        el.textContent = copy[key] || key;
+        el.textContent = extra["nx_sp_" + key] || copy[key] || key;
       });
       widget.querySelectorAll("input, textarea").forEach((el) => {
         const key = el.name === "name" ? "placeholderName" : el.name === "email" ? "placeholderEmail" : el.name === "subject" ? "placeholderSubject" : el.name === "message" ? "placeholderMessage" : "";
@@ -388,7 +415,8 @@ return;
       widget.querySelector(".nx-support-secondary").textContent = copy.back;
       templatesBox.innerHTML = "";
       const chosenPartnerTemplates = (partnerSupportTemplates[currentLang] || partnerSupportTemplates.es)[categoryInput.value];
-      (chosenPartnerTemplates || templates[currentLang] || templates.es).forEach((value) => {
+      const launcherTemplates = categoryInput.value === "launcher" ? ["launcher_template","launcher_account","launcher_game","launcher_mods"].map(key => extra["nx_sp_"+key]) : null;
+      (launcherTemplates || chosenPartnerTemplates || templates[currentLang] || templates.es).forEach((value) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "nx-support-template";
@@ -415,8 +443,8 @@ return;
         const subject = form.querySelector('[name="subject"]');
         const message = form.querySelector('[name="message"]');
         const title = partnerParam === "urban" ? "Urban Studio" : "Melli’s Store";
-        if (subject) subject.value = `Consulta sobre ${title}`;
-        if (message) message.value = `Hola, quisiera consultar sobre el catálogo de ${title}.\n\nReferencia o categoría de interés:`;
+        if (subject) subject.value = `${getTranslationCatalog()[currentLang]?.nx_sp_contact_about || "Consulta sobre"} ${title}`;
+        if (message) message.value = (getTranslationCatalog()[currentLang]?.nx_sp_partner_message || "Hola, quisiera consultar sobre el catálogo de {product}.").replace("{product}", title);
         renderSupportLanguage();
         setOpen(true);
       }
@@ -465,8 +493,8 @@ return;
     safe("mobile", setupMobile);
     safe("faq", setupFaq);
     safe("smooth-anchors", setupSmoothAnchors);
-    safe("support-widget", createSupportWidget);
     safe("cookies", setupCookies);
+    safe("support-widget", createSupportWidget);
     safe("translate", () => translatePage(currentLang));
     setTimeout(() => safe("translate-retry", () => translatePage(currentLang)), 0);
     window.dispatchEvent(new CustomEvent("nekronex:ready"));
