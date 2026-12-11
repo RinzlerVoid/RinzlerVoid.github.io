@@ -482,6 +482,23 @@ return;
     banner.querySelector("[data-cookie-accept]").addEventListener("click", () => close("all"));
   }
 
+  // Only small compositor-friendly lights move. No canvas, pointer or scroll loop.
+  function setupPortalLights() {
+    const portal = document.querySelector("[data-prism-portal]");
+    if (!portal || !("IntersectionObserver" in window) || !window.matchMedia) return;
+    if (navigator.connection?.saveData) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = false;
+    const sync = () => portal.classList.toggle("prism-portal-live", inView && !document.hidden && !preference.matches);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting && entry.intersectionRatio >= 0.14;
+      sync();
+    }, { threshold: [0, 0.14] });
+    observer.observe(portal);
+    document.addEventListener("visibilitychange", sync);
+    preference.addEventListener?.("change", sync);
+  }
+
   function boot() {
     if (window.__nxAuthFeedbackActive) return;
     // Run each essential step in isolation so one failing
@@ -493,6 +510,7 @@ return;
     safe("nav-menus", setupNavMenus);
     safe("mobile", setupMobile);
     safe("faq", setupFaq);
+    safe("portal-lights", setupPortalLights);
     safe("smooth-anchors", setupSmoothAnchors);
     safe("cookies", setupCookies);
     safe("support-widget", createSupportWidget);

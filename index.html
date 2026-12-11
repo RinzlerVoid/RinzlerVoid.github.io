@@ -15,8 +15,9 @@
 <link href="/assets/brand/apple-touch-icon.png" rel="apple-touch-icon">
 <link href="/site.webmanifest" rel="manifest">
 <link href="https://nekronex.com/" rel="canonical"><link href="/css/refresh.css?v=1.0" rel="stylesheet"><script src="/js/auth-feedback.js?v=4"></script><link rel="stylesheet" href="/css/atlas.css?v=3.0">
+<link rel="stylesheet" href="/css/sections.css?v=1">
 </head>
-<body class="atlas-site nx-home"><a class="atlas-skip" href="#main-content" data-i18n="atlas_skip">Saltar al contenido</a>
+<body class="atlas-site nx-home" data-prism="home"><a class="atlas-skip" href="#main-content" data-i18n="atlas_skip">Saltar al contenido</a>
 <header class="site-header">
 <div class="container navbar">
 <a aria-label="NEKRONEX Home" class="brand" href="/"><img alt="" width="32" height="32" src="/assets/brand/favicon-32.png">NEKRONEX</a>
@@ -38,14 +39,12 @@
 <div class="mobile-menu" id="mobile-menu"><a data-i18n="home" href="/">Inicio</a><a data-i18n="products" href="/#products">Productos</a><a data-i18n="fivem" href="/#fivem">FiveM</a><a data-i18n="urban" href="/partners/urban-studio/">Urban Studio</a><a data-i18n="mellis" href="/partners/mellis-store/">Melli’s Store</a><a data-i18n="documentation" href="/documentation/">Documentación</a><a data-i18n="quick" href="/documentation/#quick-start">Guía rápida</a><a data-i18n="support" href="/support/">Soporte</a><a data-i18n="premium" href="/premium/">Premium</a><a data-i18n="nx_legal_center_h0" href="/legal/">Centro legal</a><a data-i18n="privacy" href="/legal/privacy/">Política de privacidad</a><a data-i18n="terms" href="/legal/terms/">Términos de servicio</a><a data-i18n="nx_legal_community_h0" href="/legal/community/">Normas de la comunidad</a><a data-i18n="nx_legal_data_rights_h0" href="/legal/data-rights/">Derechos y solicitudes de privacidad</a></div>
 </header>
 <main id="main-content" tabindex="-1">
-<section aria-labelledby="hero-title" class="hero hero-signature">
+<section aria-labelledby="hero-title" class="hero hero-signature" data-prism-portal="">
 <picture class="rift-hero-art" aria-hidden="true">
  <source media="(max-width:620px)" srcset="/assets/brand/rift-mobile.webp" type="image/webp">
- <img src="/assets/brand/rift-desktop.webp" alt="" width="1056" height="792" fetchpriority="high" decoding="async">
+ <img src="/assets/brand/rift-desktop.webp" alt="" width="1056" height="792" fetchpriority="high" decoding="async" srcset="/assets/brand/rift-compact.webp 780w, /assets/brand/rift-desktop.webp 1056w" sizes="(min-width: 1650px) 1056px, (min-width: 1000px) 840px, 100vw">
 </picture>
-<div class="container hero-center">
-<figure class="atlas-showcase rift-emblem">
-  <img src="/assets/brand/atlas-emblem.webp" width="352" height="352" alt="" decoding="async"></figure>
+<div class="prism-portal-lights" aria-hidden="true"><span class="prism-spark prism-spark-west"></span><span class="prism-spark prism-spark-east"></span></div><div class="container hero-center">
 <div class="hero-copy atlas-arrival">
 <span class="eyebrow hero-eyebrow" data-i18n="hero_label">LA NUEVA GENERACIÓN DE HERRAMIENTAS PARA DISCORD</span>
 <h1 class="brand-hero-title" data-title="NEKRONEX" id="hero-title">NEKRONEX</h1>
@@ -102,7 +101,7 @@
 </div>
 </div>
 </section>
-<section class="section section-control">
+<section class="section section-control" id="prism-flow">
 <div class="container ecosystem">
 <div class="ecosystem-panel reveal">
 <span class="kicker" data-i18n="workflow_label">CÓMO FUNCIONA</span>
@@ -116,11 +115,11 @@
 </div>
 <a class="button button-secondary" data-i18n="documentation" href="/documentation/">Explorar documentación</a>
 </div>
-<div class="ecosystem-panel visual-panel reveal">
-<div class="visual-caption"><span>NYVEX SYSTEMS</span><strong data-i18n="dashboard_central">CONTROL CENTRAL</strong></div>
-<img alt="Emblema de NYVEX Dashboard" decoding="async" loading="lazy" src="/assets/products/branding/dashboard-avatar.webp">
-</div>
-</div>
+<div class="ecosystem-panel prism-dashboard-frame">
+ <div class="prism-dashboard-head"><img src="/assets/products/branding/dashboard-avatar.webp" alt="" width="52" height="52" decoding="async" loading="lazy"><div><span>NYVEX SYSTEMS</span><strong>NYVEX Dashboard</strong></div></div>
+ <img class="prism-dashboard-banner" src="/assets/products/branding/dashboard-banner.webp" alt="" width="680" height="240" decoding="async" loading="lazy">
+ <div class="prism-dashboard-foot"><p data-i18n="metric_dashboard">Un punto para administrar el ecosistema.</p><a class="button button-secondary" data-i18n="open_dashboard" href="https://dashboard.nekronex.com/">Abrir Dashboard</a></div>
+</div></div>
 </section>
 <section class="section section-intro" id="ecosystem">
 <div class="container">
@@ -208,7 +207,7 @@
 </div>
 </div>
 </section>
-<section class="section faq-section">
+<section class="section faq-section" id="preguntas">
 <div class="container">
 <div class="heading reveal"><span class="kicker" data-i18n="faq_label">PREGUNTAS FRECUENTES</span><h2 data-i18n="faq_title">Respuestas antes de empezar.</h2></div>
 <div class="faq">
@@ -239,7 +238,7 @@
 </div>
 <div class="container footer-bottom"><span data-i18n="rights">© 2026 NEKRONEX</span><span data-i18n="creator">Un proyecto independiente de RinzlerVoid.</span><a aria-label="Sobre RinzlerVoid" class="rinzler-profile-link" href="/rinzlervoid/">Sobre RinzlerVoid</a></div>
 </footer>
-<script src="/js/translations.js?v=39.0"></script><script src="/js/legal-translations.js?v=1.0"></script>
-<script src="/js/app.js?v=39.0"></script>
+<script src="/js/translations.js?v=40.0"></script><script src="/js/legal-translations.js?v=1.0"></script>
+<script src="/js/app.js?v=40.0"></script>
 </body>
 </html>
