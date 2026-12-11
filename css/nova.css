@@ -243,3 +243,23 @@
 @supports (background-clip:text){
  @media(forced-colors:none){.nova-launcher-lockup strong{background-image:linear-gradient(105deg,#fff 14%,#ecd7ff 52%,#c285ff);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}}
 }
+
+/* Product documentation: reuse the original, lightweight WebP artwork. */
+.atlas-site.nx-docs .nova-doc-hero>.nova-doc-composition{
+ display:grid;align-items:center;gap:clamp(1.4rem,5vw,5rem);
+ grid-template-columns:minmax(0,1fr) minmax(0,.94fr);
+}
+.nova-doc-copy{min-width:0}
+.atlas-site.nx-docs .nova-doc-copy .product-title{
+ max-width:100%;font-size:clamp(1.9rem,4.1vw,4.25rem);overflow-wrap:anywhere;text-wrap:balance;
+}
+.nova-doc-cover{
+ width:100%;max-width:43rem;min-width:0;justify-self:end;overflow:hidden;
+ border:1px solid var(--chroma-edge,#454b62);border-radius:clamp(.85rem,1.4vw,1.35rem);
+ background:#040405;box-shadow:0 .8rem 2.5rem #0005;
+}
+.nova-doc-cover img{display:block;width:100%;height:auto}
+@media(max-width:900px){
+ .atlas-site.nx-docs .nova-doc-hero>.nova-doc-composition{grid-template-columns:minmax(0,1fr);gap:1.4rem}
+ .nova-doc-cover{justify-self:start}
+}
