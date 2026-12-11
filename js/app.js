@@ -497,7 +497,6 @@ return;
     safe("cookies", setupCookies);
     safe("support-widget", createSupportWidget);
     safe("translate", () => translatePage(currentLang));
-    setTimeout(() => safe("translate-retry", () => translatePage(currentLang)), 0);
     window.dispatchEvent(new CustomEvent("nekronex:ready"));
   }
 
