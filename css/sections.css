@@ -237,3 +237,122 @@
 .atlas-site.nx-product .product-hero .hero-actions>a.button-primary:hover{
  background:color-mix(in srgb,var(--prism) 76%,white)!important
 }
+
+/* Chroma: retain the dark base and match each accent to its original mark. */
+.atlas-site{
+ --chroma:#6757ff;--chroma-text:#a49aff;--chroma-ink:#0c0918;
+ --chroma-panel:#110d20;--chroma-edge:#5845ab;
+ --prism:var(--chroma-text);--prism-ink:var(--chroma-ink);--prism-panel:var(--chroma-panel);--prism-edge:var(--chroma-edge);
+}
+.atlas-site[data-prism="docs"],.atlas-site[data-prism="support"]{--chroma:#05bafd;--chroma-text:#28cdff;--chroma-ink:#07101b;--chroma-panel:#0b1624;--chroma-edge:#237199}
+.atlas-site[data-prism="legal"],.atlas-site[data-prism="profile"]{--chroma:#675bff;--chroma-text:#aa9aff;--chroma-ink:#0a0c19;--chroma-panel:#111429;--chroma-edge:#6355a2}
+.atlas-site[data-prism="premium"]{--chroma:#ffa623;--chroma-text:#ffbd48;--chroma-ink:#160d08;--chroma-panel:#1e130e;--chroma-edge:#916124}
+.atlas-site[data-prism="partners"]{--chroma:#fc5437;--chroma-text:#ff774d;--chroma-ink:#170b0b;--chroma-panel:#211110;--chroma-edge:#aa4939}
+.atlas-site[data-system="nexora"],.atlas-site.nx-home .product-card.accent-nexora{--chroma:#ffb717;--chroma-text:#ffc13b;--chroma-ink:#160e05;--chroma-panel:#1a1108;--chroma-edge:#90631f}
+.atlas-site[data-system="nyvex"],.atlas-site.nx-home .product-card.accent-nyvex{--chroma:#ae4cff;--chroma-text:#c477ff;--chroma-ink:#13091e;--chroma-panel:#150c21;--chroma-edge:#7c36ad}
+.atlas-site[data-system="kryvex"],.atlas-site.nx-home .product-card.accent-kryvex{--chroma:#08d75c;--chroma-text:#27e66d;--chroma-ink:#07160d;--chroma-panel:#0a1a10;--chroma-edge:#188744}
+.atlas-site[data-system="veltrix"],.atlas-site.nx-home .product-card.accent-veltrix{--chroma:#ff2e23;--chroma-text:#ff5147;--chroma-ink:#160809;--chroma-panel:#1b0a0a;--chroma-edge:#a9372a}
+.atlas-site[data-system="dashboard"],.atlas-site.nx-home .product-card.accent-dashboard{--chroma:#2d78ff;--chroma-text:#58a1ff;--chroma-ink:#091127;--chroma-panel:#0b1429;--chroma-edge:#345ea6}
+.atlas-site[data-system="synvex"],.atlas-site.nx-home .product-card.accent-synvex{--chroma:#00bde9;--chroma-text:#15d3f8;--chroma-ink:#07131c;--chroma-panel:#0a1721;--chroma-edge:#167e9c}
+.atlas-site[data-system],.atlas-site:is([data-prism="docs"],[data-prism="support"],[data-prism="legal"],[data-prism="profile"],[data-prism="premium"],[data-prism="partners"]){
+ --prism:var(--chroma-text);--prism-ink:var(--chroma-ink);--prism-panel:var(--chroma-panel);--prism-edge:var(--chroma-edge);
+}
+.atlas-site.atlas-site{
+ background:#090812;color:#eeebf6;--prism-copy:#d1cedf;--atlas-gold:#ffb843
+}
+.atlas-site .site-header,.atlas-site .site-footer{background:#0b0914;border-color:#33274b}
+.atlas-site .site-header::after{background:linear-gradient(90deg,#4c5cff,#156af9 28%,#8524e2 63%,#ff3b36)}
+.atlas-site.nx-home .hero.hero-signature::after{
+ background:linear-gradient(0deg,#090715 0%,#090715ef 19%,#0907158c 46%,#09071540 100%),
+ radial-gradient(ellipse 47% 53% at 50% 53%,#0c0a23cb 0%,#0c0a2335 67%,transparent 94%);
+}
+.atlas-site.nx-home :is(.section-products,.section-control){background:#090812}
+.atlas-site.nx-home .section-intro{background:#0f0b1a}
+.atlas-site :is(.product-hero,.partner-hero,.nx-sp-hero,.premium-catalog-head){
+ background:radial-gradient(ellipse at 80% 12%,color-mix(in srgb,var(--chroma) 17%,var(--chroma-ink)),transparent 48%),linear-gradient(120deg,#0a0814,var(--chroma-ink))!important;
+}
+.atlas-site.nx-home .product-card{
+ --product-accent:var(--chroma);--product-ink:var(--chroma-panel);
+ background:var(--chroma-panel);border-color:var(--chroma-edge)
+}
+.atlas-site.nx-home .product-card:hover{border-color:var(--chroma)}
+.atlas-site.nx-home .product-banner{border-bottom:2px solid var(--chroma)}
+.atlas-site.nx-home .product-top .pill{background:var(--chroma-ink);border-color:var(--chroma-edge);color:#e9e6f2}
+.atlas-site.nx-home .product-actions .button-secondary{color:var(--chroma-text)}
+.atlas-site.nx-home .prism-dashboard-frame{
+ --chroma:#347cff;--chroma-text:#5da8ff;--chroma-ink:#081025;
+ background:linear-gradient(135deg,#10264a,#121021)!important;border-color:#3056a3!important
+}
+.atlas-site.nx-home .prism-dashboard-head span{color:#5da8ff}
+.atlas-site.nx-home .atlas-chapter{background:linear-gradient(110deg,#171030,#131129 56%,#1b1740);border-color:#6842bb;--chapter:#a087ff;--chapter-glow:#633bbb}
+.atlas-site.nx-home .atlas-chapter:nth-child(2){background:linear-gradient(110deg,#20101f,#1c1020 56%,#2c131e);border-color:#9f433b;--chapter:#ff714e;--chapter-glow:#ae432f}
+.atlas-site.nx-home .atlas-chapter:hover{background:linear-gradient(110deg,#1c1240,#2b1a52)}
+.atlas-site.nx-home .atlas-chapter:nth-child(2):hover{background:linear-gradient(110deg,#281125,#3b151d)}
+/* The bright color is in the type and edges, not a bright field behind small labels. */
+.atlas-site :is(.cta-nav,.button-primary,.nx-sp-button.primary,.premium-plan-link),
+.atlas-site.nx-docs .product-hero .hero-actions>a.button:not(.button-secondary),
+.atlas-site.nx-product .product-hero .hero-actions>a.button-primary,
+.atlas-site.nx-home .product-actions .button-primary{
+ color:#f6f3ff!important;background:var(--chroma-ink)!important;
+ border:1px solid var(--chroma)!important;box-shadow:none!important;
+}
+.atlas-site.nx-home .hero-actions .button-primary{border-color:var(--chroma)!important}
+.atlas-site :is(.cta-nav,.button-primary,.nx-sp-button.primary,.premium-plan-link):hover,
+.atlas-site.nx-docs .product-hero .hero-actions>a.button:not(.button-secondary):hover,
+.atlas-site.nx-product .product-hero .hero-actions>a.button-primary:hover,
+.atlas-site.nx-home .product-actions .button-primary:hover{background:var(--chroma-panel)!important;border-color:var(--chroma-text)!important}
+@supports (background-clip:text) {
+ @media (forced-colors:none) {
+  .atlas-site :is(.cta-nav,.button-primary,.nx-sp-button.primary,.premium-plan-link),
+  .atlas-site.nx-docs .product-hero .hero-actions>a.button:not(.button-secondary),
+  .atlas-site.nx-product .product-hero .hero-actions>a.button-primary,
+  .atlas-site.nx-home .product-actions .button-primary{
+   background-image:linear-gradient(105deg,#fff 2%,#f8f4ff 25%,var(--chroma-text) 96%),
+    linear-gradient(105deg,var(--chroma-ink),color-mix(in srgb,var(--chroma) 15%,var(--chroma-ink)))!important;
+   -webkit-background-clip:text,padding-box!important;background-clip:text,padding-box!important;-webkit-text-fill-color:transparent;
+  }
+  .atlas-site :is(.cta-nav,.button-primary,.nx-sp-button.primary,.premium-plan-link):hover,
+  .atlas-site.nx-docs .product-hero .hero-actions>a.button:not(.button-secondary):hover,
+  .atlas-site.nx-product .product-hero .hero-actions>a.button-primary:hover,
+  .atlas-site.nx-home .product-actions .button-primary:hover{
+   background-image:linear-gradient(105deg,#fff 2%,#f8f4ff 25%,var(--chroma-text) 96%),
+    linear-gradient(105deg,var(--chroma-ink),color-mix(in srgb,var(--chroma) 20%,var(--chroma-ink)))!important;
+   -webkit-background-clip:text,padding-box!important;background-clip:text,padding-box!important;
+  }
+  .atlas-site.nx-home .brand-hero-title{
+   background-image:linear-gradient(116deg,#fff 7%,#f0f2ff 26%,#5b9aff 63%,#9e68ff 100%);
+  }
+  .atlas-site :is(.product-title,.nx-sp-hero h1,.premium-catalog-head h1,.partner-hero h1){
+   background-image:linear-gradient(112deg,#fff 8%,#f4efff 33%,var(--chroma-text) 100%);
+   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .atlas-site.nx-product .product-title span{color:var(--chroma-text);-webkit-text-fill-color:var(--chroma-text)}
+  .atlas-site.nx-home .product-name{
+   background-image:linear-gradient(103deg,#fff 8%,#fff 31%,var(--chroma-text) 97%);
+   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent
+  }
+ }
+}
+@media(forced-colors:active){
+ .atlas-site :is(.brand-hero-title,.product-title,.product-title span,.nx-sp-hero h1,.premium-catalog-head h1,.partner-hero h1,.product-name,.cta-nav,.button-primary){
+  background:none!important;color:CanvasText!important;-webkit-text-fill-color:CanvasText!important
+ }
+ .atlas-site :is(.cta-nav,.button-primary,.premium-plan-link){border:1px solid ButtonText!important}
+}
+@media(max-width:620px){
+ .atlas-site.nx-home .hero.hero-signature::after{
+  background:linear-gradient(0deg,#090715 1%,#090715f7 35%,#090715b7 62%,#170b2845 100%);
+ }
+}
+
+/* Keep the color shift visible across a centered label on a wide card. */
+@supports (background-clip:text) {
+ @media (forced-colors:none) {
+  .atlas-site.nx-home .product-actions .button-primary,
+  .atlas-site.nx-home .product-actions .button-primary:hover{
+   background-image:linear-gradient(105deg,#fff 37%,#faf4ff 43%,var(--chroma-text) 61%),
+    linear-gradient(105deg,var(--chroma-ink),color-mix(in srgb,var(--chroma) var(--chroma-fill,15%),var(--chroma-ink)))!important;
+  }
+  .atlas-site.nx-home .product-actions .button-primary:hover{--chroma-fill:20%}
+ }
+}
