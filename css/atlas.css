@@ -1,0 +1,355 @@
+/* NEKRONEX Atlas: static visual system shared by public routes. */
+:root{
+  color-scheme:dark;--bg:#0b0d11;--bg2:#101218;--surface:#14181f;--surface2:#191e26;
+  --line:#2b313d;--nx-edge:#323844;--nx-panel:#14181f;--text:#f2f3f6;--muted:#aeb8c6;--nx-muted:#b9c2cf;
+  --gold:#efd18b;--cyan:#9be0f5;--radius:14px;--radius-sm:10px;--shadow:none;
+  --font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--display:var(--font);
+  --atlas-ink:#111318;--atlas-gold:#efd18b;
+}
+
+/* No perpetual effects, scroll interpolation, or paint-heavy filters. */
+html{scroll-behavior:auto!important;scroll-padding-top:82px}
+body,body.nx-home,body.partner-page,body.nx-premium,body.nx-support-page{background:var(--bg);color:var(--text);font-family:var(--font)}
+.atlas-site *,.atlas-site *::before,.atlas-site *::after{
+ animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;
+}
+.reveal,.reveal.visible{opacity:1!important;transform:none!important}
+:where(a,button,summary,input,select,textarea):focus-visible{outline:2px solid var(--atlas-gold)!important;outline-offset:4px}
+:where(section,[id]){scroll-margin-top:12px}
+.atlas-skip{position:absolute;z-index:10001;top:8px;left:8px;background:#fff;color:#111;padding:12px;transform:translateY(-160%)}
+.atlas-skip:focus{transform:none}
+.atlas-site .container{width:min(1180px,calc(100% - 48px))}
+.atlas-site .site-header{background:#101218;border-bottom:1px solid #2d323e;box-shadow:none}
+.atlas-site .navbar{height:70px;gap:clamp(12px,2.4vw,34px)}
+.atlas-site .brand{display:inline-flex;align-items:center;gap:9px;color:#f8f5eb;background:none;-webkit-text-fill-color:currentColor;text-shadow:none;font:800 15px/1 var(--font);letter-spacing:.15em;white-space:nowrap}
+.atlas-site .brand img{display:block;flex:none;border-radius:50%}
+.atlas-site .nav-links{gap:clamp(5px,1.75vw,26px)}
+.atlas-site .nav-menu-trigger,.atlas-site .nav-links>a{color:#d0d5dd}
+.atlas-site :is(.nav-menu-trigger,.nav-links>a):hover{color:var(--atlas-gold);transform:none}
+.atlas-site :is(.nav-menu-panel,.mobile-menu,.lang-menu){background:#151922;border:1px solid #343c49;box-shadow:0 10px 26px #0006}
+.atlas-site .nav-menu-panel a:hover,.atlas-site .mobile-menu a:hover{background:#242a35}
+.atlas-site .cta-nav,.atlas-site .button-primary,.atlas-site .nx-sp-button.primary{
+ background:#efd18b!important;color:#191610!important;border:1px solid #efd18b!important;box-shadow:none!important
+}
+.atlas-site :is(.cta-nav,.button-primary):hover{background:#fae2aa!important;transform:none}
+.atlas-site .button-secondary{background:#171c24;color:#f5f6f9;border:1px solid #363e4c;box-shadow:none}
+.atlas-site .button-secondary:hover{background:#222a36;transform:none}
+.atlas-site :is(.button,.cta-nav,.nx-sp-button){border-radius:9px;min-height:44px;text-shadow:none}
+.atlas-site :is(.section,.cta,.premium-catalog-plans,.partner-catalog-section,.partner-services-section,.partner-process-section,.partner-contact-section){background:transparent;box-shadow:none}
+.atlas-site main > section.section:not(.section-intro){border-top:1px solid #252b36}
+.atlas-site :is(.hero h1,.product-title,.heading h2,.legal-page h1,.nx-sp-hero h1,.partner-hero h1,.premium-catalog-head h1,.profile-title){
+ text-wrap:balance;letter-spacing:-.041em;text-shadow:none;
+}
+.atlas-site .heading p,.atlas-site .product-subtitle,.atlas-site .legal-card p{color:#b9c2cf}
+.atlas-site :is(.kicker,.eyebrow,.fivem-code,.partner-eyebrow,.nx-sp-kicker){color:#efcf8d}
+.atlas-site .site-footer{background:#101319;border-top:1px solid #313844;color:#c0c9d5}
+.atlas-site .site-footer :is(h4,.brand){color:#f2d99e}
+.atlas-site .site-footer a:hover{color:#f5deac}
+
+/* Cover: no canvas or ambient layers; the emblem is the only hero media. */
+.atlas-site.nx-home .hero.hero-signature{
+ display:block;min-height:0;padding:clamp(38px,6vw,87px) 0 !important;text-align:left;overflow:clip;
+ background:linear-gradient(112deg,#101218 40%,#111d2a 100%)!important;border-bottom:1px solid #303b4c
+}
+.atlas-site.nx-home .hero::before,.atlas-site.nx-home .hero::after,.atlas-site .brand-hero-title::after,.atlas-site .product-card::before,.atlas-site .product-card::after{display:none!important}
+.atlas-site.nx-home .hero-center{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.85fr);align-items:center;gap:clamp(28px,5vw,90px);text-align:left}
+.atlas-site.nx-home .hero-copy{margin:0;max-width:670px;text-align:left;min-width:0}
+.atlas-site.nx-home .hero-eyebrow{padding:0;background:none;border:0;color:#efd18b;letter-spacing:.17em;font:700 .72rem/1.6 var(--font)}
+.atlas-site.nx-home .brand-hero-title{margin:12px 0 13px;padding:0;width:auto;min-height:0;background:none;color:#fff;-webkit-text-fill-color:currentColor;font-size:clamp(2.48rem,6.8vw,6.8rem);font-weight:900;letter-spacing:-.065em;text-shadow:none;text-align:left}
+.atlas-site.nx-home .hero-tagline{color:#d7e5f4;margin:0 0 13px;font-weight:650;font-size:clamp(1.38rem,3vw,2.4rem);text-align:left}
+.atlas-site.nx-home .hero-description{color:#b8c5d3;margin:0;max-width:55ch;text-align:left}
+.atlas-site.nx-home .hero-actions{justify-content:flex-start;margin:24px 0 0;gap:10px}
+.atlas-showcase{
+ isolation:isolate;position:relative;margin:0;display:grid;place-items:center;min-height:295px;
+ padding:26px 28px 34px;border:1px solid #34485c;border-radius:16px;overflow:hidden;
+ background-color:#101a27;background-image:linear-gradient(#26394c80 1px,transparent 1px),linear-gradient(90deg,#26394c80 1px,transparent 1px);
+ background-size:32px 32px
+}
+.atlas-showcase img{width:min(72%,245px);height:auto;display:block}
+.atlas-showcase figcaption{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-transform:uppercase;font-size:.65rem;font-weight:750;letter-spacing:.12em;color:#b5c9df}
+.atlas-showcase figcaption strong{color:var(--atlas-gold)}
+.atlas-chapters{padding:20px 0 2px}
+.atlas-chapters>.container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.atlas-chapter{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;background:#141a23;border:1px solid #303b4b;border-radius:12px;color:var(--text)}
+.atlas-chapter:nth-child(2){border-color:#413b31;background:#181a1e}
+.atlas-chapter:hover{border-color:#c9ad72;background:#1b222e}
+.atlas-chapter-text{display:grid;gap:5px}
+.atlas-chapter small{color:#efcf8d;font-size:.67rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+.atlas-chapter strong{font-size:clamp(1.05rem,2vw,1.45rem);font-weight:760}
+.atlas-chapter-arrow{color:#efcf8d;font-size:1.15rem}
+.atlas-site.nx-home :is(.section,.cta){padding-block:clamp(40px,6vw,78px)}
+.atlas-site.nx-home .products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.atlas-site.nx-home .product-card{display:flex;flex-direction:column;padding:0;gap:0;background:#151a21;border:1px solid #343c49;border-radius:14px;overflow:hidden;transform:none!important;box-shadow:none!important;min-width:0}
+.atlas-site.nx-home .product-card:hover{border-color:var(--accent,#e8cd91)}
+.atlas-site.nx-home .product-banner{aspect-ratio:17/6;width:100%;height:auto;object-fit:contain;border-radius:0;border:0;border-bottom:1px solid #252c36;display:block}
+.atlas-site.nx-home .product-info{display:flex;flex-direction:column;gap:10px;padding:16px 17px 10px;text-align:left}
+.atlas-site.nx-home .product-top{align-items:flex-start;flex-direction:column;gap:9px}
+.atlas-site.nx-home .product-name{line-height:1.28}
+.atlas-site.nx-home .product-copy{margin:0;min-height:0}
+.atlas-site.nx-home .product-actions{padding:5px 17px 17px;margin-top:auto;display:flex;flex-wrap:wrap;gap:7px}
+.atlas-site.nx-home .product-actions .button{font-size:.81rem;padding:9px 12px}
+.atlas-site.nx-home .product-actions .button-primary{background:#222a36!important;color:#f3f5f9!important;border-color:#394557!important}
+.atlas-site.nx-home .product-actions .button-primary:hover{background:#2a3749!important;border-color:#b9cfea!important}
+.atlas-site.nx-home .product-actions .button-secondary{background:transparent;border-color:transparent;padding-inline:8px;color:#c2cddd}
+.atlas-site.nx-home .product-actions .button-secondary:hover{text-decoration:underline}
+.atlas-site :is(.ecosystem-panel,.metric,.fivem-overview-card,.fivem-feature,.partner-preview,.collab,.faq-item,.premium){
+ background:#141921;border:1px solid #303744;box-shadow:none
+}
+.atlas-site.nx-home .visual-panel{display:grid;place-items:center;min-height:250px}
+.atlas-site.nx-home .visual-panel img{object-fit:contain;width:min(100%,265px);aspect-ratio:1;height:auto}
+.atlas-site.nx-home .visual-caption{position:static;background:none;border:0;box-shadow:none;padding:18px 18px 0;align-self:start;justify-self:start}
+.atlas-site.nx-home .section-intro{background:#10141b;border-block:1px solid #252b36}
+.atlas-site.nx-home .premium,.atlas-site .premium-catalog-head{border-color:#494032;background:#18191c}
+.atlas-site .faq-a{color:#c1cada}
+.atlas-site .faq-q{color:#f1f4fa}
+.atlas-site .cta{text-align:center;border-color:#313945}
+.atlas-site .cta h2{margin-inline:auto}
+
+/* Internal routes: matching header, chapter navigation and reading surfaces. */
+.atlas-breadcrumb{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:.81rem;font-weight:600;color:#b3bbca;padding-block:16px}
+.atlas-breadcrumb span{color:#8996a9}
+.atlas-breadcrumb a:hover{color:var(--atlas-gold)}
+.atlas-breadcrumb a[aria-current=page]{color:var(--atlas-gold)}
+.atlas-site .product-hero,.atlas-site .nx-sp-hero,.atlas-site .partner-hero,.atlas-site .profile-main{
+ background:#101620;border:0;border-block-end:1px solid #2b3543;min-height:0;box-shadow:none;
+ padding-block:clamp(36px,5vw,68px);
+}
+.atlas-site :is(.product-hero,.partner-hero,.nx-sp-hero,.premium-catalog-head)::before,
+.atlas-site :is(.product-hero,.partner-hero,.nx-sp-hero,.premium-catalog-head)::after{display:none!important}
+.atlas-site :is(.product-card,.feature-card,.card,.legal-card,.nx-legal-tile,.nx-docs-card,.nx-sp-resource-card,.partner-service-card,.partner-panel,.profile-panel,.premium-catalog-card){
+ border-color:#343d4b;box-shadow:none;
+}
+.atlas-site :is(.nx-docs-card,.nx-sp-resource-card,.feature-card,.nx-legal-tile,.profile-panel){background:#141921;min-width:0}
+.atlas-site :is(.nx-section-nav,.legal-page,.nx-sp-main,.premium-page){min-width:0}
+.atlas-site .nx-section-nav{margin-block:16px 0}
+.atlas-site :is(.product-title,.legal-page h1,.nx-sp-hero h1,.partner-hero h1,.profile-title,.premium-catalog-head h1){
+ font-size:clamp(2.2rem,5.8vw,4.65rem);line-height:1.04;overflow-wrap:anywhere;
+}
+.atlas-site .legal-page h2{line-height:1.22;text-wrap:pretty}
+.atlas-site .legal-page :is(p,li){line-height:1.78}
+.atlas-site .nx-legal-page .legal-card{max-width:960px;margin-inline:auto;background:#13181f}
+.atlas-site.partner-page .partner-hero{background:#121720}
+.atlas-site .partner-hero img{max-width:100%}
+.atlas-site :is(.partner-process-section,.partner-services-section,.partner-catalog-section){border-top:1px solid #2a313d}
+.atlas-site .nx-support-widget .nx-support-panel{background:#151a22;border-color:#404b5a}
+.atlas-site .nx-cookie-banner{background:#141921;border-color:#515969}
+.atlas-site .nx-cookie-banner button{min-height:42px}
+.atlas-site img{max-inline-size:100%}
+.atlas-site :where(p,li,code,.product-name,.atlas-breadcrumb){overflow-wrap:break-word}
+@media(max-width:1020px){
+ .atlas-site .nav-links{gap:6px}
+ .atlas-site.nx-home .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:820px){
+ .atlas-site.nx-home .hero-center{grid-template-columns:minmax(0,1fr) minmax(200px,.58fr);gap:22px}
+ .atlas-showcase{min-height:200px;padding:18px 16px}
+ .atlas-site .navbar{height:65px}
+}
+@media(max-width:620px){
+ .atlas-site .container{width:calc(100% - 32px)}
+ .atlas-site .navbar{gap:8px}
+ .atlas-site .brand{font-size:.78rem;letter-spacing:.13em;gap:5px}
+ .atlas-site .brand img{width:25px;height:25px}
+ .atlas-site .cta-nav{font-size:.72rem;padding:7px 9px;min-height:40px;white-space:nowrap}
+ .atlas-site.nx-home .hero-center{grid-template-columns:1fr;gap:22px}
+ .atlas-site.nx-home .hero.hero-signature{padding-block:32px!important}
+ .atlas-showcase{display:flex;min-height:0;padding:9px 13px;gap:10px}
+ .atlas-showcase img{width:62px}
+ .atlas-showcase figcaption{margin:0}
+ .atlas-site.nx-home .products,.atlas-chapters>.container{grid-template-columns:1fr}
+ .atlas-chapters>.container{gap:8px}
+ .atlas-chapter{padding:14px}
+ .atlas-site.nx-home .product-top{flex-direction:row;flex-wrap:wrap}
+ .atlas-site.nx-home .hero-actions .button{flex:1 1 auto}
+ .atlas-site .atlas-breadcrumb{padding-block:12px}
+}
+@media(max-width:370px){.atlas-site .cta-nav{display:none}.atlas-site .navbar{gap:12px}}
+/* Keep navigation/dropdowns aligned with the shorter, static header. */
+@media(max-width:1160px){.atlas-site .mobile-menu{top:calc(100% + 6px);max-height:calc(100dvh - 85px)}}
+.atlas-site .product-layout .hero-art img:hover,.atlas-site .gallery-image-button img:hover{transform:none}
+.atlas-site [aria-current=page]{color:#f2d18f}
+.atlas-site :is(.feature,.partner-contact-card,.legal-policy-card,.premium-catalog-notice,.nx-sp-panel){
+ border-color:#323b4a;box-shadow:none
+}
+
+/* Rift: vivid NEKRONEX palette. Static illustration, short interaction feedback. */
+:root{
+ --bg:#080716;--bg2:#100a20;--surface:#141027;--surface2:#1b1335;
+ --line:#30244e;--nx-edge:#362956;--nx-panel:#151028;
+ --text:#f8f6ff;--muted:#bfc2dc;--nx-muted:#c3bfda;--gold:#ffbd71;--cyan:#8ee7ff;
+ --rift-blue:#568bff;--rift-violet:#a482ff;--rift-pink:#f174dc;--rift-ember:#ff9f74;
+}
+.atlas-site .site-header{background:#0d0a1c;border-color:#38275d}
+.atlas-site .site-header::after{content:"";display:block;height:2px;background:linear-gradient(90deg,#6a4dff,#4589ff 27%,#752c9f 58%,#ff52a9 83%,#fa805c)}
+.atlas-site .nav-menu-panel,.atlas-site .mobile-menu,.atlas-site .lang-menu{background:#170f2c;border-color:#513b76}
+.atlas-site .nav-menu-panel a:hover,.atlas-site .mobile-menu a:hover{background:#2e1d4f}
+.atlas-site .nav-menu-trigger:hover,.atlas-site .nav-links>a:hover,.atlas-site .atlas-breadcrumb a:hover{color:#b9a7ff}
+.atlas-site .cta-nav,.atlas-site .button-primary,.atlas-site .nx-sp-button.primary{
+ color:#fff!important;background:linear-gradient(115deg,#164acb,#6525bd)!important;border-color:#986dff!important
+}
+.atlas-site :is(.cta-nav,.button-primary):hover{background:linear-gradient(115deg,#205fe5,#7b2acc)!important}
+.atlas-site .button-secondary{background:#191333;border-color:#54417d;color:#f9f5ff}
+.atlas-site .button-secondary:hover{background:#2c1e4f}
+.atlas-site :is(.kicker,.eyebrow,.partner-eyebrow,.nx-sp-kicker){color:#c2abff}
+.atlas-site .site-footer{background:#0f0a20;border-color:#422865;color:#c6bfde}
+.atlas-site .site-footer :is(h4,.brand){color:#d5c4ff}
+.atlas-site .site-footer a:hover{color:#b1eaff}
+.atlas-site main > section.section:not(.section-intro){border-color:#281e41}
+.atlas-site.nx-home .hero.hero-signature{
+ position:relative;isolation:isolate;min-height:clamp(530px,49vw,660px);
+ display:grid;align-items:center;border-color:#4b2982;padding:clamp(60px,7.2vw,112px) 0!important;
+ background:#090715!important
+}
+.rift-hero-art{position:absolute;z-index:-2;inset:0;display:block;overflow:hidden}
+.rift-hero-art img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 52%}
+.atlas-site.nx-home .hero.hero-signature::after{
+ display:block!important;content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+ border:0;border-radius:0;opacity:1;box-shadow:none;
+ background:linear-gradient(90deg,#090715 0%,#0b081ae8 28%,#0a08166b 54%,#0a081609 82%),linear-gradient(0deg,#090715 0%,transparent 24%);
+}
+.atlas-site.nx-home .hero-center{width:min(1180px,calc(100% - 48px));grid-template-columns:minmax(0,1.2fr) minmax(235px,.8fr);gap:clamp(16px,5vw,84px)}
+.atlas-site.nx-home .hero-copy{margin:0;max-width:650px}
+.atlas-site.nx-home .hero-eyebrow{
+ display:inline-flex;align-items:center;gap:9px;border:1px solid #6d479e;border-radius:5px;
+ padding:7px 10px;color:#e5caff;background:#1b1032;text-align:left
+}
+.atlas-site.nx-home .hero-eyebrow::before{content:"";width:6px;height:6px;flex:none;transform:rotate(45deg);background:#ee8dff}
+.atlas-site.nx-home .brand-hero-title{
+ font-size:clamp(2.5rem,7.55vw,7.2rem);line-height:.9;letter-spacing:-.063em;font-weight:950;
+ color:#f6f5ff;background:linear-gradient(155deg,#fff 18%,#ddecff 48%,#829eff 76%,#a57bff 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin:20px 0 17px;
+}
+.atlas-site.nx-home .hero-tagline{color:#f3eaff;font-weight:750;max-width:27ch}
+.atlas-site.nx-home .hero-description{color:#d2cbe6;text-align:left;padding:0}
+.atlas-site.nx-home .hero-actions{margin-top:26px}
+.atlas-site.nx-home .hero-actions .button{padding-inline:18px;font-size:.85rem}
+.atlas-site.nx-home .hero-actions .button-primary{border-color:#a28bff!important}
+.atlas-site.nx-home .hero-actions .button-secondary{background:#1e153ad9}
+.atlas-showcase.rift-emblem{
+ z-index:1;isolation:auto;min-height:0;display:grid;justify-items:center;align-content:center;gap:20px;
+ background:none;border:0;border-radius:0;overflow:visible;padding:0;margin:0;
+}
+.atlas-showcase.rift-emblem img{width:min(66%,255px);height:auto}
+.atlas-showcase.rift-emblem figcaption{
+ margin:0;width:auto;gap:12px;padding:7px 11px;border:1px solid #9d77e0;background:#150a32cc;border-radius:4px;
+ font-size:.59rem;letter-spacing:.14em;color:#eadfff;white-space:normal;text-align:center;
+}
+.atlas-showcase.rift-emblem figcaption strong{color:#b1d7ff}
+.atlas-chapters{padding:20px 0 8px;background:#0c081e}
+.atlas-chapter{
+ --chapter:#a29aff;--chapter-glow:#4d3899;
+ position:relative;overflow:hidden;min-height:118px;
+ background:linear-gradient(112deg,#1b1239 2%,#161232 57%,#252050 100%);
+ border-color:#6147a0;border-radius:12px;padding:24px;
+}
+.atlas-chapter::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--chapter)}
+.atlas-chapter:nth-child(2){
+ --chapter:#ff9c86;--chapter-glow:#aa4664;
+ background:linear-gradient(112deg,#291329 2%,#261329 57%,#42203a 100%);border-color:#90435d
+}
+.atlas-chapter :is(small,.atlas-chapter-arrow){color:var(--chapter)}
+.atlas-chapter .atlas-chapter-arrow{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;flex:none;border:1px solid var(--chapter-glow);background:#0c0825a0}
+.atlas-chapter strong{color:#f9f4ff}
+.atlas-chapter:hover{border-color:var(--chapter);background:linear-gradient(90deg,#241846,#302052)}
+.atlas-chapter:nth-child(2):hover{background:linear-gradient(90deg,#321830,#52223d)}
+.atlas-site.nx-home .section-products{background:#0a081a}
+.atlas-site.nx-home .section-intro{background:#110b24;border-color:#322453}
+.atlas-site :is(.ecosystem-panel,.metric,.fivem-overview-card,.fivem-feature,.partner-preview,.collab,.faq-item,.premium){
+ background:#150f2c;border-color:#3a2b5d
+}
+.atlas-site .fivem-section,.atlas-site .partner-preview-section{background:#130a1f}
+.atlas-site :is(.fivem-overview-card,.fivem-feature,.partner-preview){border-color:#55324f;background:#201326}
+.atlas-site .fivem-code,.atlas-site .partner-preview-section .kicker{color:#ffad91}
+.atlas-site.nx-home .premium,.atlas-site .premium-catalog-head{background:#251627;border-color:#865044}
+.atlas-site :is(.product-hero,.nx-sp-hero,.profile-main){
+ background:linear-gradient(115deg,#100a23 50%,#241445 100%);border-color:#493674
+}
+.atlas-site.partner-page .partner-hero{background:linear-gradient(115deg,#140b21 50%,#392039 100%);border-color:#67405b}
+.atlas-site :is(.nx-docs-card,.nx-sp-resource-card,.feature-card,.nx-legal-tile,.profile-panel,.nx-legal-page .legal-card){background:#160f2b;border-color:#493563}
+.atlas-site :is(.product-card,.feature-card,.card,.legal-card,.nx-legal-tile,.nx-docs-card,.nx-sp-resource-card,.partner-service-card,.partner-panel,.profile-panel,.premium-catalog-card){border-color:#48345e}
+.atlas-site.nx-home .product-card{--product-ink:#111530;--product-accent:#9cb9ff;background:var(--product-ink);border-color:color-mix(in srgb,var(--product-accent) 38%,#211634)}
+.atlas-site.nx-home .accent-nexora{--product-ink:#211827;--product-accent:#f2c468}
+.atlas-site.nx-home .accent-nyvex{--product-ink:#1a1134;--product-accent:#c28cff}
+.atlas-site.nx-home .accent-kryvex{--product-ink:#101d27;--product-accent:#6deaae}
+.atlas-site.nx-home .accent-veltrix{--product-ink:#231224;--product-accent:#ff7e9e}
+.atlas-site.nx-home .accent-dashboard{--product-ink:#111a32;--product-accent:#85abff}
+.atlas-site.nx-home .accent-synvex{--product-ink:#10202b;--product-accent:#70e4f6}
+.atlas-site.nx-home .product-card:hover{border-color:var(--product-accent)}
+.atlas-site.nx-home .product-banner{border-bottom:2px solid var(--product-accent)}
+.atlas-site.nx-home .product-actions .button-primary{
+ background:color-mix(in srgb,var(--product-accent) 17%,var(--product-ink))!important;
+ border-color:color-mix(in srgb,var(--product-accent) 56%,var(--product-ink))!important;color:#faf5ff!important
+}
+.atlas-site.nx-home .product-actions .button-primary:hover{
+ background:color-mix(in srgb,var(--product-accent) 27%,var(--product-ink))!important;border-color:var(--product-accent)!important
+}
+.atlas-site.nx-home .product-actions .button-secondary{color:var(--product-accent)}
+.atlas-site .nx-support-widget .nx-support-panel{background:#160f2a;border-color:#654e8f}
+.atlas-site .nx-cookie-banner{background:#17102c;border-color:#645183}
+.atlas-site .nx-support-launcher{background:#18102e;border-color:#8963d5}
+@keyframes atlas-arrive { from {opacity:.68;transform:translateY(10px)} to {opacity:1;transform:translateY(0)} }
+@media(prefers-reduced-motion:no-preference){
+ .atlas-site.nx-home .atlas-arrival{animation:atlas-arrive 630ms cubic-bezier(.2,.7,.25,1) backwards!important}
+ @media(hover:hover) and (pointer:fine){
+  .atlas-site .atlas-chapter .atlas-chapter-arrow{transition:transform 180ms ease-out!important}
+  .atlas-site .atlas-chapter:hover .atlas-chapter-arrow{transform:translate(3px,-3px)}
+  .atlas-site.nx-home .product-card{transition:transform 170ms ease-out!important}
+  .atlas-site.nx-home .product-card:hover{transform:translateY(-3px)!important}
+ }
+}
+@media(max-width:820px){
+ .atlas-site.nx-home .hero.hero-signature{min-height:440px}
+ .atlas-site.nx-home .hero-center{grid-template-columns:minmax(0,1fr) minmax(165px,.65fr)}
+ .atlas-showcase.rift-emblem img{width:min(73%,215px)}
+}
+@media(max-width:620px){
+ .atlas-site.nx-home .hero.hero-signature{min-height:0;padding:20px 0 35px!important}
+ .atlas-site.nx-home .hero-center{width:calc(100% - 34px);grid-template-columns:minmax(0,1fr);gap:12px}
+ .atlas-site.nx-home .hero.hero-signature::after{
+  background:linear-gradient(180deg,#0a061115 0%,#0b071640 23%,#090715ee 48%,#090715 62%);
+ }
+ .rift-hero-art img{height:300px;object-position:center 43%}
+ .atlas-showcase.rift-emblem{grid-row:1;height:176px;gap:6px}
+ .atlas-showcase.rift-emblem img{width:115px}
+ .atlas-showcase.rift-emblem figcaption{font-size:.56rem;padding:5px 8px}
+ .atlas-site.nx-home .hero-eyebrow{font-size:.59rem;letter-spacing:.105em}
+ .atlas-site.nx-home .brand-hero-title{font-size:clamp(2.55rem,12.2vw,4.25rem);margin:14px 0}
+ .atlas-site.nx-home .hero-tagline{font-size:1.34rem}
+ .atlas-site.nx-home .hero-actions{margin-top:18px}
+ .atlas-site.nx-home .hero-actions .button{padding-inline:12px;font-size:.79rem}
+ .atlas-chapter{min-height:84px;padding:15px}
+}
+
+/* Center the entire masthead around a single emblem and the NEKRONEX wordmark. */
+.atlas-site.nx-home .hero.hero-signature{min-height:clamp(620px,49vw,720px);padding:60px 0 70px!important}
+.atlas-site.nx-home .hero.hero-signature::after{
+ background:linear-gradient(90deg,#090715 1%,#09071512 29%,#09071509 72%,#090715 99%),
+ linear-gradient(0deg,#090715 1%,#090715d9 35%,#0c08165c 66%,#0a08161f 100%);
+}
+.rift-hero-art{inset:0 auto 0 50%;width:min(1120px,100%);transform:translateX(-50%)}
+.rift-hero-art img{object-position:center 40%;height:100%}
+.atlas-site.nx-home .hero-center{display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;text-align:center}
+.atlas-site.nx-home .hero-copy{width:100%;max-width:1080px;text-align:center}
+.atlas-site.nx-home .hero-eyebrow{text-align:center}
+.atlas-site.nx-home .brand-hero-title{
+ text-align:center;margin:18px 0 18px;
+ font-size:clamp(3.05rem,11.7vw,10rem);letter-spacing:-.067em;
+ background-image:linear-gradient(145deg,#fff 12%,#d9eaff 44%,#a5bbff 70%,#c69aff 95%);
+}
+.atlas-site.nx-home .hero-tagline{margin:0 auto 13px;max-width:none;text-align:center}
+.atlas-site.nx-home .hero-description{text-align:center;margin-inline:auto;max-width:63ch}
+.atlas-site.nx-home .hero-actions{justify-content:center;margin-top:24px}
+.atlas-showcase.rift-emblem{display:block;height:auto;line-height:0}
+.atlas-showcase.rift-emblem img{width:clamp(72px,7.5vw,108px)}
+@media(max-width:620px){
+ .atlas-site.nx-home .hero.hero-signature{min-height:0;padding:36px 0 42px!important}
+ .atlas-site.nx-home .hero.hero-signature::after{
+  background:linear-gradient(0deg,#090715 1%,#090715ef 35%,#0907159a 65%,#180b2432 100%);
+ }
+ .rift-hero-art img{height:330px;object-position:center 28%}
+ .atlas-site.nx-home .hero-center{gap:14px}
+ .atlas-site.nx-home .brand-hero-title{margin:15px 0 14px;font-size:clamp(2.7rem,12vw,4.2rem)}
+ .atlas-site.nx-home .hero-actions .button{flex:1 1 auto}
+ .atlas-site.nx-home .hero-eyebrow{max-width:100%;gap:6px;font-size:.56rem}
+ .atlas-showcase.rift-emblem img{width:76px}
+}
