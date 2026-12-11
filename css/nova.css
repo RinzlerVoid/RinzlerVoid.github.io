@@ -107,7 +107,19 @@
 .nova-doc-mark img{display:block;border:1px solid var(--chroma-edge);border-radius:9px}
 .atlas-site .nova-content .nx-docs-products-shell .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .atlas-site .nova-content .nx-docs-quick-grid{grid-template-columns:minmax(0,1fr)}
-.atlas-site .nova-content .nx-docs-cta-band{margin-top:1.3rem;min-width:0}
+.atlas-site .nova-content .nx-docs-cta-band{
+ margin-top:1.3rem;min-width:0;width:100%;padding:clamp(1rem,3.3vw,2rem);
+ flex-wrap:wrap;gap:clamp(1rem,2.3vw,1.75rem);
+}
+.nova-content .nx-docs-cta-band>div:first-child{flex:1 1 19rem;min-width:0}
+.nova-content .nx-docs-cta-band h3{margin:.45rem 0 .4rem;font-size:clamp(1.35rem,3vw,1.875rem)}
+.nova-content .nx-docs-cta-actions{min-width:0;max-width:100%;justify-content:flex-start}
+.nova-content .nx-docs-cta-actions .button{min-height:44px;text-align:center;white-space:normal}
+@media(max-width:620px){
+ .nova-content .nx-docs-cta-band>div:first-child{flex-basis:auto}
+ .nova-content .nx-docs-cta-actions{width:100%}
+ .nova-content .nx-docs-cta-actions .button{flex:1 1 8rem}
+}
 .atlas-site .nova-content .nova-step-list .command code{color:var(--chroma-text);background:var(--chroma-ink);border:1px solid var(--chroma-edge);border-radius:6px;padding:.28rem .5rem}
 /* Home chapters use different layouts, not copies of the bot tiles. */
 .atlas-site.nx-home .fivem-section{background:#110b15}
