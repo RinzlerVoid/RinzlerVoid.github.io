@@ -1293,7 +1293,7 @@ const translations = {
         premium_live_preparing: "EN PREPARACIÓN",
         temporarily_disabled: "DESACTIVADO TEMPORALMENTE",
         premium_plans_subtitle: "Licencias temporales para personalizar tu experiencia.",
-        veltrix_status: "DESACTIVADO TEMPORALMENTE",
+        veltrix_status: "DISPONIBLE", veltrix_invite: "Añadir VELTRIX a Discord",
     },
 
 
@@ -4221,7 +4221,7 @@ translations.pt = {
         premium_live_preparing: "IN PREPARATION",
         temporarily_disabled: "TEMPORARILY DISABLED",
         premium_plans_subtitle: "Time-limited licenses to customize your experience.",
-        veltrix_status: "TEMPORARILY DISABLED",
+        veltrix_status: "AVAILABLE", veltrix_invite: "Add VELTRIX to Discord",
     },
     en: {
       products:'Products',resources:'Resources',documentation:'Documentation',support:'Support',premium:'Premium',dashboard:'Dashboard',home:'Home',legal:'Legal',privacy:'Privacy',terms:'Terms',get_started:'Get Started',hero_label:'THE NEXT GENERATION OF DISCORD TOOLS',hero_desc:'Bots, infrastructure and central control brought together in one experience. Less friction. More control. More community.',explore:'Explore ecosystem',open_dashboard:'Open Dashboard',systems:'Active systems',languages:'Interface languages',dashboard_central:'Central control',premium_ready:'Premium ready',platform_label:'THE NEKRONEX ECOSYSTEM',platform_title:'Everything connected. Everything in its place.',platform_desc:'Every system has a clear role and the Dashboard brings configuration together.',products_label:'PRODUCTS',products_heading:'Tools designed to work together.',product_dashboard:'Central control for the whole ecosystem.',product_nexora:'Music, queues, playlists and playback control for Discord.',product_nyvex:'Welcomes, goodbyes, auto roles and community management.',product_kryvex:'Protection, moderation, Anti-Raid, Anti-Nuke and recovery.',product_veltrix:'Private tickets, staff tools, priorities, transcripts and logs.',synvex_desc:'Media alerts for new videos, livestreams and recent content.',available:'AVAILABLE',development:'IN DEVELOPMENT',view_product:'View product',docs:'Documentation',soon:'Coming soon',workflow_label:'HOW IT WORKS',workflow_title:'From installation to control.',workflow_desc:'Connect your bots, open the Dashboard and configure the ecosystem through a simple flow.',workflow_1:'Add the systems you need',workflow_2:'Connect your Discord account',workflow_3:'Select a server',workflow_4:'Configure each module',workflow_5:'Expand with Premium when ready',premium_label:'NEKRONEX CUSTOM',premium_title:'Make your bot feel native to your server.',premium_desc:'We are preparing a Premium system for compatible customization and additional features through time-limited licenses.',premium_feature_1:'Compatible customization',premium_feature_2:'Server-bound license',premium_feature_3:'Flexible durations',premium_feature_4:'Dashboard management',premium_plan1:'Custom · 30 days',premium_plan2:'Pro · 90 days',premium_plan3:'Elite · 365 days',collab_label:'FUTURE COLLABORATIONS',collab_title:'Building bigger connections.',collab_desc:'A space prepared for future collaborations with creators, communities and projects.',faq_label:'FAQ',faq_title:'Answers before you start.',faq1q:'Does NekroNex replace Discord?',faq1a:'No. NekroNex builds tools around Discord to help you manage your community.',faq2q:'Where do I configure the bots?',faq2a:'Core configuration is centralized in NYVEX Dashboard.',faq3q:'What is NekroNex Custom?',faq3a:'A Premium concept for server-bound customization during a paid license period.',faq4q:'Are payments live already?',faq4a:'Not yet. Real checkout and license management require the payment backend.',cta_title:'Your community. One ecosystem.',cta_desc:'Start with the systems you need and let NekroNex handle the rest.',footer_desc:'Technology, infrastructure and tools for modern Discord communities.',creator:'An independent project by RinzlerVoid.',rights:'© 2026 NEKRONEX',send_email:'Email support',choose:'Choose an option',support_mail:'Write to nekronex.support@gmail.com',back:'Back',quick:'Quick start',features:'Features',status:'Status',platform:'Platform',version:'Version',developer:'Developer',commands:'Commands',configuration:'Configuration',cookie_title:'Privacy and local storage',cookie_desc:'We use local storage to remember language and preferences. We do not add optional analytics without consent.',accept:'Accept',reject:'Reject',settings:'Settings',legal_note:'Base document. Review it for your jurisdiction and providers before publishing as final legal copy.'
@@ -4551,7 +4551,7 @@ window.dispatchEvent(new CustomEvent("nekronex:translations-ready"));
         temporarily_disabled: "DESATIVADO TEMPORARIAMENTE",
         in_development: "EM DESENVOLVIMENTO",
         premium_plans_subtitle: "Licenças temporárias para personalizar sua experiência.",
-        veltrix_status: "DESATIVADO TEMPORARIAMENTE",
+        veltrix_status: "DISPONÍVEL", veltrix_invite: "Adicionar VELTRIX ao Discord",
         synvex_status: "EM DESENVOLVIMENTO",
     },
     de: {
@@ -4575,7 +4575,7 @@ window.dispatchEvent(new CustomEvent("nekronex:translations-ready"));
         temporarily_disabled: "VORÜBERGEHEND DEAKTIVIERT",
         in_development: "IN ENTWICKLUNG",
         premium_plans_subtitle: "Zeitlich begrenzte Lizenzen zur individuellen Anpassung deines Erlebnisses.",
-        veltrix_status: "VORÜBERGEHEND DEAKTIVIERT",
+        veltrix_status: "VERFÜGBAR", veltrix_invite: "VELTRIX zu Discord hinzufügen",
         synvex_status: "IN ENTWICKLUNG",
     },
     fr: {
@@ -4599,7 +4599,7 @@ window.dispatchEvent(new CustomEvent("nekronex:translations-ready"));
         temporarily_disabled: "TEMPORAIREMENT DÉSACTIVÉ",
         in_development: "EN DÉVELOPPEMENT",
         premium_plans_subtitle: "Des licences temporaires pour personnaliser votre expérience.",
-        veltrix_status: "TEMPORAIREMENT DÉSACTIVÉ",
+        veltrix_status: "DISPONIBLE", veltrix_invite: "Ajouter VELTRIX à Discord",
         synvex_status: "EN DÉVELOPPEMENT",
     },
     id: {
@@ -4674,7 +4674,7 @@ window.dispatchEvent(new CustomEvent("nekronex:translations-ready"));
         temporarily_disabled: "DINONAKTIFKAN SEMENTARA",
         in_development: "SEDANG DIKEMBANGKAN",
         premium_plans_subtitle: "Lisensi berbatas waktu untuk menyesuaikan pengalaman Anda.",
-        veltrix_status: "DINONAKTIFKAN SEMENTARA",
+        veltrix_status: "TERSEDIA", veltrix_invite: "Tambahkan VELTRIX ke Discord",
         synvex_status: "SEDANG DIKEMBANGKAN",
     },
     en: {
@@ -4812,7 +4812,7 @@ window.dispatchEvent(new CustomEvent("nekronex:translations-ready"));
       premium_live_365_desc: 'Licencia de 365 días para mantener activas las opciones incluidas.',
       premium_live_days_30: '30 días', premium_live_days_90: '90 días', premium_live_days_365: '365 días',
       premium_live_disclaimer: 'Los planes se muestran únicamente con fines informativos. No se realizan cobros ni activaciones desde esta página.',
-      veltrix_status: 'DESACTIVADO TEMPORALMENTE', synvex_status: 'EN DESARROLLO'
+      veltrix_status: 'DISPONIBLE', veltrix_invite: 'Añadir VELTRIX a Discord', synvex_status: 'EN DESARROLLO'
     },
     en: {
       premium_live_status: 'PREMIUM IN PREPARATION',
@@ -4830,7 +4830,7 @@ window.dispatchEvent(new CustomEvent("nekronex:translations-ready"));
       premium_live_365_desc: 'A 365-day licence for keeping the included options active.',
       premium_live_days_30: '30 days', premium_live_days_90: '90 days', premium_live_days_365: '365 days',
       premium_live_disclaimer: 'Plans are shown for information only. No payments or activations are processed on this page.',
-      veltrix_status: 'TEMPORARILY DISABLED', synvex_status: 'IN DEVELOPMENT'
+      veltrix_status: 'AVAILABLE', veltrix_invite: 'Add VELTRIX to Discord', synvex_status: 'IN DEVELOPMENT'
     },
     pt: {
       premium_live_status: 'PREMIUM EM PREPARAÇÃO',
@@ -4848,7 +4848,7 @@ window.dispatchEvent(new CustomEvent("nekronex:translations-ready"));
       premium_live_365_desc: 'Licença de 365 dias para manter ativas as opções incluídas.',
       premium_live_days_30: '30 dias', premium_live_days_90: '90 dias', premium_live_days_365: '365 dias',
       premium_live_disclaimer: 'Os planos são apresentados apenas para fins informativos. Esta página não processa pagamentos nem ativações.',
-      veltrix_status: 'DESATIVADO TEMPORARIAMENTE', synvex_status: 'EM DESENVOLVIMENTO'
+      veltrix_status: 'DISPONÍVEL', veltrix_invite: 'Adicionar VELTRIX ao Discord', synvex_status: 'EM DESENVOLVIMENTO'
     },
     de: {
       premium_live_status: 'PREMIUM IN VORBEREITUNG',
@@ -4866,7 +4866,7 @@ window.dispatchEvent(new CustomEvent("nekronex:translations-ready"));
       premium_live_365_desc: '365-Tage-Lizenz für die weitere Nutzung der enthaltenen Optionen.',
       premium_live_days_30: '30 Tage', premium_live_days_90: '90 Tage', premium_live_days_365: '365 Tage',
       premium_live_disclaimer: 'Die Tarife dienen nur zur Information. Auf dieser Seite werden keine Zahlungen oder Aktivierungen verarbeitet.',
-      veltrix_status: 'VORÜBERGEHEND DEAKTIVIERT', synvex_status: 'IN ENTWICKLUNG'
+      veltrix_status: 'VERFÜGBAR', veltrix_invite: 'VELTRIX zu Discord hinzufügen', synvex_status: 'IN ENTWICKLUNG'
     },
     fr: {
       premium_live_status: 'PREMIUM EN PRÉPARATION',
@@ -4884,7 +4884,7 @@ window.dispatchEvent(new CustomEvent("nekronex:translations-ready"));
       premium_live_365_desc: 'Licence de 365 jours pour conserver les options incluses.',
       premium_live_days_30: '30 jours', premium_live_days_90: '90 jours', premium_live_days_365: '365 jours',
       premium_live_disclaimer: 'Les offres sont présentées à titre informatif. Aucun paiement ni aucune activation ne sont effectués sur cette page.',
-      veltrix_status: 'DÉSACTIVÉ TEMPORAIREMENT', synvex_status: 'EN DÉVELOPPEMENT'
+      veltrix_status: 'DISPONIBLE', veltrix_invite: 'Ajouter VELTRIX à Discord', synvex_status: 'EN DÉVELOPPEMENT'
     },
     id: {
       premium_live_status: 'PREMIUM SEDANG DIPERSIAPKAN',
@@ -4902,7 +4902,7 @@ window.dispatchEvent(new CustomEvent("nekronex:translations-ready"));
       premium_live_365_desc: 'Lisensi 365 hari untuk mempertahankan opsi yang disertakan.',
       premium_live_days_30: '30 hari', premium_live_days_90: '90 hari', premium_live_days_365: '365 hari',
       premium_live_disclaimer: 'Paket ditampilkan hanya sebagai informasi. Tidak ada pembayaran atau aktivasi yang diproses di halaman ini.',
-      veltrix_status: 'DINONAKTIFKAN SEMENTARA', synvex_status: 'SEDANG DALAM PENGEMBANGAN'
+      veltrix_status: 'TERSEDIA', veltrix_invite: 'Tambahkan VELTRIX ke Discord', synvex_status: 'SEDANG DALAM PENGEMBANGAN'
     }
   };
   Object.entries(premiumCatalogue).forEach(([lang, values]) => Object.assign(window.translations[lang], values));
