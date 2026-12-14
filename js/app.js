@@ -278,7 +278,8 @@
     if (document.querySelector(".nx-support-widget")) return;
     const widget = document.createElement("aside");
     widget.className = "nx-support-widget";
-    const supportGlyph = '<svg class="nx-support-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.25l2.1 4.65L18.75 11l-4.65 2.1L12 17.75l-2.1-4.65L5.25 11l4.65-2.1L12 4.25Z"/><path d="M17.2 6.8h2.05M4.75 17.25h2.05M17.9 17.15l1.45 1.45M4.65 4.6l1.45 1.45"/></svg>';
+    const supportGlyph = '<svg class="nx-support-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1M16 19a2 2 0 0 1-2 2h-2"/><rect x="3" y="12" width="4" height="6" rx="1.5"/><rect x="17" y="12" width="4" height="6" rx="1.5"/></svg>';
+    const launcherGlyph = '<svg class="nx-support-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.25l2.1 4.65L18.75 11l-4.65 2.1L12 17.75l-2.1-4.65L5.25 11l4.65-2.1L12 4.25Z"/><path d="M17.2 6.8h2.05M4.75 17.25h2.05M17.9 17.15l1.45 1.45M4.65 4.6l1.45 1.45"/></svg>';
     widget.innerHTML = `
       <div class="nx-support-backdrop" data-support-close></div>
       <section class="nx-support-panel" id="nx-support-dialog" role="dialog" aria-modal="true" aria-labelledby="nx-support-title" aria-hidden="true" inert>
@@ -300,7 +301,7 @@
             <button type="button" class="nx-support-category" data-category="otro">＋ <span data-support-ui="other"></span></button>
             <button type="button" class="nx-support-category" data-category="urban">◈ <span data-support-ui="urban"></span></button>
             <button type="button" class="nx-support-category" data-category="mellis">◇ <span data-support-ui="mellis"></span></button>
-            <button type="button" class="nx-support-category nx-support-category-launcher" data-category="launcher">${supportGlyph}<span data-support-ui="launcher"></span></button>
+            <button type="button" class="nx-support-category nx-support-category-launcher" data-category="launcher">${launcherGlyph}<span data-support-ui="launcher"></span></button>
           </div>
           <input type="hidden" name="category" value="tecnico">
           <div class="nx-support-section-title"><span>02</span><span data-support-ui="templates"></span></div>
