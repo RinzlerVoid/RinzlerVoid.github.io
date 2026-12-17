@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const LANGUAGES = ["es", "en", "pt", "de", "fr", "id"];
+  const LANGUAGES = ["es", "en", "pt", "de", "fr", "id", "sv"];
   const MESSAGES = {
     es: {
       product: "LAUNCHER · SOCIAL",
@@ -155,6 +155,7 @@
     }
   };
 
+  MESSAGES.sv = {"product":"LAUNCHER · SOCIAL","secure":"NEKRONEX IDENTITET","successStatus":"LÄNK MOTTAGEN","errorStatus":"LÄNKEN ÄR INTE TILLGÄNGLIG","successEyebrow":"NEKRONEX SOCIAL / E-POSTVERIFIERING","successTitle":"Fortsätt i Launcher.","successBody":"Du kom hit via en åtkomstlänk. Den här sidan kan inte verifiera ditt konto. Launcher kontrollerar kontots status när du loggar in.","successNext":"Ditt nästa steg","successInstructions":"Öppna NEKRONEX Launcher och gå till Vänner → NEKRONEX → Logga in. Använd den e-postadress och det lösenord du valde när du registrerade dig.","successAction":"Tillbaka till NEKRONEX","errorEyebrow":"NEKRONEX SOCIAL / LÄNKSTATUS","errorTitle":"Länken är inte längre tillgänglig.","errorBody":"Länken kan ha gått ut eller redan ha använts. Av säkerhetsskäl kan bekräftelselänkar bara användas en gång.","errorNext":"Det här kan du göra","errorInstructions":"Gå tillbaka till NEKRONEX Launcher och försök logga in. Om ditt konto ännu inte är verifierat, begär ett nytt e-postmeddelande och öppna det senaste meddelandet.","errorAction":"Tillbaka till NEKRONEX","stepOne":"Returlänken mottagen","stepTwoSuccess":"Kontrollera kontot","stepThreeSuccess":"Åtkomst återstår att kontrollera","stepTwoError":"Länken kunde inte verifieras","stepThreeError":"Kontrollera kontot","footer":"NEKRONEX SOCIAL · IDENTITET OCH ÅTKOMST","languageLabel":"Språk"};
   const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
   const queryParams = new URLSearchParams(window.location.search);
   const readAuthParam = (name) => hashParams.get(name) || queryParams.get(name) || "";
@@ -189,6 +190,7 @@
   }
 
   function getLanguage() {
+    if (/^\/sv(?:\/|$)/.test(window.location.pathname)) return "sv";
     try {
       const selected = localStorage.getItem("nekronex-language-v3") ||
         localStorage.getItem("nyvex-language") || "es";
@@ -233,7 +235,7 @@
     statusLabel.setAttribute("data-auth-copy", success ? "successStatus" : "errorStatus");
     headerStatus.append(statusDot, statusLabel);
     const languageSelect = el("select", "nx-auth-language");
-    for (const [value, name] of Object.entries({es:"Español",en:"English",pt:"Português Brasileiro",de:"Deutsch",fr:"Français",id:"Bahasa Indonesia"})) {
+    for (const [value, name] of Object.entries({es:"Español",en:"English",pt:"Português Brasileiro",de:"Deutsch",fr:"Français",id:"Bahasa Indonesia",sv:"Svenska"})) {
       const option = el("option", "", name); option.value = value; languageSelect.append(option);
     }
     languageSelect.addEventListener("change", () => {

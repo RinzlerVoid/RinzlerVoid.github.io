@@ -8,6 +8,7 @@
     fr: { dialog: 'Agrandissement de l’image', close: 'Fermer l’image', image: 'Image agrandie du projet' },
     id: { dialog: 'Tampilan gambar yang diperbesar', close: 'Tutup gambar', image: 'Gambar proyek yang diperbesar' }
   };
+  galleryCopy.sv = { dialog: 'Förstorad bild', close: 'Stäng bilden', image: 'Förstorad projektbild' };
   function currentLanguage() {
     try {
       const lang = localStorage.getItem('nekronex-language-v3') || localStorage.getItem('nyvex-language') || 'es';

@@ -9,7 +9,8 @@
     pt: { flag: "pt", name: "Português Brasileiro" },
     de: { flag: "de", name: "Deutsch" },
     fr: { flag: "fr", name: "Français" },
-    id: { flag: "id", name: "Indonesia" }
+    id: { flag: "id", name: "Indonesia" },
+    sv: { flag: "sv", name: "Svenska" }
   };
   // Windows doesn't render flag emoji as pictures (it falls back to
   // showing the raw two-letter code, e.g. "ES"), so the flag is a real
@@ -85,7 +86,12 @@
     ]
   };
 
-  let currentLang = storage.get(LANG_KEY) || storage.get("nyvex-language") || "es";
+  uiText.sv = {"support":"Support","response":"Vanligtvis svar inom 24 timmar","category":"Kategori","technical":"Teknisk support","bug":"Rapportera ett fel","general":"Allmän fråga","other":"Övrigt","urban":"Urban Studio","mellis":"Melli’s Store","templates":"Snabbmallar","name":"Namn","email":"E-post","subject":"Ämne","message":"Meddelande","back":"Stäng","send":"Skicka förfrågan","sending":"Skickar…","sent":"Förfrågan är klar. Ditt e-postprogram öppnas för att skicka den.","missing":"Fyll i de obligatoriska fälten.","placeholderName":"Ditt namn","placeholderEmail":"du@exempel.se","placeholderSubject":"Beskriv problemet kort","placeholderMessage":"Berätta vad som hände och vad du förväntade dig…","audioOn":"Ljud på","audioOff":"Ljud av","audio":"Ljud"};
+  templates.sv = ["En av botarna svarar inte på min server.","Jag kan inte konfigurera kontrollpanelen.","Ett kommando fungerar inte som förväntat.","Jag behöver hjälp med att bjuda in en bot till min server."];
+  partnerSupportTemplates.sv = {"urban":["Fråga om västar från Urban Studio","Fråga om anpassade fordon","Fråga om kläder och tillbehör","Fråga om skript eller resurser"],"mellis":["Fråga om fordon från Melli’s Store","Fråga om kedjor och smycken","Fråga om katalogens tillbehör","Fråga om tillgänglighet"]};
+  const swedishRoute = /^\/sv(?:\/|$)/.test(location.pathname);
+  let currentLang = swedishRoute ? "sv" : (storage.get(LANG_KEY) || storage.get("nyvex-language") || "es");
+  if (!swedishRoute && currentLang === "sv") currentLang = "es";
   if (!uiText[currentLang] || !(window.translations && window.translations[currentLang])) currentLang = "es";
 
   function dict() {
@@ -173,6 +179,17 @@
         event.stopImmediatePropagation();
         const lang = languageOption.getAttribute("data-language");
         if (lang) {
+          const langLink = languageOption.getAttribute("data-sv-href");
+          if (lang === "sv" && langLink && !swedishRoute) {
+            location.assign(langLink + location.search + location.hash);
+            return;
+          }
+          if (swedishRoute && lang !== "sv") {
+            storage.set(LANG_KEY, lang);
+            storage.set("nyvex-language", lang);
+            location.assign(location.pathname.replace(/^\/sv(?=\/|$)/, "") + location.search + location.hash);
+            return;
+          }
           translatePage(lang);
           const wrap = languageOption.closest(".lang");
           wrap?.classList.remove("open");
@@ -312,7 +329,7 @@
             <label class="wide"><span data-support-ui="subject"></span><input name="subject" required></label>
             <label class="wide"><span data-support-ui="message"></span><textarea name="message" rows="5" required></textarea></label>
           </div>
-          <p class="nx-support-privacy-note" data-support-ui="privacy"></p><a class="nx-support-privacy-link" href="/legal/privacy/" data-i18n="privacy"></a><p class="nx-support-status-msg" role="status" aria-live="polite" data-support-status hidden></p>
+          <p class="nx-support-privacy-note" data-support-ui="privacy"></p><a class="nx-support-privacy-link" href="${swedishRoute ? "/sv/legal/privacy/" : "/legal/privacy/"}" data-i18n="privacy"></a><p class="nx-support-status-msg" role="status" aria-live="polite" data-support-status hidden></p>
           <div class="nx-support-actions"><button type="button" class="nx-support-secondary" data-support-close></button><button type="submit" class="nx-support-primary"><span data-support-ui="email_action"></span><span>↗</span></button></div>
         </form>
       </section>
@@ -475,7 +492,7 @@ return;
     if (storage.get(COOKIE_KEY)) return;
     const banner = document.createElement("aside");
     banner.className = "nx-cookie-banner";
-    banner.innerHTML = `<div><span class="nx-cookie-icon">◌</span><div><strong data-i18n="cookie_title">Privacidad y almacenamiento local</strong><p data-i18n="cookie_description">Usamos almacenamiento local para recordar idioma y preferencias.</p><a href="/legal/cookies/" data-i18n="nx_cookie_more" style="color:var(--cyan);text-decoration:underline">Más información</a></div></div><div><button class="nx-cookie-secondary" data-cookie-reject data-i18n="cookie_reject">Rechazar</button><button class="nx-cookie-primary" data-cookie-accept data-i18n="cookie_accept">Aceptar</button></div>`;
+    banner.innerHTML = `<div><span class="nx-cookie-icon">◌</span><div><strong data-i18n="cookie_title">Privacidad y almacenamiento local</strong><p data-i18n="cookie_description">Usamos almacenamiento local para recordar idioma y preferencias.</p><a href="${swedishRoute ? "/sv/legal/cookies/" : "/legal/cookies/"}" data-i18n="nx_cookie_more" style="color:var(--cyan);text-decoration:underline">Más información</a></div></div><div><button class="nx-cookie-secondary" data-cookie-reject data-i18n="cookie_reject">Rechazar</button><button class="nx-cookie-primary" data-cookie-accept data-i18n="cookie_accept">Aceptar</button></div>`;
     document.body.appendChild(banner);
     renderCookieLanguage();
     const close = (choice) => { storage.set(COOKIE_KEY, choice); banner.remove(); };
