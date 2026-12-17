@@ -90,7 +90,7 @@
   templates.sv = ["En av botarna svarar inte på min server.","Jag kan inte konfigurera kontrollpanelen.","Ett kommando fungerar inte som förväntat.","Jag behöver hjälp med att bjuda in en bot till min server."];
   partnerSupportTemplates.sv = {"urban":["Fråga om västar från Urban Studio","Fråga om anpassade fordon","Fråga om kläder och tillbehör","Fråga om skript eller resurser"],"mellis":["Fråga om fordon från Melli’s Store","Fråga om kedjor och smycken","Fråga om katalogens tillbehör","Fråga om tillgänglighet"]};
   const swedishRoute = /^\/sv(?:\/|$)/.test(location.pathname);
-  let currentLang = swedishRoute ? "sv" : (storage.get(LANG_KEY) || storage.get("nyvex-language") || "es");
+  let currentLang = swedishRoute ? "sv" : (window.nxLocaleNavigation?.initialLanguage || storage.get(LANG_KEY) || storage.get("nyvex-language") || "es");
   if (!swedishRoute && currentLang === "sv") currentLang = "es";
   if (!uiText[currentLang] || !(window.translations && window.translations[currentLang])) currentLang = "es";
 
@@ -151,6 +151,7 @@
 
     storage.set(LANG_KEY, lang);
     storage.set("nyvex-language", lang);
+    window.nxLocaleNavigation?.markLanguage(lang);
     window.dispatchEvent(new CustomEvent("nekronex:language", { detail: { lang } }));
     try { document.querySelector(".nx-support-widget")?._render?.(); } catch {}
     try { renderCookieLanguage(); } catch {}
@@ -181,13 +182,16 @@
         if (lang) {
           const langLink = languageOption.getAttribute("data-sv-href");
           if (lang === "sv" && langLink && !swedishRoute) {
+            if (window.nxLocaleNavigation?.go(langLink, lang, currentLang)) return;
             location.assign(langLink + location.search + location.hash);
             return;
           }
           if (swedishRoute && lang !== "sv") {
             storage.set(LANG_KEY, lang);
             storage.set("nyvex-language", lang);
-            location.assign(location.pathname.replace(/^\/sv(?=\/|$)/, "") + location.search + location.hash);
+            const neutral = location.pathname.replace(/^\/sv(?=\/|$)/, "") || "/";
+            if (window.nxLocaleNavigation?.go(neutral, lang, currentLang)) return;
+            location.assign(neutral + location.search + location.hash);
             return;
           }
           translatePage(lang);

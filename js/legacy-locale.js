@@ -60,9 +60,12 @@ window.nxLegacyLocaleStrings = {", el panel pensado para centralizar la administ
           stored(newLang);
           const path=location.pathname.replace(/^\/sv(?=\/|$)/,"") || "/";
           if ((newLang==="sv") !== /^\/sv(?:\/|$)/.test(location.pathname)) {
-            location.assign((newLang==="sv" ? "/sv" : "")+path+location.search+location.hash);
+            const destination = (newLang==="sv" ? "/sv" : "")+path;
+            if (window.nxLocaleNavigation?.go(destination, newLang, document.documentElement.lang.split("-")[0])) return;
+            location.assign(destination+location.search+location.hash);
             return;
           }
+          window.nxLocaleNavigation?.markLanguage(newLang);
           apply(newLang);
         });
       }
@@ -96,7 +99,7 @@ window.nxLegacyLocaleStrings = {", el panel pensado para centralizar la administ
   }
   function boot() {
     const routeIsSwedish=/^\/sv(?:\/|$)/.test(location.pathname);
-    const lang=routeIsSwedish ? "sv" : normalize(readLanguage() || document.documentElement.lang);
+    const lang=routeIsSwedish ? "sv" : normalize(window.nxLocaleNavigation?.initialLanguage || readLanguage() || document.documentElement.lang);
     apply(!routeIsSwedish && lang==="sv" ? "es" : lang);
   }
   window.addEventListener("nekronex:language",event=>apply(event.detail?.lang));
