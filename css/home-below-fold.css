@@ -35,28 +35,58 @@ body.atlas-site.nx-home main > :is(.nx-home-future,.nx-home-questions) {
   line-height: 1.65;
 }
 
+/* The original platform artwork is part of the card, not a flat label. */
+.nx-home-future .nx-home-lower-copy { margin-bottom: clamp(22px, 3vw, 38px); }
+.nx-home-future .nx-home-lower-copy h2 { max-width: none; }
+#home-future-title { scroll-margin-top: 24px; }
+.nx-home-future .nx-home-lower-copy p { max-width: 52ch; }
 .nx-home-future-list {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0,1fr));
-  gap: 10px;
+  gap: clamp(13px, 2.1vw, 27px);
 }
-
-.nx-home-future-list li {
-  min-height: 72px;
-  display: flex;
-  align-items: flex-end;
-  padding: 14px 12px;
-  border: 1px solid #403650;
-  border-top-color: #8870ad;
+.nx-home-collab-card {
+  --collab-tint: #4aea84;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--collab-tint) 31%, #242239);
+  border-radius: 15px;
+  background: #151222;
+}
+.nx-home-collab-card--kick { --collab-tint: #64fa32; }
+.nx-home-collab-card--minecraft { --collab-tint: #35cf61; }
+.nx-home-collab-card--twitch { --collab-tint: #a970ff; }
+.nx-home-collab-art {
+  min-height: clamp(126px, 15vw, 200px);
+  padding: 16px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--collab-tint) 19%, #100f16), #0d0c15 76%);
+  border-bottom: 1px solid color-mix(in srgb, var(--collab-tint) 25%, #282337);
+}
+.nx-home-collab-art img {
+  display: block;
+  width: clamp(92px, 10.8vw, 146px);
+  aspect-ratio: 1;
+  height: auto;
+  object-fit: contain;
   border-radius: 9px;
-  background: #171223;
-  color: #e2d9f0;
+}
+.nx-home-collab-label {
+  display: block;
+  padding: 14px 18px 15px;
+  color: #ede9f6;
   line-height: 1.35;
-  font-weight: 650;
+  font-size: 1rem;
   overflow-wrap: anywhere;
+}
+@media (max-width: 650px) {
+  .nx-home-future-list { grid-template-columns: minmax(0, 1fr); }
+  .nx-home-collab-art { min-height: 150px; }
+  .nx-home-collab-art img { width: 106px; }
 }
 
 .nx-home-answers {
@@ -134,8 +164,4 @@ body.atlas-site.nx-home main > :is(.nx-home-future,.nx-home-questions) {
 @media (max-width: 780px) {
   .nx-home-lower-grid { grid-template-columns: minmax(0, 1fr); }
   .nx-home-finish-row { align-items: flex-start; flex-direction: column; }
-}
-@media (max-width: 410px) {
-  .nx-home-future-list { grid-template-columns: minmax(0, 1fr); }
-  .nx-home-future-list li { min-height: 0; }
 }

@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/css/nova.css?v=3"><link rel="alternate" hreflang="es" href="https://nekronex.com/">
 <link rel="alternate" hreflang="sv" href="https://nekronex.com/sv/">
 <link rel="stylesheet" href="/css/home-guide.css?v=1">
-<link rel="stylesheet" href="/css/home-below-fold.css?v=1">
+<link rel="stylesheet" href="/css/home-below-fold.css?v=2">
 </head>
 <body class="atlas-site nx-home" data-prism="home"><a class="atlas-skip" href="#main-content" data-i18n="atlas_skip">Hoppa till innehållet</a>
 <header class="site-header">
@@ -201,16 +201,25 @@
 </div>
 </div>
 </section>
-<section class="section nx-home-future">
-  <div class="container nx-home-lower-grid">
+<section class="section nx-home-future" aria-labelledby="home-future-title">
+  <div class="container">
     <div class="nx-home-lower-copy">
-      <h2 data-i18n="home_lower_collab_heading">Idéer för framtida samarbeten</h2>
-      <p data-i18n="home_lower_collab_intro">Vi vill gärna samarbeta med kreatörer och communityn på de här plattformarna. Det här är idéer, inte tillkännagivna samarbeten.</p>
+      <h2 id="home-future-title" data-i18n="home_lower_collab_heading">Framtida samarbeten</h2>
+      <p data-i18n="home_lower_collab_intro">Vi vill gärna göra projekt med streamare och Minecraft-communityn.</p>
     </div>
     <ul class="nx-home-future-list">
-        <li><span data-i18n="home_lower_kick">Kreatörer på Kick</span></li>
-        <li><span data-i18n="home_lower_minecraft">Minecraft-servrar</span></li>
-        <li><span data-i18n="home_lower_twitch">Kreatörer på Twitch</span></li>
+      <li class="nx-home-collab-card nx-home-collab-card--kick">
+        <div class="nx-home-collab-art"><img src="/assets/collaborations/kick.png" alt="" width="225" height="225" loading="lazy" decoding="async"></div>
+        <strong class="nx-home-collab-label" data-i18n="home_lower_kick">Kreatörer på Kick</strong>
+      </li>
+      <li class="nx-home-collab-card nx-home-collab-card--minecraft">
+        <div class="nx-home-collab-art"><img src="/assets/collaborations/minecraft.png" alt="" width="250" height="250" loading="lazy" decoding="async"></div>
+        <strong class="nx-home-collab-label" data-i18n="home_lower_minecraft">Minecraft-servrar</strong>
+      </li>
+      <li class="nx-home-collab-card nx-home-collab-card--twitch">
+        <div class="nx-home-collab-art"><img src="/assets/collaborations/twitch.png" alt="" width="512" height="512" loading="lazy" decoding="async"></div>
+        <strong class="nx-home-collab-label" data-i18n="home_lower_twitch">Kreatörer på Twitch</strong>
+      </li>
     </ul>
   </div>
 </section>
@@ -251,7 +260,7 @@
 </div>
 <div class="container footer-bottom"><span data-i18n="rights">© 2026 NEKRONEX</span><span data-i18n="creator">Ett självständigt projekt av RinzlerVoid.</span><a aria-label="Reg RinzlerVoid" class="rinzler-profile-link" href="/sv/rinzlervoid/">RinzlerVoid</a></div>
 </footer>
-<script src="/js/translations.js?v=20261217-home-below-fold"></script><script src="/js/legal-translations.js?v=20261217-sv-preview"></script>
+<script src="/js/translations.js?v=20261217-collab-cards"></script><script src="/js/legal-translations.js?v=20261217-sv-preview"></script>
 <script src="/js/app.js?v=20261217-scroll"></script>
 <script src="/js/legacy-locale.js?v=20261217-scroll" defer></script></body>
 </html>
