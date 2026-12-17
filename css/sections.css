@@ -152,30 +152,35 @@
  background:linear-gradient(0deg,#090715 0%,#090715de 19%,#09071566 46%,#09071522 100%),
  radial-gradient(ellipse 47% 53% at 50% 53%,#0c0a23bb 0%,#0c0a2330 67%,transparent 94%);
 }
-.atlas-site .rift-hero-art{
+/* Align the opening of the illustration rather than its asymmetric outer edges.
+   The same focal point is used by object-fit and both centered layers. */
+.atlas-site.nx-home .rift-hero-art{
+ --portal-x:57.6%;
+ --portal-y:49%;
  width:min(100%,clamp(1000px,84vw,1770px));
- transform:translateX(-50%);
- mask-image:linear-gradient(90deg,transparent 0%,#000 17%,#000 83%,transparent 100%);
+ transform:translateX(calc(0% - var(--portal-x)));
+ mask-image:linear-gradient(90deg,transparent 0%,#000 15%,#000 85%,transparent 100%);
 }
-.atlas-site .rift-hero-art img{object-position:50% 36%}
+.atlas-site.nx-home .rift-hero-art img{object-position:var(--portal-x) var(--portal-y)}
 .atlas-site.nx-home .hero-center{position:relative;z-index:1}
-.atlas-site .prism-portal-lights{
- pointer-events:none;position:absolute;z-index:0;inset:0 auto 0 50%;
- width:min(100%,clamp(1000px,84vw,1770px));transform:translateX(-50%);
+.atlas-site.nx-home .rift-hero-lightning{pointer-events:none;opacity:0}
+.atlas-site.nx-home .rift-hero-lightning img{pointer-events:none}
+@keyframes prism-blue-pulse{
+ 0%,100%{opacity:.08}
+ 14%{opacity:.13}
+ 25%{opacity:.59}
+ 34%{opacity:.24}
+ 47%{opacity:.13}
+ 61%{opacity:.26}
+ 73%{opacity:.52}
+ 86%{opacity:.16}
 }
-.atlas-site .prism-spark{
- position:absolute;width:102px;height:11px;display:block;opacity:.28;
- background:radial-gradient(ellipse,#fbebff 0%,#a6b8ff 14%,#6052ff70 42%,transparent 76%);
-}
-.atlas-site .prism-spark-west{left:31%;top:28%;transform:rotate(-52deg)}
-.atlas-site .prism-spark-east{right:21%;top:33%;transform:rotate(62deg);background:radial-gradient(ellipse,#ffe6fb 0%,#f897f9 17%,#e444ef80 41%,transparent 76%)}
-@keyframes prism-west {0%,100%{opacity:.23;transform:translate(0,0) rotate(-52deg) scaleX(.65)}46%{opacity:.96;transform:translate(24px,-30px) rotate(-52deg) scaleX(1.12)}68%{opacity:.53}}
-@keyframes prism-east {0%,100%{opacity:.24;transform:translate(0,0) rotate(62deg) scaleX(.72)}50%{opacity:.9;transform:translate(16px,27px) rotate(62deg) scaleX(1.24)}74%{opacity:.45}}
 @media(prefers-reduced-motion:no-preference){
- .atlas-site .prism-portal-live .prism-spark-west{animation:prism-west 6.8s ease-in-out infinite!important}
- .atlas-site .prism-portal-live .prism-spark-east{animation:prism-east 8.1s ease-in-out infinite!important}
+ .atlas-site.nx-home .prism-portal-live .rift-hero-lightning{
+  animation:prism-blue-pulse 7.6s ease-in-out infinite!important;
+ }
 }
-@media(prefers-reduced-motion:reduce){.atlas-site .prism-portal-lights{display:none}}
+@media(prefers-reduced-motion:reduce){.atlas-site.nx-home .rift-hero-lightning{display:none}}
 .atlas-site.nx-home :is(.section,.cta){padding-block:clamp(3.4rem,7.2vw,7.3rem)}
 .atlas-site.nx-home .products{gap:clamp(1rem,2.3vw,2.05rem)}
 .atlas-site.nx-home .product-card{border-radius:16px}
@@ -211,11 +216,8 @@
 .atlas-site.nx-home .fivem-overview-grid,.atlas-site.nx-home .fivem-feature-grid,.atlas-site.nx-home .partner-preview-grid{gap:var(--prism-gap)}
 @media(max-width:620px){
  .atlas-site.nx-home .hero.hero-signature{min-height:initial}
- .atlas-site .rift-hero-art{width:100%;mask-image:linear-gradient(180deg,#000 65%,transparent 100%);height:350px}
- .atlas-site .rift-hero-art img{height:350px;object-position:center 26%}
- .atlas-site .prism-spark{width:54px;height:8px}
- .atlas-site .prism-spark-west{left:19%;top:15%}
- .atlas-site .prism-spark-east{right:17%;top:18%}
+ .atlas-site.nx-home .rift-hero-art{--portal-x:53.5%;--portal-y:53%;width:100%;height:350px;mask-image:linear-gradient(180deg,#000 65%,transparent 100%)}
+ .atlas-site.nx-home .rift-hero-art img{height:350px}
  .atlas-site .prism-dashboard-foot .button{width:100%}
 }
 

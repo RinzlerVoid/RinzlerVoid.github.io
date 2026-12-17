@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 425" width="610" height="425">
+ <defs><path id="bolts" d="M70 214l5-14 8-17-7-11 3-10 7-8 4-7 13-5 6-11 11-2 8-5 10-1 8-10 6-9 9-14 2-17 7-8 M135 125l4-10 2-8 7-8 5-3 M351 28l12-5 11-7 10-8 9-1 8-6 9-1 M565 120l6 7 1 11 12 3 10 7 6 10 4 12-8 11-5 8-2 7 M600 156l6-5 4-5 M97 355l11 7 7 7 4 11 9 7 9 7-2 10 7 9 7 9 M534 343l-10 10-7 12-14 12-8 7-6 9 2 9-9 12-4 8"/></defs>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <use href="#bolts" stroke="#246bff" stroke-width="7" opacity=".26"/>
+  <use href="#bolts" stroke="#23acff" stroke-width="3.2" opacity=".59"/>
+  <use href="#bolts" stroke="#b8f5ff" stroke-width="1.36" opacity=".94"/>
+ </g>
+</svg>
