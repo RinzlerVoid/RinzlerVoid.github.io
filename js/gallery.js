@@ -60,7 +60,7 @@
     viewer.setAttribute('aria-modal', 'true');
     const copy = galleryCopy[language];
     viewer.setAttribute('aria-label', copy.dialog);
-    viewer.innerHTML = `<button class="image-viewer-close" type="button" aria-label="${copy.close}">×</button><figure><img alt=""><figcaption></figcaption></figure>`;
+    viewer.innerHTML = `<button class="image-viewer-close" type="button" aria-label="${copy.close}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button><figure><img alt=""><figcaption></figcaption></figure>`;
     document.body.appendChild(viewer);
     viewer.addEventListener('click', (event) => { if (event.target === viewer || event.target.closest('.image-viewer-close')) closeViewer(); });
     return viewer;
@@ -75,7 +75,7 @@
     modal.querySelector('figcaption').textContent = button.dataset.caption || img.alt;
     modal.hidden = false;
     document.body.classList.add('viewer-open');
-    modal.querySelector('.image-viewer-close').focus();
+    modal.querySelector('.image-viewer-close').focus({preventScroll:true});
   }
   function closeViewer() {
     if (!viewer) return;
@@ -83,7 +83,7 @@
     const image = viewer.querySelector('img');
     image.removeAttribute('src');
     document.body.classList.remove('viewer-open');
-    if (currentButton) currentButton.focus();
+    if (currentButton) currentButton.focus({preventScroll:true});
     currentButton = null;
   }
   document.addEventListener('click', (event) => {
