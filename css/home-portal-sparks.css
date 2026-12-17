@@ -1,0 +1,114 @@
+/* Homepage portal. Keep the art and blue lightning on the same uncut frame.
+   Position the opening (not the asymmetric bitmap center) on the original axis. */
+.atlas-site.nx-home .hero-signature[data-prism-portal] {
+  --rift-width: max(710px, min(85vw, clamp(850px, 71.4vw, 1505px)));
+  --rift-xx: 57.6%;
+  --rift-yy: 49%;
+  --rift-top: 49%;
+  --rift-ratio: 1056 / 792;
+}
+.atlas-site.nx-home .hero-signature :is(.rift-hero-art, .nx-rift-particles) {
+  position: absolute;
+  inset: var(--rift-top) auto auto 50%;
+  width: var(--rift-width);
+  height: auto;
+  aspect-ratio: var(--rift-ratio);
+  transform: translate(calc(0% - var(--rift-xx)), calc(0% - var(--rift-yy)));
+}
+.atlas-site.nx-home .hero-signature .rift-hero-art {
+  /* Soft edges blend the newly visible cap and base into the hero. */
+  mask-image:
+    linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(180deg, transparent, #000 7%, #000 80%, transparent);
+  mask-composite: intersect;
+}
+.atlas-site.nx-home .hero-signature .rift-hero-art img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--rift-ratio);
+  object-fit: contain;
+}
+
+.atlas-site.nx-home .nx-rift-particles {
+  pointer-events: none;
+  z-index: 0;
+}
+.atlas-site.nx-home .nx-rift-sparks {
+  position: absolute;
+  top: var(--origin-y);
+  left: var(--origin-x);
+}
+.nx-rift-sparks-rise {
+  --origin-x: 20%; --origin-y: 30%;
+  --tone: #ff8cba; --core: #ffead7;
+  --angle: 35deg; --dx: -30px; --dy: -48px;
+}
+.nx-rift-sparks-blue {
+  --origin-x: 28%; --origin-y: 24%;
+  --tone: #398bff; --core: #b3f8ff;
+  --angle: -12deg; --dx: 8px; --dy: 44px;
+}
+.nx-rift-sparks-rose {
+  --origin-x: 79%; --origin-y: 15%;
+  --tone: #ff68d6; --core: #ffdafe;
+  --angle: 14deg; --dx: -7px; --dy: 41px;
+}
+
+.nx-rift-sparks i {
+  position: absolute;
+  display: block;
+  width: 2px;
+  height: var(--trail, 9px);
+  margin: -4px 0 0 -1px;
+  border-radius: 3px;
+  background: linear-gradient(var(--core), var(--tone), transparent);
+  box-shadow: 0 0 3px var(--tone);
+  opacity: 0;
+}
+.nx-rift-sparks-rise i:first-child { --tone: #ff9f53; --core: #ffeec2; }
+.nx-rift-sparks i:nth-child(2) { --lag: -1.6s; --speed: 4.6s; --travel: .69; --trail: 6px; }
+.nx-rift-sparks i:nth-child(3) { --lag: -2.8s; --speed: 5s; --travel: 1.14; --trail: 8px; }
+.nx-rift-sparks i:nth-child(4) { --lag: -.7s; --speed: 3.5s; --travel: .8; --trail: 5px; --tone: #ffb25f; }
+.nx-rift-sparks-blue { --start-lag: -.45s; }
+.nx-rift-sparks-rose { --start-lag: -1.25s; }
+
+@keyframes nx-rift-spark-drift {
+  0% { opacity: 0; transform: rotate(var(--angle)) scale(.5); }
+  5% { opacity: .73; }
+  11% { opacity: .68; }
+  24%, 100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--dx) * var(--travel, 1)), calc(var(--dy) * var(--travel, 1)), 0)
+      rotate(var(--angle)) scale(.48);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-site.nx-home .prism-portal-live .nx-rift-sparks i {
+    animation: nx-rift-spark-drift var(--speed, 4s) cubic-bezier(.2,.45,.55,1)
+      calc(var(--lag, 0s) + var(--start-lag, 0s)) infinite !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-site.nx-home .nx-rift-particles { display: none; }
+}
+@media (max-width: 620px) {
+  .atlas-site.nx-home .hero-signature[data-prism-portal] {
+    --rift-width: max(425px, 85vw);
+    --rift-xx: 53.5%;
+    --rift-yy: 53%;
+    --rift-top: 185.5px;
+    --rift-ratio: 610 / 425;
+  }
+  .nx-rift-sparks-rise {
+    --origin-x: 20.5%; --origin-y: 27%;
+    --dx: -17px; --dy: -29px;
+  }
+  .nx-rift-sparks-blue {
+    --origin-x: 21%; --origin-y: 34%;
+    --dx: 6px; --dy: 30px;
+  }
+  .nx-rift-sparks-rose {
+    --origin-x: 77%; --origin-y: 17%;
+    --dx: -5px; --dy: 28px;
+  }
+}
