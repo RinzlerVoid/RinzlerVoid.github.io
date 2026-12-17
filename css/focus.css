@@ -1,0 +1,27 @@
+/* Public website: no window-sized focus frame; keep keyboard and field cues. */
+:where(main,[role="main"],#main-content):focus {
+  outline: none;
+}
+
+body :where(a,button,summary,input,select,textarea,[role="button"],[role="link"],[tabindex],[contenteditable]):focus:not(:focus-visible) {
+  outline: none !important;
+}
+
+body :where(a,button,summary,input,select,textarea,[role="button"],[role="link"],[tabindex]:not([tabindex="-1"]),[contenteditable]):focus-visible {
+  outline: 2px solid #c4a8ff !important;
+  outline-offset: 3px;
+}
+
+/* Typing fields may match :focus-visible after a click; use a compact
+   inset cue instead of the browser's large exterior ring. */
+body :where(input:not([type]),input:is([type="text"],[type="email"],[type="password"],[type="search"],[type="tel"],[type="url"],[type="number"]),textarea,[contenteditable]):focus {
+  outline: 2px solid #c4a8ff !important;
+  outline-offset: -2px;
+}
+
+@media (forced-colors: active) {
+  body :where(a,button,summary,input,select,textarea,[role="button"],[role="link"],[tabindex]:not([tabindex="-1"]),[contenteditable]):focus-visible,
+  body :where(input:not([type]),input:is([type="text"],[type="email"],[type="password"],[type="search"],[type="tel"],[type="url"],[type="number"]),textarea,[contenteditable]):focus {
+    outline-color: Highlight !important;
+  }
+}
