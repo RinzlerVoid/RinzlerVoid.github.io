@@ -143,11 +143,32 @@ body.atlas-site.nx-home main > :is(.nx-home-future,.nx-home-questions) {
   text-decoration: underline;
   text-underline-offset: .22em;
 }
-.nx-home-answers summary:focus-visible,
-.nx-home-lower-link:focus-visible,
-.nx-home-finish-actions a:focus-visible {
-  outline: 2px solid #c4a8ff;
+/* This landmark gains focus through the skip link or a click on blank space.
+   Keep the focus target without outlining the entire content area. */
+body.atlas-site.nx-home #main-content:focus {
+  outline: none;
+}
+
+/* Style actual keyboard focus on the homepage, not ordinary pointer clicks. */
+body.atlas-site.nx-home :where(a,button,summary,input,select,textarea):focus-visible {
+  outline: 2px solid #c4a8ff !important;
   outline-offset: 3px;
+}
+
+/* The disclosure already has a row divider; a side accent is enough on Tab. */
+body.atlas-site.nx-home .nx-home-answers summary:focus {
+  outline: none !important;
+}
+body.atlas-site.nx-home .nx-home-answers summary:focus-visible {
+  box-shadow: inset 2px 0 #c4a8ff;
+  background-color: #a78bfa19;
+  border-radius: 4px;
+}
+@media (forced-colors: active) {
+  body.atlas-site.nx-home .nx-home-answers summary:focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 1px;
+  }
 }
 
 .nx-home-finish { padding-bottom: clamp(44px, 6vw, 76px); }
