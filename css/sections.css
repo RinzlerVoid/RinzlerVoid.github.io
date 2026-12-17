@@ -252,12 +252,34 @@
 .atlas-site[data-prism="partners"]{--chroma:#fc5437;--chroma-text:#ff774d;--chroma-ink:#170b0b;--chroma-panel:#211110;--chroma-edge:#aa4939}
 .atlas-site[data-system="nexora"],.atlas-site.nx-home .product-card.accent-nexora{--chroma:#ffb717;--chroma-text:#ffc13b;--chroma-ink:#160e05;--chroma-panel:#1a1108;--chroma-edge:#90631f}
 .atlas-site[data-system="nyvex"],.atlas-site.nx-home .product-card.accent-nyvex{--chroma:#ae4cff;--chroma-text:#c477ff;--chroma-ink:#13091e;--chroma-panel:#150c21;--chroma-edge:#7c36ad}
-.atlas-site[data-system="kryvex"],.atlas-site.nx-home .product-card.accent-kryvex{--chroma:#08d75c;--chroma-text:#27e66d;--chroma-ink:#07160d;--chroma-panel:#0a1a10;--chroma-edge:#188744}
-.atlas-site[data-system="veltrix"],.atlas-site.nx-home .product-card.accent-veltrix{--chroma:#ff2e23;--chroma-text:#ff5147;--chroma-ink:#160809;--chroma-panel:#1b0a0a;--chroma-edge:#a9372a}
+.atlas-site[data-system="kryvex"],.atlas-site.nx-home .product-card.accent-kryvex,
+.atlas-site.partner-page.theme-urban,.atlas-site.nx-home .partner-preview.urban-preview{--chroma:#08d75c;--chroma-text:#27e66d;--chroma-ink:#07160d;--chroma-panel:#0a1a10;--chroma-edge:#188744}
+.atlas-site[data-system="veltrix"],.atlas-site.nx-home .product-card.accent-veltrix,
+.atlas-site.partner-page.theme-mellis,.atlas-site.nx-home .partner-preview.mellis-preview{--chroma:#ff2e23;--chroma-text:#ff5147;--chroma-ink:#160809;--chroma-panel:#1b0a0a;--chroma-edge:#a9372a}
 .atlas-site[data-system="dashboard"],.atlas-site.nx-home .product-card.accent-dashboard{--chroma:#2d78ff;--chroma-text:#58a1ff;--chroma-ink:#091127;--chroma-panel:#0b1429;--chroma-edge:#345ea6}
 .atlas-site[data-system="synvex"],.atlas-site.nx-home .product-card.accent-synvex{--chroma:#00bde9;--chroma-text:#15d3f8;--chroma-ink:#07131c;--chroma-panel:#0a1721;--chroma-edge:#167e9c}
 .atlas-site[data-system],.atlas-site:is([data-prism="docs"],[data-prism="support"],[data-prism="legal"],[data-prism="profile"],[data-prism="premium"],[data-prism="partners"]){
  --prism:var(--chroma-text);--prism-ink:var(--chroma-ink);--prism-panel:var(--chroma-panel);--prism-edge:var(--chroma-edge);
+}
+/* Partner accents follow their individual palettes, without tinting artwork. */
+.atlas-site.partner-page:is(.theme-urban,.theme-mellis){
+ --partner-accent:var(--chroma-text);
+ --partner-accent-soft:color-mix(in srgb,var(--chroma) 11%,transparent)
+}
+.atlas-site.partner-page:is(.theme-urban,.theme-mellis) .partner-hero{
+ border-bottom-color:var(--chroma-edge)
+}
+.atlas-site.partner-page:is(.theme-urban,.theme-mellis) :is(.partner-eyebrow,.prism-index-label,.partner-hero h1 span,main .kicker,main .text-link){
+ color:var(--chroma-text)
+}
+.atlas-site.partner-page:is(.theme-urban,.theme-mellis) :is(.partner-eyebrow,.partner-checklist){
+ background:var(--chroma-panel);border-color:var(--chroma-edge)
+}
+.atlas-site.partner-page:is(.theme-urban,.theme-mellis) .portfolio-filters button.is-active{
+ background:var(--chroma-panel);border-color:var(--chroma-text);color:var(--chroma-text)
+}
+.atlas-site.nx-home .nova-creators .partner-preview:is(.urban-preview,.mellis-preview){
+ --studio:var(--chroma);--studio-text:var(--chroma-text);--studio-ink:var(--chroma-panel)
 }
 .atlas-site.atlas-site{
  background:#090812;color:#eeebf6;--prism-copy:#d1cedf;--atlas-gold:#ffb843
