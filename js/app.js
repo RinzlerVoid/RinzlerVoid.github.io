@@ -415,7 +415,7 @@ return;
 
       const subject = encodeURIComponent(`[NEKRONEX Support] ${data.get("subject")}`);
       const body = encodeURIComponent(`${copy.name}: ${data.get("name")}\n${copy.email}: ${data.get("email")}\n${copy.category}: ${data.get("category")}\n\n${data.get("message")}`);
-      window.location.href = `mailto:nekronex.support@gmail.com?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:support@nekronex.com?subject=${subject}&body=${body}`;
     });
 
     window.NekroSupport = { open: () => setOpen(true), close: () => setOpen(false) };
