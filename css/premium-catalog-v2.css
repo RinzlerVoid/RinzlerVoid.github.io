@@ -80,10 +80,6 @@
 }
 
 /* Illustrative animation for paid plans. The Free example stays static. */
-.nx-preview-motion{display:inline-flex;align-items:center;min-height:32px;max-width:100%;padding:4px 9px;margin-top:7px;border:1px solid var(--nx-cat-border);border-radius:8px;background:transparent;color:var(--nx-cat-muted);font:inherit;font-size:.8rem;cursor:pointer}
-.nx-preview-motion:hover:not(:disabled){background:#27283a;color:var(--nx-cat-text)}
-.nx-preview-motion:focus-visible{outline:2px solid #ccadff;outline-offset:3px}
-.nx-preview-motion:disabled{cursor:default;opacity:.8}
 .nx-discord-example[data-preview-look]{--plan-accent:var(--nx-preview-accent);--plan-fg:color-mix(in srgb,var(--nx-preview-accent) 60%,white)}
 .nx-discord-example[data-preview-look] .nx-demo-avatar{color:var(--plan-fg);border:1px solid var(--plan-accent);background:linear-gradient(140deg,color-mix(in srgb,var(--plan-accent) 45%,#14121c),#151928)}
 .nx-discord-example[data-preview-look="1"] .nx-demo-avatar{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--plan-accent) 36%,#14121c) 0 6px,#151928 6px 13px)}

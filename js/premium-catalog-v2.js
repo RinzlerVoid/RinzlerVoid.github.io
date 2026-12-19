@@ -373,14 +373,42 @@ const nxCatalogText={
   ]
 };
 
-const nxCatalogMotion = {
- es: ['Pausar animación','Reanudar animación','Animación desactivada','Bienvenidas y roles','Alertas de la comunidad','Soporte del servidor'],
- en: ['Pause animation','Resume animation','Animation disabled','Welcomes and roles','Community alerts','Server support'],
- pt: ['Pausar animação','Retomar animação','Animação desativada','Boas-vindas e cargos','Alertas da comunidade','Suporte do servidor'],
- fr: ['Mettre en pause','Reprendre l’animation','Animation désactivée','Accueil et rôles','Alertes de la communauté','Assistance du serveur'],
- de: ['Animation pausieren','Animation fortsetzen','Animation deaktiviert','Begrüßung und Rollen','Community-Benachrichtigungen','Server-Support'],
- id: ['Jeda animasi','Lanjutkan animasi','Animasi dinonaktifkan','Sambutan dan peran','Notifikasi komunitas','Dukungan server'],
- sv: ['Pausa animationen','Återuppta animationen','Animationen är avstängd','Välkomstmeddelanden och roller','Communityaviseringar','Serversupport']
+const nxCatalogBios = {
+  "es": [
+    "Bienvenidas y roles",
+    "Alertas de la comunidad",
+    "Soporte del servidor"
+  ],
+  "en": [
+    "Welcomes and roles",
+    "Community alerts",
+    "Server support"
+  ],
+  "pt": [
+    "Boas-vindas e cargos",
+    "Alertas da comunidade",
+    "Suporte do servidor"
+  ],
+  "fr": [
+    "Accueil et rôles",
+    "Alertes de la communauté",
+    "Assistance du serveur"
+  ],
+  "de": [
+    "Begrüßung und Rollen",
+    "Community-Benachrichtigungen",
+    "Server-Support"
+  ],
+  "id": [
+    "Sambutan dan peran",
+    "Notifikasi komunitas",
+    "Dukungan server"
+  ],
+  "sv": [
+    "Välkomstmeddelanden och roller",
+    "Communityaviseringar",
+    "Serversupport"
+  ]
 };
 const nxCatalogEffects = {
   "es": [
@@ -439,7 +467,6 @@ const nxCatalogEffects = {
  const tabs=root.querySelector('.nx-catalog-tabs');
  const stage=root.querySelector('.nx-catalog-preview');
  const box=stage.querySelector('.nx-demo-single');
- const motionButton=stage.querySelector('[data-preview-motion]');
  const name=box.querySelector('[data-preview-alias]');
  const previousName=box.querySelector('[data-preview-alias-last]');
  const avatar=box.querySelector('[data-preview-avatar]');
@@ -460,7 +487,7 @@ const nxCatalogEffects = {
  const free={name:'NYVEX',a:'',b:'',src:'/assets/products/branding/nyvex-avatar.webp'};
  let preloads=[];
  function preload(){if(preloads.length)return;preloads=looks.map(({src})=>{const file=new Image();file.src=src;return file;});}
- let currentLocale='es', selected='0', frame=0, timer=null, paused=false, shown=free, animations=[];
+ let currentLocale='es', selected='0', frame=0, timer=null, shown=free, animations=[];
  let onScreen=typeof IntersectionObserver!=='function';
  function clearFades(){
   animations.forEach(animation=>animation.cancel());
@@ -476,10 +503,10 @@ const nxCatalogEffects = {
  }
  function render(animate=false){
   const look=selected==='0'?free:looks[frame], strings=nxCatalogText[currentLocale]||nxCatalogText.es;
-  const labels=nxCatalogMotion[currentLocale]||nxCatalogMotion.es;
+  const bios=nxCatalogBios[currentLocale]||nxCatalogBios.es;
   if(shown!==look){
    clearFades();
-   const mayFade=animate&&onScreen&&!document.hidden&&!reduce.matches&&!paused&&typeof name.animate==='function';
+   const mayFade=animate&&onScreen&&!document.hidden&&!reduce.matches&&typeof name.animate==='function';
    if(mayFade){
     applyName(previousName,shown);
     previousAvatar.src=shown.src;
@@ -502,7 +529,7 @@ const nxCatalogEffects = {
   }
   box.style.setProperty('--nx-preview-accent',look.a||'#8993a5');
   box.dataset.previewIndex=selected;
-  bio.textContent=labels[3+frame];
+  bio.textContent=bios[frame];
   const effects=nxCatalogEffects[currentLocale]||nxCatalogEffects.es;
   previewOnly.textContent=effects[0];
   verifiedName.textContent=effects[4];
@@ -511,8 +538,6 @@ const nxCatalogEffects = {
   else{delete box.dataset.previewEffect;effectName.textContent='';}
   note.textContent=strings[selected==='2'?8:7];
   note.hidden=selected==='0';
-  motionButton.textContent=labels[reduce.matches?2:paused?1:0];
-  motionButton.disabled=reduce.matches;
  }
  function translate(lang){
   const key=String(lang||document.documentElement.lang||'es').toLowerCase().split('-')[0];
@@ -525,14 +550,14 @@ const nxCatalogEffects = {
   render();
  }
  function run(){
-  const running=selected!=='0' && onScreen && !document.hidden && !reduce.matches && !paused;
+  const running=selected!=='0' && onScreen && !document.hidden && !reduce.matches;
   box.dataset.demoMotion=running?'running':'idle';
   if(!running && timer!==null){window.clearInterval(timer);timer=null;clearFades();}
   if(running && timer===null){
    timer=window.setInterval(()=>{
     frame=(frame+1)%looks.length;
     render(true);
-   },2800);
+   },4000);
   }
  }
  const show=()=>{
@@ -545,10 +570,8 @@ const nxCatalogEffects = {
   new IntersectionObserver(([entry])=>{
    onScreen=entry.isIntersecting;
    run();
-  },{threshold:0}).observe(stage);
+  },{threshold:0}).observe(box);
  }
- motionButton.addEventListener('click',()=>{paused=!paused;run();render();});
- motionButton.hidden=false;
  document.addEventListener('visibilitychange',run);
  reduce.addEventListener('change',()=>{run();render();});
  window.addEventListener('nekronex:language',ev=>translate(ev.detail?.lang));
