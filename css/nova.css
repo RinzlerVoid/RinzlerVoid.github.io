@@ -275,3 +275,18 @@
  .atlas-site.nx-docs .nova-doc-hero>.nova-doc-composition{grid-template-columns:minmax(0,1fr);gap:1.4rem}
  .nova-doc-cover{justify-self:start}
 }
+
+/* Metallic Premium shortcut, shared by desktop navigation and the mobile menu. */
+.site-header :is(.nav-links,.mobile-menu)>a[data-i18n="premium"]:is([href="/premium/"],[href="/sv/premium/"]){
+ color:#f3ddff;border-radius:999px;
+ background:linear-gradient(110deg,#170e24,#39204e) padding-box,
+  linear-gradient(115deg,#6a3b97 0%,#ae4cff 39%,#eacbff 47%,#d66bf2 55%,#9c46e8 73%,#65389e 100%) border-box;
+ border:1px solid transparent;
+ box-shadow:0 0 12px #a84ce736,inset 0 1px #f4d9ff20;
+}
+@media(hover:hover) and (pointer:fine){
+ .site-header :is(.nav-links,.mobile-menu)>a[data-i18n="premium"]:is([href="/premium/"],[href="/sv/premium/"]):hover{color:#fff1ff;box-shadow:0 0 15px #bc62fa60,inset 0 1px #f4d9ff32}
+}
+@media(forced-colors:active){
+ .site-header :is(.nav-links,.mobile-menu)>a[data-i18n="premium"]:is([href="/premium/"],[href="/sv/premium/"]){color:LinkText;background:Canvas;border-color:LinkText;box-shadow:none}
+}

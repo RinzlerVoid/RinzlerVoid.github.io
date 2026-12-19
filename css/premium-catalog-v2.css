@@ -321,3 +321,30 @@
  .nx-catalog-v2 .nx-catalog-tabs label>span::after{background:ButtonText}
  .nx-catalog-v2 .nx-tier-grid .nx-plan.nx-plan-pro h3{text-shadow:none}
 }
+
+/* Keep the demo selectors consistent with the Dashboard's compact plan pills. */
+.nx-catalog-v2 .nx-catalog-tabs{
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;
+}
+.nx-catalog-v2 .nx-catalog-tabs label{flex:none}
+.nx-catalog-v2 .nx-catalog-tabs label.nx-plan-free{--nx-tab-surface:#2b303a;--nx-tab-edge:#778191;--nx-tab-ink:#e3e7ee}
+.nx-catalog-v2 .nx-catalog-tabs label.nx-plan-premium{--nx-tab-surface:#49206a;--nx-tab-edge:#ae4cff;--nx-tab-ink:#f0d7ff}
+.nx-catalog-v2 .nx-catalog-tabs label.nx-plan-pro{--nx-tab-surface:#49320b;--nx-tab-edge:#ffb717;--nx-tab-ink:#fff0bd}
+.nx-catalog-v2 .nx-catalog-tabs label>span,
+.nx-catalog-v2 .nx-catalog-tabs label:is(.nx-plan-free,.nx-plan-premium,.nx-plan-pro):hover>span,
+.nx-catalog-v2 .nx-catalog-tabs label:is(.nx-plan-free,.nx-plan-premium,.nx-plan-pro) input:checked+span{
+ min-height:34px;padding:5px 12px;border-radius:999px;white-space:nowrap;
+ border-color:var(--nx-tab-edge);line-height:1.2;font-size:.82rem;background:var(--nx-tab-surface);
+}
+.nx-catalog-v2 .nx-catalog-tabs label>span::before{background:currentColor;opacity:.64}
+.nx-catalog-v2 .nx-catalog-tabs label:is(.nx-plan-free,.nx-plan-premium,.nx-plan-pro) input:checked+span::before{opacity:1}
+.nx-catalog-v2 .nx-catalog-tabs label>span::after{content:none}
+.nx-catalog-v2 .nx-catalog-tabs label:is(.nx-plan-free,.nx-plan-premium,.nx-plan-pro) input:checked+span{
+ box-shadow:inset 0 0 0 1px var(--nx-tab-ink),0 0 12px color-mix(in srgb,var(--nx-tab-edge) 35%,transparent);
+}
+@media(forced-colors:active){
+ .nx-catalog-v2 .nx-catalog-tabs label>span,
+ .nx-catalog-v2 .nx-catalog-tabs label:is(.nx-plan-free,.nx-plan-premium,.nx-plan-pro):hover>span,
+ .nx-catalog-v2 .nx-catalog-tabs label:is(.nx-plan-free,.nx-plan-premium,.nx-plan-pro) input:checked+span{color:ButtonText;background:Canvas;border-color:ButtonText}
+ .nx-catalog-v2 .nx-catalog-tabs label:is(.nx-plan-free,.nx-plan-premium,.nx-plan-pro) input:checked+span{border-color:Highlight}
+}
