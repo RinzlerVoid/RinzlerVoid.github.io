@@ -131,6 +131,10 @@
  color:var(--plan-title);
  text-shadow:0 0 18px var(--plan-light);
 }
+.nx-catalog-v2 .nx-tier-grid .nx-plan.nx-plan-pro h3{
+ color:#ffd36c;
+ text-shadow:0 0 7px #ffca5b9e,0 0 21px #ffb71770;
+}
 .nx-catalog-v2 .nx-tier-grid .nx-plan:is(.nx-plan-premium,.nx-plan-pro) .nx-plan-label{
  display:inline-flex;align-self:flex-start;
  border:1px solid var(--plan-line);border-radius:999px;
