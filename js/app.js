@@ -3,6 +3,43 @@
 
   const LANG_KEY = "nekronex-language-v3";
   const COOKIE_KEY = "nekronex-cookie-consent-v3";
+  const supportPrivacy = {
+    "es": {
+      "purpose": "Los datos que incluyás se usan para atender tu consulta. Esta web no envía el formulario: prepara un borrador en tu aplicación de correo.",
+      "name": "Nombre (opcional)",
+      "email": "Correo alternativo (opcional)"
+    },
+    "en": {
+      "purpose": "The details you include are used to handle your request. This site doesn’t submit the form; it opens a draft in your email app.",
+      "name": "Name (optional)",
+      "email": "Alternative reply email (optional)"
+    },
+    "pt": {
+      "purpose": "Os dados que você incluir serão usados para atender à sua solicitação. O site não envia o formulário: ele abre um rascunho no seu aplicativo de e-mail.",
+      "name": "Nome (opcional)",
+      "email": "E-mail alternativo (opcional)"
+    },
+    "de": {
+      "purpose": "Deine Angaben werden zur Bearbeitung deiner Anfrage verwendet. Die Website sendet das Formular nicht ab, sondern öffnet einen Entwurf in deiner E-Mail-App.",
+      "name": "Name (optional)",
+      "email": "Alternative E-Mail-Adresse (optional)"
+    },
+    "fr": {
+      "purpose": "Les informations saisies servent à traiter votre demande. Ce site n’envoie pas le formulaire : il ouvre un brouillon dans votre application de messagerie.",
+      "name": "Nom (facultatif)",
+      "email": "Adresse de réponse secondaire (facultative)"
+    },
+    "id": {
+      "purpose": "Data yang Anda sertakan digunakan untuk menangani permintaan Anda. Situs ini tidak mengirim formulir; situs membuka draf di aplikasi email Anda.",
+      "name": "Nama (opsional)",
+      "email": "Email balasan alternatif (opsional)"
+    },
+    "sv": {
+      "purpose": "Uppgifterna du anger används för att hantera din förfrågan. Webbplatsen skickar inte formuläret utan öppnar ett utkast i din e-postapp.",
+      "name": "Namn (valfritt)",
+      "email": "Alternativ e-postadress (valfritt)"
+    }
+  };
   const langLabels = {
     es: { flag: "es", name: "Español" },
     en: { flag: "en", name: "English" },
@@ -154,7 +191,7 @@
     window.nxLocaleNavigation?.markLanguage(lang);
     window.dispatchEvent(new CustomEvent("nekronex:language", { detail: { lang } }));
     try { document.querySelector(".nx-support-widget")?._render?.(); } catch {}
-    try { renderCookieLanguage(); } catch {}
+    try { renderPrivacyLinkLanguage(); } catch {}
   }
   function setupLanguage() {
     const wraps = [...document.querySelectorAll(".lang")];
@@ -328,12 +365,12 @@
           <div class="nx-support-section-title"><span>02</span><span data-support-ui="templates"></span></div>
           <div class="nx-support-templates"></div>
           <div class="nx-support-section-title"><span>03</span><span data-support-ui="details"></span></div><div class="nx-support-fields">
-            <label><span data-support-ui="name"></span><input name="name" autocomplete="name" required></label>
-            <label><span data-support-ui="email"></span><input type="email" name="email" autocomplete="email" required></label>
+            <label><span data-support-ui="name"></span><input name="name" autocomplete="name"></label>
+            <label><span data-support-ui="email"></span><input type="email" name="email" autocomplete="email"></label>
             <label class="wide"><span data-support-ui="subject"></span><input name="subject" required></label>
             <label class="wide"><span data-support-ui="message"></span><textarea name="message" rows="5" required></textarea></label>
           </div>
-          <p class="nx-support-privacy-note" data-support-ui="privacy"></p><a class="nx-support-privacy-link" href="${swedishRoute ? "/sv/legal/privacy/" : "/legal/privacy/"}" data-i18n="privacy"></a><p class="nx-support-status-msg" role="status" aria-live="polite" data-support-status hidden></p>
+          <p class="nx-support-privacy-note" data-support-ui="purpose"></p><p class="nx-support-privacy-note" data-support-ui="privacy"></p><a class="nx-support-privacy-link" href="${swedishRoute ? "/sv/legal/privacy/" : "/legal/privacy/"}" data-i18n="privacy"></a><p class="nx-support-status-msg" role="status" aria-live="polite" data-support-status hidden></p>
           <div class="nx-support-actions"><button type="button" class="nx-support-secondary" data-support-close></button><button type="submit" class="nx-support-primary"><span data-support-ui="email_action"></span><span>↗</span></button></div>
         </form>
       </section>
@@ -401,7 +438,7 @@
       event.preventDefault();
       const copy = uiText[currentLang] || uiText.es;
       const data = new FormData(form);
-      if (!form.checkValidity() || ["name","email","subject","message"].some(key => !String(data.get(key) || "").trim())) {
+      if (!form.checkValidity() || ["subject","message"].some(key => !String(data.get(key) || "").trim())) {
         status.hidden = false;
         status.className = "nx-support-status-msg error";
         status.textContent = getTranslationCatalog()[currentLang]?.nx_sp_invalid || copy.missing;
@@ -414,7 +451,11 @@ return;
       status.textContent = copy.sent;
 
       const subject = encodeURIComponent(`[NEKRONEX Support] ${data.get("subject")}`);
-      const body = encodeURIComponent(`${copy.name}: ${data.get("name")}\n${copy.email}: ${data.get("email")}\n${copy.category}: ${data.get("category")}\n\n${data.get("message")}`);
+      const details = [["name", copy.name], ["email", copy.email]]
+        .map(([key, label]) => [label, String(data.get(key) || "").trim()])
+        .filter(([, value]) => value)
+        .map(([label, value]) => `${label}: ${value}\n`).join("");
+      const body = encodeURIComponent(`${details}${copy.category}: ${data.get("category")}\n\n${data.get("message")}`);
       window.location.href = `mailto:support@nekronex.com?subject=${subject}&body=${body}`;
     });
 
@@ -429,7 +470,7 @@ return;
       widget.querySelectorAll(".nx-support-category").forEach(b => b.setAttribute("aria-pressed", String(b.classList.contains("active"))));
       widget.querySelectorAll("[data-support-ui]").forEach((el) => {
         const key = el.getAttribute("data-support-ui");
-        el.textContent = extra["nx_sp_" + key] || copy[key] || key;
+        el.textContent = (supportPrivacy[currentLang] || supportPrivacy.es)[key] || extra["nx_sp_" + key] || copy[key] || key;
       });
       widget.querySelectorAll("input, textarea").forEach((el) => {
         const key = el.name === "name" ? "placeholderName" : el.name === "email" ? "placeholderEmail" : el.name === "subject" ? "placeholderSubject" : el.name === "message" ? "placeholderMessage" : "";
@@ -474,34 +515,25 @@ return;
     }
   }
 
-  function renderCookieLanguage() {
-    const banner = document.querySelector(".nx-cookie-banner");
-    if (!banner) return;
-    const catalog = getTranslationCatalog();
-    const d = catalog[currentLang] || catalog.es || {};
-    const copy = {
-      title: d.cookie_title || "Privacidad y almacenamiento local",
-      description: d.cookie_description || "Usamos almacenamiento local para recordar idioma y preferencias.",
-      reject: d.cookie_reject || "Rechazar",
-      accept: d.cookie_accept || "Aceptar"
-    };
-    banner.querySelector("[data-i18n='cookie_title']")?.replaceChildren(document.createTextNode(copy.title));
-    banner.querySelector("[data-i18n='cookie_description']")?.replaceChildren(document.createTextNode(copy.description));
-    banner.querySelector("[data-i18n='cookie_reject']")?.replaceChildren(document.createTextNode(copy.reject));
-    banner.querySelector("[data-i18n='cookie_accept']")?.replaceChildren(document.createTextNode(copy.accept));
-    banner.querySelector("[data-i18n='nx_cookie_more']")?.replaceChildren(document.createTextNode(d.nx_cookie_more || "Más información"));
+  function renderPrivacyLinkLanguage() {
+    const label = getTranslationCatalog()[currentLang]?.nx_legal_cookies_h0
+      || ({ es: "Cookies y almacenamiento local", en: "Cookies and local storage", pt: "Cookies e armazenamento local",
+        de: "Cookies und lokaler Speicher", fr: "Cookies et stockage local", id: "Cookie dan penyimpanan lokal",
+        sv: "Kakor och lokal lagring" })[currentLang];
+    document.querySelectorAll("[data-nx-storage-link]").forEach(link => { link.textContent = label; });
   }
 
-  function setupCookies() {
-    if (storage.get(COOKIE_KEY)) return;
-    const banner = document.createElement("aside");
-    banner.className = "nx-cookie-banner";
-    banner.innerHTML = `<div><span class="nx-cookie-icon">◌</span><div><strong data-i18n="cookie_title">Privacidad y almacenamiento local</strong><p data-i18n="cookie_description">Usamos almacenamiento local para recordar idioma y preferencias.</p><a href="${swedishRoute ? "/sv/legal/cookies/" : "/legal/cookies/"}" data-i18n="nx_cookie_more" style="color:var(--cyan);text-decoration:underline">Más información</a></div></div><div><button class="nx-cookie-secondary" data-cookie-reject data-i18n="cookie_reject">Rechazar</button><button class="nx-cookie-primary" data-cookie-accept data-i18n="cookie_accept">Aceptar</button></div>`;
-    document.body.appendChild(banner);
-    renderCookieLanguage();
-    const close = (choice) => { storage.set(COOKIE_KEY, choice); banner.remove(); };
-    banner.querySelector("[data-cookie-reject]").addEventListener("click", () => close("necessary"));
-    banner.querySelector("[data-cookie-accept]").addEventListener("click", () => close("all"));
+  function setupStorageNotice() {
+    // The previous banner stored an answer but enabled no optional services.
+    // Do not carry that answer forward as consent for a future integration.
+    storage.remove(COOKIE_KEY);
+    const policy = document.querySelector('footer a[href="/legal/privacy/"], footer a[href="/sv/legal/privacy/"]');
+    if (!policy || policy.parentElement.querySelector("[data-nx-storage-link]")) return;
+    const link = document.createElement("a");
+    link.href = swedishRoute ? "/sv/legal/cookies/" : "/legal/cookies/";
+    link.dataset.nxStorageLink = "";
+    policy.after(link);
+    renderPrivacyLinkLanguage();
   }
 
   // Only small compositor-friendly lights move. No canvas, pointer or scroll loop.
@@ -534,7 +566,7 @@ return;
     safe("faq", setupFaq);
     safe("portal-lights", setupPortalLights);
     safe("smooth-anchors", setupSmoothAnchors);
-    safe("cookies", setupCookies);
+    safe("storage notice", setupStorageNotice);
     safe("support-widget", createSupportWidget);
     safe("translate", () => translatePage(currentLang));
     window.dispatchEvent(new CustomEvent("nekronex:ready"));
