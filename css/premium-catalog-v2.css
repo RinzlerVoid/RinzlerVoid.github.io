@@ -113,11 +113,19 @@
 }
 .nx-catalog-v2 .nx-tier-grid .nx-plan:is(.nx-plan-premium,.nx-plan-pro){
  border:1px solid var(--plan-line);
+ position:relative;
+ isolation:isolate;
  background:
   var(--plan-foil) top/100% 3px no-repeat,
-  var(--plan-stroke) top right/220px 115px no-repeat,
   radial-gradient(ellipse at top right,var(--plan-light),transparent 62%),
   linear-gradient(155deg,var(--plan-surface),var(--nx-cat-panel) 58%);
+}
+/* A feathered reflection across the card, without an internal image edge. */
+.nx-catalog-v2 .nx-tier-grid .nx-plan:is(.nx-plan-premium,.nx-plan-pro)::before{
+ content:"";position:absolute;inset:2px 0 0;border-radius:inherit;
+ background:var(--plan-stroke);pointer-events:none;opacity:.9;z-index:-1;
+ -webkit-mask-image:radial-gradient(ellipse 72% 52% at 95% 0%,#000 9%,#0009 37%,transparent 84%);
+ mask-image:radial-gradient(ellipse 72% 52% at 95% 0%,#000 9%,#0009 37%,transparent 84%);
 }
 .nx-catalog-v2 .nx-tier-grid .nx-plan:is(.nx-plan-premium,.nx-plan-pro) h3{
  color:var(--plan-title);
@@ -133,7 +141,7 @@
  border-color:var(--plan-accent);
 }
 .nx-catalog-v2 .nx-catalog-table thead :is(.nx-plan-premium,.nx-plan-pro){
- background:var(--plan-foil) bottom/100% 2px no-repeat,var(--plan-stroke) top right/150px 70px no-repeat,var(--plan-bg);
+ background:var(--plan-foil) bottom/100% 2px no-repeat,radial-gradient(ellipse at top right,var(--plan-light),transparent 72%),var(--plan-bg);
  border-bottom-color:var(--plan-line);
 }
 @media(hover:hover) and (pointer:fine){
