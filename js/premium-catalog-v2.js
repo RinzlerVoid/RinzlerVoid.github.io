@@ -388,49 +388,49 @@ const nxCatalogEffects = {
     "Neón",
     "Prisma",
     "Aurora",
-    "Verificado"
+    "Aplicación verificada"
   ],
   "en": [
     "Colors and effects are preview-only. They do not change the bot’s name in Discord.",
     "Neon",
     "Prism",
     "Aurora",
-    "Verified"
+    "Verified app"
   ],
   "pt": [
     "As cores e os efeitos aparecem só nesta prévia. Eles não alteram o nome do bot no Discord.",
     "Neon",
     "Prisma",
     "Aurora",
-    "Verificado"
+    "Aplicativo verificado"
   ],
   "fr": [
     "Les couleurs et les effets ne s’affichent que dans cet aperçu. Ils ne changent pas le nom du bot dans Discord.",
     "Néon",
     "Prisme",
     "Aurora",
-    "Vérifié"
+    "Application vérifiée"
   ],
   "de": [
     "Farben und Effekte sind nur in dieser Vorschau sichtbar. Sie ändern den Bot-Namen in Discord nicht.",
     "Neon",
     "Prisma",
     "Polarlicht",
-    "Verifiziert"
+    "Verifizierte App"
   ],
   "id": [
     "Warna dan efek hanya tampil dalam pratinjau ini. Nama bot di Discord tidak berubah.",
     "Neon",
     "Prisma",
     "Aurora",
-    "Terverifikasi"
+    "Aplikasi terverifikasi"
   ],
   "sv": [
     "Färger och effekter visas bara här i förhandsvisningen. De ändrar inte botens namn i Discord.",
     "Neon",
     "Prisma",
     "Norrsken",
-    "Verifierad"
+    "Verifierad app"
   ]
 };
 (() => {

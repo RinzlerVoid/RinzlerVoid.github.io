@@ -175,8 +175,10 @@
  object-fit:cover;border-radius:50%;border:1px solid #3d4053;background:#181a26;
 }
 .nx-demo-identity{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-height:20px;}
-.nx-demo-alias-stack{display:inline-grid;align-items:center;min-width:3.5rem;line-height:1.3;}
-.nx-demo-alias-stack>strong{grid-area:1/1;isolation:isolate;font-size:1rem;font-weight:800;color:#eeeef5;}
+.nx-demo-alias-stack{display:inline-block;position:relative;line-height:1.3;max-inline-size:100%;}
+.nx-demo-alias-stack>[data-preview-alias]{display:block;}
+.nx-demo-alias-stack>[data-preview-alias-last]{position:absolute;inset:0 auto auto 0;max-inline-size:100%;white-space:nowrap;overflow:hidden;pointer-events:none;}
+.nx-demo-alias-stack>strong{isolation:isolate;white-space:nowrap;font-size:1rem;font-weight:800;color:#eeeef5;}
 .nx-demo-alias-stack>strong.is-custom{
  color:var(--nx-name-a);
 }
