@@ -366,29 +366,74 @@ const nxCatalogText={
   ]
 };
 
+const nxCatalogMotion = {
+ es: ['Pausar animación','Reanudar animación','Animación desactivada','Bienvenidas y roles','Alertas de la comunidad','Soporte del servidor'],
+ en: ['Pause animation','Resume animation','Animation disabled','Welcomes and roles','Community alerts','Server support'],
+ pt: ['Pausar animação','Retomar animação','Animação desativada','Boas-vindas e cargos','Alertas da comunidade','Suporte do servidor'],
+ fr: ['Mettre en pause','Reprendre l’animation','Animation désactivée','Accueil et rôles','Alertes de la communauté','Assistance du serveur'],
+ de: ['Animation pausieren','Animation fortsetzen','Animation deaktiviert','Begrüßung und Rollen','Community-Benachrichtigungen','Server-Support'],
+ id: ['Jeda animasi','Lanjutkan animasi','Animasi dinonaktifkan','Sambutan dan peran','Notifikasi komunitas','Dukungan server'],
+ sv: ['Pausa animationen','Återuppta animationen','Animationen är avstängd','Välkomstmeddelanden och roller','Communityaviseringar','Serversupport']
+};
 (() => {
  const root=document.querySelector('.nx-catalog-v2');
  if(!root)return;
+ const tabs=root.querySelector('.nx-catalog-tabs');
+ const stage=root.querySelector('.nx-catalog-preview');
+ const motionButton=stage.querySelector('[data-preview-motion]');
+ const canHover=window.matchMedia('(hover: hover) and (pointer: fine)');
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const examples=[...root.querySelectorAll('[data-preview-index]')];
+ const looks=[
+  {name:'Nyra', mark:'N', color:'#c28bff', pattern:'0'},
+  {name:'Lumen', mark:'L', color:'#67dceb', pattern:'1'},
+  {name:'Orion', mark:'O', color:'#f2c275', pattern:'2'}
+ ];
+ let currentLocale='es', temporary='', selected='0', frame=0, timer=null, paused=false;
+ let onScreen=typeof IntersectionObserver!=='function';
+ function render(animate=false){
+  const look=looks[frame], labels=nxCatalogMotion[currentLocale]||nxCatalogMotion.es;
+  for(const el of examples.filter(item=>item.dataset.previewIndex!=='0')){
+   el.dataset.previewLook=look.pattern;
+   el.style.setProperty('--nx-preview-accent',look.color);
+   el.querySelector('[data-preview-alias]').textContent=look.name;
+   el.querySelector('[data-preview-avatar]').textContent=look.mark;
+   const banner=el.querySelector('[data-preview-banner]');
+   const bio=el.querySelector('[data-preview-bio]');
+   if(banner)banner.textContent=look.name.toUpperCase();
+   if(bio)bio.textContent=labels[3+frame];
+   if(animate&&!el.hidden&&typeof el.animate==='function')el.animate(
+     [{opacity:.83},{opacity:1}],{duration:190,easing:'ease-out'}
+   );
+  }
+  motionButton.textContent=labels[reduce.matches?2:paused?1:0];
+  motionButton.disabled=reduce.matches;
+ }
  function translate(lang){
   const key=String(lang||document.documentElement.lang||'es').toLowerCase().split('-')[0];
+  currentLocale=key;
   const strings=nxCatalogText[key]||nxCatalogText.es;
   root.querySelectorAll('[data-catalog-copy]').forEach(el=>{
    const value=strings[Number(el.dataset.catalogCopy)];
    if(value!==undefined && value!==el.textContent)el.textContent=value;
   });
+  render();
  }
- translate();
- window.addEventListener('nekronex:language',ev=>translate(ev.detail?.lang));
- // The established site runtime controls active locale and navigation.
- window.addEventListener('nekronex:ready',()=>translate());
- const tabs=root.querySelector('.nx-catalog-tabs');
- const canHover=window.matchMedia('(hover: hover) and (pointer: fine)');
- const examples=[...root.querySelectorAll('[data-preview-index]')];
- let temporary='';
- const show=()=> {
-  const selected=temporary||tabs.querySelector('input:checked')?.value||'0';
+ function run(){
+  const running=selected!=='0' && onScreen && !document.hidden && !reduce.matches && !paused;
+  if(!running && timer!==null){window.clearInterval(timer);timer=null;}
+  if(running && timer===null){
+   timer=window.setInterval(()=>{
+    frame=(frame+1)%looks.length;
+    render(true);
+   },2800);
+  }
+ }
+ const show=()=>{
+  selected=temporary||tabs.querySelector('input:checked')?.value||'0';
   tabs.dataset.previewing=temporary;
   examples.forEach(el=>{el.hidden=el.dataset.previewIndex!==selected;});
+  run();
  };
  const clear=()=>{temporary='';show();};
  tabs.querySelectorAll('label').forEach(label=>{
@@ -403,5 +448,18 @@ const nxCatalogText={
  tabs.addEventListener('change',clear);
  tabs.addEventListener('keydown',e=>{if(e.key==='Escape')clear();});
  canHover.addEventListener('change',clear);
+ if(!onScreen){
+  new IntersectionObserver(([entry])=>{
+   onScreen=entry.isIntersecting;
+   run();
+  },{threshold:0}).observe(stage);
+ }
+ motionButton.addEventListener('click',()=>{paused=!paused;render();run();});
+ motionButton.hidden=false;
+ document.addEventListener('visibilitychange',run);
+ reduce.addEventListener('change',()=>{render();run();});
+ window.addEventListener('nekronex:language',ev=>translate(ev.detail?.lang));
+ window.addEventListener('nekronex:ready',()=>translate());
+ translate();
  show();
 })();

@@ -79,3 +79,16 @@
  .nx-tier-grid .nx-plan{transition:border-color .16s ease,box-shadow .18s ease}
  .nx-catalog-tabs label>span{transition:background-color .16s ease,border-color .16s ease}
 }
+
+/* Illustrative animation for paid plans. The Free example stays static. */
+.nx-preview-motion{display:inline-flex;align-items:center;min-height:32px;max-width:100%;padding:4px 9px;margin-top:7px;border:1px solid var(--nx-cat-border);border-radius:8px;background:transparent;color:var(--nx-cat-muted);font:inherit;font-size:.8rem;cursor:pointer}
+.nx-preview-motion:hover:not(:disabled){background:#27283a;color:var(--nx-cat-text)}
+.nx-preview-motion:focus-visible{outline:2px solid #ccadff;outline-offset:3px}
+.nx-preview-motion:disabled{cursor:default;opacity:.8}
+.nx-discord-example[data-preview-look]{--plan-accent:var(--nx-preview-accent);--plan-fg:color-mix(in srgb,var(--nx-preview-accent) 60%,white)}
+.nx-discord-example[data-preview-look] .nx-demo-avatar{color:var(--plan-fg);border:1px solid var(--plan-accent);background:linear-gradient(140deg,color-mix(in srgb,var(--plan-accent) 45%,#14121c),#151928)}
+.nx-discord-example[data-preview-look="1"] .nx-demo-avatar{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--plan-accent) 36%,#14121c) 0 6px,#151928 6px 13px)}
+.nx-discord-example[data-preview-look="2"] .nx-demo-avatar{background:radial-gradient(circle,color-mix(in srgb,var(--plan-accent) 38%,#14121c),#151928 64%)}
+.nx-discord-example[data-preview-look] .nx-demo-banner{background:radial-gradient(ellipse at 14% 50%,color-mix(in srgb,var(--plan-accent) 44%,#171327),#111625 72%)}
+.nx-discord-example[data-preview-look="1"] .nx-demo-banner{background:linear-gradient(125deg,#101829,color-mix(in srgb,var(--plan-accent) 40%,#19182b),#101829)}
+.nx-discord-example[data-preview-look="2"] .nx-demo-banner{background:repeating-linear-gradient(152deg,#211c25 0 33px,color-mix(in srgb,var(--plan-accent) 32%,#16121f) 34px 58px)}
