@@ -92,3 +92,60 @@
 .nx-discord-example[data-preview-look] .nx-demo-banner{background:radial-gradient(ellipse at 14% 50%,color-mix(in srgb,var(--plan-accent) 44%,#171327),#111625 72%)}
 .nx-discord-example[data-preview-look="1"] .nx-demo-banner{background:linear-gradient(125deg,#101829,color-mix(in srgb,var(--plan-accent) 40%,#19182b),#101829)}
 .nx-discord-example[data-preview-look="2"] .nx-demo-banner{background:repeating-linear-gradient(152deg,#211c25 0 33px,color-mix(in srgb,var(--plan-accent) 32%,#16121f) 34px 58px)}
+
+/* Catalog metals: let the light hit the edge, not the copy. */
+.nx-catalog-v2 .nx-plan-free{
+ --plan-accent:#8993a5;--plan-fg:#e7ebf2;--plan-bg:#232731;
+}
+.nx-catalog-v2 .nx-plan-premium:not(.nx-discord-example){
+ --plan-accent:#ae4cff;--plan-fg:#dcc0ff;--plan-bg:#150c21;
+ --plan-surface:#13091e;--plan-title:#c477ff;--plan-line:#7c36ad;
+ --plan-foil:linear-gradient(103deg,#7740ed 0%,#ae4cff 28%,#e45dfb 46%,#dcc0ff 54%,#35d9ff 60%,#7740ed 68%,#ae4cff 100%);
+ --plan-stroke:linear-gradient(136deg,transparent 16%,#7740ed26 36%,#e45dfb48 44%,#dcc0ff2e 47%,#35d9ff2b 49%,transparent 62%);
+ --plan-light:#ae4cff40;
+}
+.nx-catalog-v2 .nx-plan-pro:not(.nx-discord-example){
+ --plan-accent:#ffb717;--plan-fg:#ffc13b;--plan-bg:#1a1108;
+ --plan-surface:#160e05;--plan-title:#ffc13b;--plan-line:#90631f;
+ --plan-foil:linear-gradient(103deg,#8d520e 0%,#ffb717 30%,#ffc13b 43%,#fff1a6 52%,#ffc13b 61%,#8d520e 75%,#ffb717 88%,#fff1a6 100%);
+ --plan-stroke:linear-gradient(136deg,transparent 12%,#8d520e2a 34%,#ffc13b48 44%,#fff1a631 47%,#ffb71726 50%,transparent 62%);
+ --plan-light:#ffb71738;
+}
+.nx-catalog-v2 .nx-tier-grid .nx-plan:is(.nx-plan-premium,.nx-plan-pro){
+ border:1px solid var(--plan-line);
+ background:
+  var(--plan-foil) top/100% 3px no-repeat,
+  var(--plan-stroke) top right/220px 115px no-repeat,
+  radial-gradient(ellipse at top right,var(--plan-light),transparent 62%),
+  linear-gradient(155deg,var(--plan-surface),var(--nx-cat-panel) 58%);
+}
+.nx-catalog-v2 .nx-tier-grid .nx-plan:is(.nx-plan-premium,.nx-plan-pro) h3{
+ color:var(--plan-title);
+ text-shadow:0 0 18px var(--plan-light);
+}
+.nx-catalog-v2 .nx-tier-grid .nx-plan:is(.nx-plan-premium,.nx-plan-pro) .nx-plan-label{
+ display:inline-flex;align-self:flex-start;
+ border:1px solid var(--plan-line);border-radius:999px;
+ color:var(--plan-fg);background:var(--plan-bg);padding:.22em .72em;
+}
+.nx-catalog-v2 .nx-catalog-tabs :is(.nx-plan-premium,.nx-plan-pro) input:checked+span{
+ background:var(--plan-foil) bottom/100% 2px no-repeat,var(--plan-bg);
+ border-color:var(--plan-accent);
+}
+.nx-catalog-v2 .nx-catalog-table thead :is(.nx-plan-premium,.nx-plan-pro){
+ background:var(--plan-foil) bottom/100% 2px no-repeat,var(--plan-stroke) top right/150px 70px no-repeat,var(--plan-bg);
+ border-bottom-color:var(--plan-line);
+}
+@media(hover:hover) and (pointer:fine){
+ .nx-catalog-v2 .nx-tier-grid .nx-plan:is(.nx-plan-premium,.nx-plan-pro):hover{
+  border-color:var(--plan-accent);
+  box-shadow:0 12px 26px var(--plan-light);
+ }
+ .nx-catalog-v2 .nx-catalog-tabs :is(.nx-plan-premium,.nx-plan-pro):hover>span{
+  background:var(--plan-foil) bottom/100% 2px no-repeat,var(--plan-bg);
+ }
+}
+.nx-catalog-v2 .nx-tier-grid .nx-plan:is(.nx-plan-premium,.nx-plan-pro):focus-within{border-color:var(--plan-accent)}
+@media(forced-colors:active){
+ .nx-catalog-v2 .nx-catalog-tabs :is(.nx-plan-premium,.nx-plan-pro) input:checked+span{border:2px solid Highlight}
+}
