@@ -375,6 +375,57 @@ const nxCatalogMotion = {
  id: ['Jeda animasi','Lanjutkan animasi','Animasi dinonaktifkan','Sambutan dan peran','Notifikasi komunitas','Dukungan server'],
  sv: ['Pausa animationen','Återuppta animationen','Animationen är avstängd','Välkomstmeddelanden och roller','Communityaviseringar','Serversupport']
 };
+const nxCatalogEffects = {
+  "es": [
+    "Los colores y efectos son solo de esta vista previa. No cambian el nombre del bot en Discord.",
+    "Neón",
+    "Prisma",
+    "Aurora",
+    "Verificado"
+  ],
+  "en": [
+    "Colors and effects are preview-only. They do not change the bot’s name in Discord.",
+    "Neon",
+    "Prism",
+    "Aurora",
+    "Verified"
+  ],
+  "pt": [
+    "As cores e os efeitos aparecem só nesta prévia. Eles não alteram o nome do bot no Discord.",
+    "Neon",
+    "Prisma",
+    "Aurora",
+    "Verificado"
+  ],
+  "fr": [
+    "Les couleurs et les effets ne s’affichent que dans cet aperçu. Ils ne changent pas le nom du bot dans Discord.",
+    "Néon",
+    "Prisme",
+    "Aurora",
+    "Vérifié"
+  ],
+  "de": [
+    "Farben und Effekte sind nur in dieser Vorschau sichtbar. Sie ändern den Bot-Namen in Discord nicht.",
+    "Neon",
+    "Prisma",
+    "Polarlicht",
+    "Verifiziert"
+  ],
+  "id": [
+    "Warna dan efek hanya tampil dalam pratinjau ini. Nama bot di Discord tidak berubah.",
+    "Neon",
+    "Prisma",
+    "Aurora",
+    "Terverifikasi"
+  ],
+  "sv": [
+    "Färger och effekter visas bara här i förhandsvisningen. De ändrar inte botens namn i Discord.",
+    "Neon",
+    "Prisma",
+    "Norrsken",
+    "Verifierad"
+  ]
+};
 (() => {
  const root=document.querySelector('.nx-catalog-v2');
  if(!root)return;
@@ -388,17 +439,21 @@ const nxCatalogMotion = {
  const previousAvatar=box.querySelector('[data-preview-avatar-last]');
  const bio=box.querySelector('[data-preview-bio]');
  const note=box.querySelector('[data-preview-note]');
- const canHover=window.matchMedia('(hover: hover) and (pointer: fine)');
+ const proProfile=box.querySelector('[data-preview-pro]');
+ const effectName=box.querySelector('[data-preview-effect-name]');
+ const verifiedName=box.querySelector('[data-preview-verified-name]');
+ const previewOnly=stage.querySelector('[data-preview-only]');
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
- const art=["<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><defs><linearGradient id='g' x2='1' y2='1'><stop stop-color='#25105c'/><stop offset='1' stop-color='#923ad3'/></linearGradient></defs><rect width='80' height='80' rx='40' fill='url(#g)'/><path d='M40 10l19 15-6 27-13 16-13-16-6-27z' fill='#f3a8fb'/><path d='M40 14l-1 44-14-10 4-20z' fill='#7430d5'/><path d='M44 23l10 7-5 16-5-5z' fill='#fff6ff'/><circle cx='61' cy='17' r='3' fill='#ff79d8'/><circle cx='18' cy='49' r='2' fill='#efbdff'/></svg>","<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><circle cx='40' cy='40' r='40' fill='#112943'/><circle cx='40' cy='40' r='23' fill='#50dcda'/><path d='M54 17a23 23 0 1 0 9 32 24 24 0 0 1-9-32z' fill='#13335d'/><ellipse cx='40' cy='40' rx='32' ry='10' transform='rotate(-32 40 40)' fill='none' stroke='#b292ff' stroke-width='3'/><path d='M60 18v12m-6-6h12' stroke='#ecffff' stroke-width='2'/></svg>","<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><circle cx='40' cy='40' r='40' fill='#36203a'/><path d='M40 9v62M9 40h62m-53-22l44 44m0-44L18 62' stroke='#b96a57' stroke-width='2'/><path d='M40 11l8 21 21 8-21 8-8 21-8-21-21-8 21-8z' fill='#ffd479'/><path d='M40 23l4 13 13 4-13 4-4 13-4-13-13-4 13-4z' fill='#fff3d3'/><circle cx='61' cy='20' r='3' fill='#ffaa85'/><circle cx='22' cy='60' r='3' fill='#f2c275'/></svg>"].map(svg=>'data:image/svg+xml,'+encodeURIComponent(svg));
+ const portraitBase="/assets/products/branding/premium-portrait-";
  const looks=[
-  {name:'Nyra',a:'#c28bff',b:'#ff79d8',src:art[0]},
-  {name:'Lumen',a:'#67dceb',b:'#b292ff',src:art[1]},
-  {name:'Orion',a:'#f2c275',b:'#ffaa85',src:art[2]}
+  {name:"Nyra",a:"#c28bff",b:"#ff79d8",effect:"neon",src:portraitBase+"nyra.webp"},
+  {name:"Lumen",a:"#67dceb",b:"#b292ff",effect:"prism",src:portraitBase+"lumen.webp"},
+  {name:"Orion",a:"#f2c275",b:"#ffaa85",effect:"aurora",src:portraitBase+"orion.webp"}
  ];
  const free={name:'NYVEX',a:'',b:'',src:'/assets/products/branding/nyvex-avatar.webp'};
- const preloads=art.map(src=>{const file=new Image();file.src=src;return file;});
- let currentLocale='es', temporary='', selected='0', frame=0, timer=null, paused=false, shown=free, animations=[];
+ let preloads=[];
+ function preload(){if(preloads.length)return;preloads=looks.map(({src})=>{const file=new Image();file.src=src;return file;});}
+ let currentLocale='es', selected='0', frame=0, timer=null, paused=false, shown=free, animations=[];
  let onScreen=typeof IntersectionObserver!=='function';
  function clearFades(){
   animations.forEach(animation=>animation.cancel());
@@ -441,7 +496,12 @@ const nxCatalogMotion = {
   box.style.setProperty('--nx-preview-accent',look.a||'#8993a5');
   box.dataset.previewIndex=selected;
   bio.textContent=labels[3+frame];
-  bio.hidden=selected!=='2';
+  const effects=nxCatalogEffects[currentLocale]||nxCatalogEffects.es;
+  previewOnly.textContent=effects[0];
+  verifiedName.textContent=effects[4];
+  proProfile.hidden=selected!=='2';
+  if(selected==='2'){box.dataset.previewEffect=look.effect;effectName.textContent=effects[1+frame];}
+  else{delete box.dataset.previewEffect;effectName.textContent='';}
   note.textContent=strings[selected==='2'?8:7];
   note.hidden=selected==='0';
   motionButton.textContent=labels[reduce.matches?2:paused?1:0];
@@ -469,24 +529,11 @@ const nxCatalogMotion = {
   }
  }
  const show=()=>{
-  selected=temporary||tabs.querySelector('input:checked')?.value||'0';
-  tabs.dataset.previewing=temporary;
-  run();
-  render();
+  selected=tabs.querySelector('input:checked')?.value||'0';
+  if(selected!=='0')preload();
+  run();render();
  };
- const clear=()=>{temporary='';show();};
- tabs.querySelectorAll('label').forEach(label=>{
-  const radio=label.querySelector('input');
-  if(!radio)return;
-  label.addEventListener('pointerenter',e=>{
-   if(e.pointerType!=='mouse'||!canHover.matches)return;
-   temporary=radio.value;show();
-  });
-  label.addEventListener('pointerleave',clear);
- });
- tabs.addEventListener('change',clear);
- tabs.addEventListener('keydown',e=>{if(e.key==='Escape')clear();});
- canHover.addEventListener('change',clear);
+ tabs.addEventListener('change',show);
  if(!onScreen){
   new IntersectionObserver(([entry])=>{
    onScreen=entry.isIntersecting;

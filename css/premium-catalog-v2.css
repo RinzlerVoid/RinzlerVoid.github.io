@@ -72,7 +72,6 @@
   box-shadow:0 12px 26px color-mix(in srgb,var(--plan-accent) 19%,transparent);
  }
  .nx-catalog-tabs label:hover>span{border-color:var(--plan-accent);background:color-mix(in srgb,var(--plan-bg),var(--plan-accent) 20%)}
- .nx-catalog-tabs:not([data-previewing=""]) label:not(:hover) input:checked+span{box-shadow:none}
 }
 .nx-tier-grid .nx-plan:focus-within{border-color:var(--plan-accent)}
 @media (prefers-reduced-motion:no-preference){
@@ -211,3 +210,27 @@
   box-shadow:0 0 30px #ffb71757,0 15px 43px #ffb71735;
  }
 }
+
+/* Explicit choice, two-color Premium names and Pro-only visual finishes. */
+.nx-demo-single .nx-demo-profile-strip{align-items:center;gap:6px}
+.nx-demo-effect{border:1px solid color-mix(in srgb,var(--nx-preview-accent) 66%,#202333);border-radius:999px;padding:.02em .42em;color:#eeeafc;font-weight:750;font-size:.66rem}
+.nx-demo-single .nx-demo-identity small[data-preview-verified]{display:inline-flex;align-items:center;gap:3px;font-weight:750;white-space:nowrap}
+.nx-catalog-preview .nx-preview-only{color:var(--nx-cat-muted);margin:9px 0 0;line-height:1.45;font-size:.73rem}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+ .nx-demo-single[data-preview-index="1"] [data-preview-alias].is-custom{
+  background-image:linear-gradient(106deg,var(--nx-name-a),var(--nx-name-b));background-size:100%;background-position:center;animation:none;
+ }
+ .nx-demo-single[data-preview-index="2"] [data-preview-alias].is-custom{animation:none}
+ .nx-demo-single[data-preview-effect="neon"] [data-preview-alias].is-custom{
+  background-image:linear-gradient(103deg,var(--nx-name-a) 8%,var(--nx-name-b) 90%);
+  filter:drop-shadow(0 0 2px var(--nx-name-b)) drop-shadow(0 0 4px color-mix(in srgb,var(--nx-name-a) 58%,transparent))!important;
+ }
+ .nx-demo-single[data-preview-effect="prism"] [data-preview-alias].is-custom{
+  background-image:linear-gradient(112deg,var(--nx-name-a) 8%,var(--nx-name-b) 44%,#faf6ff 49%,var(--nx-name-b) 54%,var(--nx-name-a) 92%);
+ }
+ .nx-demo-single[data-preview-effect="aurora"] [data-preview-alias].is-custom{
+  background-image:linear-gradient(110deg,var(--nx-name-a) 3%,#fff1bc 36%,var(--nx-name-b) 70%,var(--nx-name-a) 96%);
+  filter:drop-shadow(0 1px 1px #0b1022) drop-shadow(0 0 4px color-mix(in srgb,var(--nx-name-a) 60%,transparent))!important;
+ }
+}
+@media(forced-colors:active){ .nx-demo-single[data-preview-index] [data-preview-alias].is-custom{background:none!important;filter:none!important;color:CanvasText} }
