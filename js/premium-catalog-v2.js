@@ -8,8 +8,8 @@ const nxCatalogText={
     "Vista previa ilustrativa",
     "Bienvenida al servidor",
     "¡Hola, @Alex! Qué bueno tenerte en la comunidad.",
-    "Avatar de servidor y apodo",
-    "Avatar, apodo, banner y biografía de servidor",
+    "Avatar, apodo, banner y biografía por servidor",
+    "Pruebas de fuentes y efectos (solo en la vista previa del Dashboard)",
     "Precios por servidor en USD",
     "Gratis",
     "Para empezar",
@@ -50,7 +50,8 @@ const nxCatalogText={
     "Lo esencial para arrancar.",
     "Más opciones para que el servidor se sienta tuyo.",
     "Más control para administrar con tu equipo.",
-    "Ver la comparación"
+    "Ver la comparación",
+    "Pruebas de fuentes y efectos (solo en la vista previa del Dashboard)"
   ],
   "en": [
     "DISCORD PLANS",
@@ -60,8 +61,8 @@ const nxCatalogText={
     "Illustrative preview",
     "Welcome to the server",
     "Hi, @Alex! Glad to have you in the community.",
-    "Server avatar and nickname",
-    "Server avatar, nickname, banner and bio",
+    "Server-specific avatar, nickname, banner and bio",
+    "Font and effect experiments (Dashboard preview only)",
     "Prices per server in USD",
     "Free",
     "Get started",
@@ -102,7 +103,8 @@ const nxCatalogText={
     "The essentials to get started.",
     "More ways to make the server your own.",
     "More control when managing with your team.",
-    "See the comparison"
+    "See the comparison",
+    "Font and effect experiments (Dashboard preview only)"
   ],
   "pt": [
     "PLANOS PARA DISCORD",
@@ -112,8 +114,8 @@ const nxCatalogText={
     "Prévia ilustrativa",
     "Boas-vindas ao servidor",
     "Olá, @Alex! Que bom ter você na comunidade.",
-    "Avatar e apelido no servidor",
-    "Avatar, apelido, banner e bio no servidor",
+    "Avatar, apelido, banner e bio por servidor",
+    "Experimentação de fontes e efeitos (apenas na prévia do Dashboard)",
     "Preços por servidor em USD",
     "Grátis",
     "Para começar",
@@ -154,7 +156,8 @@ const nxCatalogText={
     "O essencial para começar.",
     "Mais formas de deixar o servidor com sua cara.",
     "Mais controle para administrar com sua equipe.",
-    "Ver comparação"
+    "Ver comparação",
+    "Experimentação de fontes e efeitos (apenas na prévia do Dashboard)"
   ],
   "fr": [
     "OFFRES POUR DISCORD",
@@ -164,8 +167,8 @@ const nxCatalogText={
     "Aperçu illustratif",
     "Bienvenue sur le serveur",
     "Bonjour @Alex ! La communauté est ravie de t’accueillir.",
-    "Avatar et pseudonyme sur le serveur",
-    "Avatar, pseudonyme, bannière et bio sur le serveur",
+    "Avatar, pseudonyme, bannière et bio propres au serveur",
+    "Essais de polices et d’effets (aperçu du tableau de bord uniquement)",
     "Prix par serveur en USD",
     "Gratuit",
     "Pour commencer",
@@ -206,7 +209,8 @@ const nxCatalogText={
     "L’essentiel pour commencer.",
     "Plus de façons de personnaliser votre serveur.",
     "Plus de contrôle pour administrer votre serveur en équipe.",
-    "Voir le comparatif"
+    "Voir le comparatif",
+    "Essais de polices et d’effets (aperçu du tableau de bord uniquement)"
   ],
   "de": [
     "TARIFE FÜR DISCORD",
@@ -216,8 +220,8 @@ const nxCatalogText={
     "Beispielvorschau",
     "Willkommen auf dem Server",
     "Hallo, @Alex! Schön, dass du in unserer Community bist.",
-    "Server-Avatar und Spitzname",
-    "Server-Avatar, Spitzname, Banner und Bio",
+    "Avatar, Spitzname, Banner und Bio pro Server",
+    "Schriften und Effekte ausprobieren (nur in der Dashboard-Vorschau)",
     "Preise pro Server in USD",
     "Kostenlos",
     "Zum Einstieg",
@@ -258,7 +262,8 @@ const nxCatalogText={
     "Das Wesentliche zum Einstieg.",
     "Mehr Möglichkeiten, deinen Server zu gestalten.",
     "Mehr Kontrolle bei der Verwaltung im Team.",
-    "Vergleich ansehen"
+    "Vergleich ansehen",
+    "Schriften und Effekte ausprobieren (nur in der Dashboard-Vorschau)"
   ],
   "id": [
     "PAKET DISCORD",
@@ -268,8 +273,8 @@ const nxCatalogText={
     "Pratinjau ilustrasi",
     "Selamat datang di server",
     "Halo, @Alex! Senang kamu bergabung dengan komunitas.",
-    "Avatar dan nama panggilan server",
-    "Avatar, nama panggilan, banner, dan bio server",
+    "Avatar, nama panggilan, banner, dan bio per server",
+    "Uji font dan efek (hanya di pratinjau Dasbor)",
     "Harga per server dalam USD",
     "Gratis",
     "Untuk memulai",
@@ -310,7 +315,8 @@ const nxCatalogText={
     "Hal penting untuk memulai.",
     "Lebih banyak cara menyesuaikan server.",
     "Kontrol lebih besar untuk mengelola bersama tim.",
-    "Lihat perbandingan"
+    "Lihat perbandingan",
+    "Uji font dan efek (hanya di pratinjau Dasbor)"
   ],
   "sv": [
     "PLANER FÖR DISCORD",
@@ -320,8 +326,8 @@ const nxCatalogText={
     "Exempelvisning",
     "Välkommen till servern",
     "Hej @Alex! Vad kul att du är här.",
-    "Avatar och smeknamn på servern",
-    "Avatar, smeknamn, banner och bio på servern",
+    "Avatar, smeknamn, banner och bio per server",
+    "Test av teckensnitt och effekter (endast i kontrollpanelens förhandsvisning)",
     "Priser per server i USD",
     "Gratis",
     "För att komma igång",
@@ -362,7 +368,8 @@ const nxCatalogText={
     "Grunderna för att komma igång.",
     "Fler sätt att göra servern till din egen.",
     "Mer kontroll när du administrerar tillsammans med teamet.",
-    "Se jämförelsen"
+    "Se jämförelsen",
+    "Test av teckensnitt och effekter (endast i kontrollpanelens förhandsvisning)"
   ]
 };
 
