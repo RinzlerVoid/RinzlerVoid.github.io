@@ -157,3 +157,53 @@
 @media(forced-colors:active){
  .nx-catalog-v2 .nx-catalog-tabs :is(.nx-plan-premium,.nx-plan-pro) input:checked+span{border:2px solid Highlight}
 }
+
+/* One stable Discord message; only the example bot identity changes. */
+.nx-catalog-v2 .nx-discord-example.nx-demo-single{
+ min-height:182px;display:grid;grid-template-rows:36px 1fr;
+ color:#eeeef5;background:#141622;border-color:#3d4053;isolation:isolate;
+}
+.nx-demo-single .nx-demo-channel{margin:0;padding:9px 13px;border-bottom:1px solid #343747;font-weight:700;line-height:17px;}
+.nx-demo-single .nx-demo-body{padding:13px 12px 12px;}
+.nx-demo-single .nx-demo-msg{grid-template-columns:40px minmax(0,1fr);gap:10px;}
+.nx-demo-avatar-stack{position:relative;display:grid;width:40px;height:40px;isolation:isolate;}
+.nx-demo-avatar-stack>[data-preview-avatar],.nx-demo-avatar-stack>[data-preview-avatar-last]{
+ width:40px;height:40px;display:block;max-width:none;grid-area:1/1;
+ object-fit:cover;border-radius:50%;border:1px solid #3d4053;background:#181a26;
+}
+.nx-demo-identity{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-height:20px;}
+.nx-demo-alias-stack{display:inline-grid;align-items:center;min-width:3.5rem;line-height:1.3;}
+.nx-demo-alias-stack>strong{grid-area:1/1;isolation:isolate;font-size:1rem;font-weight:800;color:#eeeef5;}
+.nx-demo-alias-stack>strong.is-custom{
+ color:var(--nx-name-a);
+}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+ .nx-demo-alias-stack>strong.is-custom{
+  background:linear-gradient(106deg,var(--nx-name-a) 5%,var(--nx-name-b) 52%,var(--nx-name-a) 95%);
+  background-size:180% 100%;background-position:20% 50%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+ }
+ @media(prefers-reduced-motion:no-preference){
+  .nx-demo-single[data-demo-motion="running"] [data-preview-alias].is-custom{
+   animation:nx-demo-alias-glint 2.7s ease-in-out infinite alternate;
+  }
+ }
+}
+@keyframes nx-demo-alias-glint{to{background-position:90% 50%;}}
+.nx-demo-single .nx-demo-identity small{font-size:.63rem;padding:.14em .4em;border-radius:3px;line-height:1.25;background:#3d55af;color:#fff;}
+.nx-demo-time{color:#b1b4c6;font-size:.68rem;font-variant-numeric:tabular-nums;}
+.nx-demo-single .nx-demo-greeting{margin:5px 0 0;line-height:1.42;color:#e2e4ef;font-size:.85rem;}
+.nx-demo-single .nx-demo-greeting strong{color:#cfd5ff;}
+.nx-demo-profile-strip{max-width:100%;margin:7px 0 0;padding:3px 7px;border-inline-start:2px solid var(--nx-preview-accent);border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--nx-preview-accent) 14%,#1d2230),#1a1d29);font-size:.74rem;color:#c8cada;line-height:1.3;overflow-wrap:anywhere;}
+.nx-demo-note{font-size:.75rem;}
+@media(forced-colors:active){.nx-demo-alias-stack>strong.is-custom{background:none;color:CanvasText;}}
+
+/* Pro's reflected gold spills softly outside the card, never over the art. */
+.nx-catalog-v2 .nx-tier-grid .nx-plan.nx-plan-pro{
+ box-shadow:0 0 27px #ffb71745,0 13px 40px #ffb71728;
+}
+@media(hover:hover) and (pointer:fine){
+ .nx-catalog-v2 .nx-tier-grid .nx-plan.nx-plan-pro:hover{
+  box-shadow:0 0 30px #ffb71757,0 15px 43px #ffb71735;
+ }
+}

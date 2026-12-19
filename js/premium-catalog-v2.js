@@ -3,11 +3,11 @@ const nxCatalogText={
   "es": [
     "PLANES PARA DISCORD",
     "Mejorá tu servidor con NEKRONEX",
-    "Elegí cuánto personalizar tus bots y qué herramientas necesita tu equipo. Los planes se aplican a un servidor de Discord.",
+    "Una sola licencia Premium o Pro cubre todos los bots de NEKRONEX instalados y compatibles en el servidor de Discord que elijás.",
     "Catálogo en preparación. Los precios son informativos; no hay compras ni activaciones aquí.",
     "Vista previa ilustrativa",
     "Bienvenida al servidor",
-    "¡Hola, Alex! Qué bueno tenerte en la comunidad.",
+    "¡Hola, @Alex! Qué bueno tenerte en la comunidad.",
     "Avatar de servidor y apodo",
     "Avatar, apodo, banner y biografía de servidor",
     "Precios por servidor en USD",
@@ -55,11 +55,11 @@ const nxCatalogText={
   "en": [
     "DISCORD PLANS",
     "Upgrade your Discord server with NEKRONEX",
-    "Choose how to customize your bots and what tools your team needs. Each plan applies to one Discord server.",
+    "One Premium or Pro license covers all compatible NEKRONEX bots installed on the Discord server you choose.",
     "Catalog preview. Prices are for information only; purchases and activation are not available here.",
     "Illustrative preview",
     "Welcome to the server",
-    "Hi, Alex! Glad to have you in the community.",
+    "Hi, @Alex! Glad to have you in the community.",
     "Server avatar and nickname",
     "Server avatar, nickname, banner and bio",
     "Prices per server in USD",
@@ -107,11 +107,11 @@ const nxCatalogText={
   "pt": [
     "PLANOS PARA DISCORD",
     "Melhore seu servidor com NEKRONEX",
-    "Escolha como personalizar os bots e quais ferramentas sua equipe precisa. Cada plano vale para um servidor do Discord.",
+    "Uma única licença Premium ou Pro cobre todos os bots NEKRONEX compatíveis instalados no servidor do Discord que você escolher.",
     "Catálogo em preparação. Os preços são informativos; compras e ativações não estão disponíveis aqui.",
     "Prévia ilustrativa",
     "Boas-vindas ao servidor",
-    "Olá, Alex! Que bom ter você na comunidade.",
+    "Olá, @Alex! Que bom ter você na comunidade.",
     "Avatar e apelido no servidor",
     "Avatar, apelido, banner e bio no servidor",
     "Preços por servidor em USD",
@@ -159,11 +159,11 @@ const nxCatalogText={
   "fr": [
     "OFFRES POUR DISCORD",
     "Améliorez votre serveur avec NEKRONEX",
-    "Choisissez comment personnaliser vos bots et les outils dont votre équipe a besoin. Chaque offre s’applique à un serveur Discord.",
+    "Une seule licence Premium ou Pro couvre tous les bots NEKRONEX compatibles installés sur le serveur Discord de votre choix.",
     "Catalogue en préparation. Prix indicatifs ; aucun achat ni activation sur cette page.",
     "Aperçu illustratif",
     "Bienvenue sur le serveur",
-    "Bonjour Alex ! La communauté est ravie de t’accueillir.",
+    "Bonjour @Alex ! La communauté est ravie de t’accueillir.",
     "Avatar et pseudonyme sur le serveur",
     "Avatar, pseudonyme, bannière et bio sur le serveur",
     "Prix par serveur en USD",
@@ -211,11 +211,11 @@ const nxCatalogText={
   "de": [
     "TARIFE FÜR DISCORD",
     "Verbessere deinen Server mit NEKRONEX",
-    "Wähle, wie du deine Bots anpassen willst und welche Werkzeuge dein Team braucht. Jeder Tarif gilt für einen Discord-Server.",
+    "Eine einzige Premium- oder Pro-Lizenz gilt für alle kompatiblen NEKRONEX-Bots, die auf dem gewählten Discord-Server installiert sind.",
     "Katalog in Vorbereitung. Preise dienen zur Information; Kauf und Aktivierung sind hier nicht möglich.",
     "Beispielvorschau",
     "Willkommen auf dem Server",
-    "Hallo, Alex! Schön, dass du in unserer Community bist.",
+    "Hallo, @Alex! Schön, dass du in unserer Community bist.",
     "Server-Avatar und Spitzname",
     "Server-Avatar, Spitzname, Banner und Bio",
     "Preise pro Server in USD",
@@ -263,11 +263,11 @@ const nxCatalogText={
   "id": [
     "PAKET DISCORD",
     "Tingkatkan server dengan NEKRONEX",
-    "Pilih cara menyesuaikan bot dan alat yang dibutuhkan tim. Setiap paket berlaku untuk satu server Discord.",
+    "Satu lisensi Premium atau Pro mencakup semua bot NEKRONEX yang kompatibel dan terpasang di server Discord pilihanmu.",
     "Katalog sedang disiapkan. Harga hanya informasi; pembelian dan aktivasi belum tersedia di sini.",
     "Pratinjau ilustrasi",
     "Selamat datang di server",
-    "Halo, Alex! Senang kamu bergabung dengan komunitas.",
+    "Halo, @Alex! Senang kamu bergabung dengan komunitas.",
     "Avatar dan nama panggilan server",
     "Avatar, nama panggilan, banner, dan bio server",
     "Harga per server dalam USD",
@@ -315,11 +315,11 @@ const nxCatalogText={
   "sv": [
     "PLANER FÖR DISCORD",
     "Förbättra din server med NEKRONEX",
-    "Välj hur du vill anpassa dina botar och vilka verktyg ditt team behöver. Varje plan gäller för en Discord-server.",
+    "En enda Premium- eller Pro-licens gäller för alla kompatibla NEKRONEX-botar som är installerade på den Discord-server du väljer.",
     "Katalogen förbereds. Priserna är vägledande; köp och aktivering är inte tillgängliga här.",
     "Exempelvisning",
     "Välkommen till servern",
-    "Hej Alex! Vad kul att du är här.",
+    "Hej @Alex! Vad kul att du är här.",
     "Avatar och smeknamn på servern",
     "Avatar, smeknamn, banner och bio på servern",
     "Priser per server i USD",
@@ -380,32 +380,70 @@ const nxCatalogMotion = {
  if(!root)return;
  const tabs=root.querySelector('.nx-catalog-tabs');
  const stage=root.querySelector('.nx-catalog-preview');
+ const box=stage.querySelector('.nx-demo-single');
  const motionButton=stage.querySelector('[data-preview-motion]');
+ const name=box.querySelector('[data-preview-alias]');
+ const previousName=box.querySelector('[data-preview-alias-last]');
+ const avatar=box.querySelector('[data-preview-avatar]');
+ const previousAvatar=box.querySelector('[data-preview-avatar-last]');
+ const bio=box.querySelector('[data-preview-bio]');
+ const note=box.querySelector('[data-preview-note]');
  const canHover=window.matchMedia('(hover: hover) and (pointer: fine)');
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
- const examples=[...root.querySelectorAll('[data-preview-index]')];
+ const art=["<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><defs><linearGradient id='g' x2='1' y2='1'><stop stop-color='#25105c'/><stop offset='1' stop-color='#923ad3'/></linearGradient></defs><rect width='80' height='80' rx='40' fill='url(#g)'/><path d='M40 10l19 15-6 27-13 16-13-16-6-27z' fill='#f3a8fb'/><path d='M40 14l-1 44-14-10 4-20z' fill='#7430d5'/><path d='M44 23l10 7-5 16-5-5z' fill='#fff6ff'/><circle cx='61' cy='17' r='3' fill='#ff79d8'/><circle cx='18' cy='49' r='2' fill='#efbdff'/></svg>","<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><circle cx='40' cy='40' r='40' fill='#112943'/><circle cx='40' cy='40' r='23' fill='#50dcda'/><path d='M54 17a23 23 0 1 0 9 32 24 24 0 0 1-9-32z' fill='#13335d'/><ellipse cx='40' cy='40' rx='32' ry='10' transform='rotate(-32 40 40)' fill='none' stroke='#b292ff' stroke-width='3'/><path d='M60 18v12m-6-6h12' stroke='#ecffff' stroke-width='2'/></svg>","<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><circle cx='40' cy='40' r='40' fill='#36203a'/><path d='M40 9v62M9 40h62m-53-22l44 44m0-44L18 62' stroke='#b96a57' stroke-width='2'/><path d='M40 11l8 21 21 8-21 8-8 21-8-21-21-8 21-8z' fill='#ffd479'/><path d='M40 23l4 13 13 4-13 4-4 13-4-13-13-4 13-4z' fill='#fff3d3'/><circle cx='61' cy='20' r='3' fill='#ffaa85'/><circle cx='22' cy='60' r='3' fill='#f2c275'/></svg>"].map(svg=>'data:image/svg+xml,'+encodeURIComponent(svg));
  const looks=[
-  {name:'Nyra', mark:'N', color:'#c28bff', pattern:'0'},
-  {name:'Lumen', mark:'L', color:'#67dceb', pattern:'1'},
-  {name:'Orion', mark:'O', color:'#f2c275', pattern:'2'}
+  {name:'Nyra',a:'#c28bff',b:'#ff79d8',src:art[0]},
+  {name:'Lumen',a:'#67dceb',b:'#b292ff',src:art[1]},
+  {name:'Orion',a:'#f2c275',b:'#ffaa85',src:art[2]}
  ];
- let currentLocale='es', temporary='', selected='0', frame=0, timer=null, paused=false;
+ const free={name:'NYVEX',a:'',b:'',src:'/assets/products/nyvex.webp'};
+ const preloads=art.map(src=>{const file=new Image();file.src=src;return file;});
+ let currentLocale='es', temporary='', selected='0', frame=0, timer=null, paused=false, shown=free, animations=[];
  let onScreen=typeof IntersectionObserver!=='function';
+ function clearFades(){
+  animations.forEach(animation=>animation.cancel());
+  animations=[];
+  previousName.hidden=true;
+  previousAvatar.hidden=true;
+ }
+ function applyName(target,value){
+  target.textContent=value.name;
+  target.classList.toggle('is-custom',Boolean(value.a));
+  if(value.a){target.style.setProperty('--nx-name-a',value.a);target.style.setProperty('--nx-name-b',value.b);}
+  else{target.style.removeProperty('--nx-name-a');target.style.removeProperty('--nx-name-b');}
+ }
  function render(animate=false){
-  const look=looks[frame], labels=nxCatalogMotion[currentLocale]||nxCatalogMotion.es;
-  for(const el of examples.filter(item=>item.dataset.previewIndex!=='0')){
-   el.dataset.previewLook=look.pattern;
-   el.style.setProperty('--nx-preview-accent',look.color);
-   el.querySelector('[data-preview-alias]').textContent=look.name;
-   el.querySelector('[data-preview-avatar]').textContent=look.mark;
-   const banner=el.querySelector('[data-preview-banner]');
-   const bio=el.querySelector('[data-preview-bio]');
-   if(banner)banner.textContent=look.name.toUpperCase();
-   if(bio)bio.textContent=labels[3+frame];
-   if(animate&&!el.hidden&&typeof el.animate==='function')el.animate(
-     [{opacity:.83},{opacity:1}],{duration:190,easing:'ease-out'}
-   );
+  const look=selected==='0'?free:looks[frame], strings=nxCatalogText[currentLocale]||nxCatalogText.es;
+  const labels=nxCatalogMotion[currentLocale]||nxCatalogMotion.es;
+  if(shown!==look){
+   clearFades();
+   const mayFade=animate&&onScreen&&!document.hidden&&!reduce.matches&&!paused&&typeof name.animate==='function';
+   if(mayFade){
+    applyName(previousName,shown);
+    previousAvatar.src=shown.src;
+    previousName.hidden=false;
+    previousAvatar.hidden=false;
+   }
+   applyName(name,look);
+   avatar.src=look.src;
+   shown=look;
+   if(mayFade){
+    const options={duration:240,easing:'ease-in-out'};
+    const fadeIn=[{opacity:0},{opacity:1}], fadeOut=[{opacity:1},{opacity:0}];
+    const group=[previousName.animate(fadeOut,options),previousAvatar.animate(fadeOut,options),
+      name.animate(fadeIn,options),avatar.animate(fadeIn,options)];
+    animations=group;
+    Promise.allSettled(group.map(animation=>animation.finished)).then(()=>{
+     if(animations===group)clearFades();
+    });
+   }
   }
+  box.style.setProperty('--nx-preview-accent',look.a||'#8993a5');
+  box.dataset.previewIndex=selected;
+  bio.textContent=labels[3+frame];
+  bio.hidden=selected!=='2';
+  note.textContent=strings[selected==='2'?8:7];
+  note.hidden=selected==='0';
   motionButton.textContent=labels[reduce.matches?2:paused?1:0];
   motionButton.disabled=reduce.matches;
  }
@@ -421,7 +459,8 @@ const nxCatalogMotion = {
  }
  function run(){
   const running=selected!=='0' && onScreen && !document.hidden && !reduce.matches && !paused;
-  if(!running && timer!==null){window.clearInterval(timer);timer=null;}
+  box.dataset.demoMotion=running?'running':'idle';
+  if(!running && timer!==null){window.clearInterval(timer);timer=null;clearFades();}
   if(running && timer===null){
    timer=window.setInterval(()=>{
     frame=(frame+1)%looks.length;
@@ -432,8 +471,8 @@ const nxCatalogMotion = {
  const show=()=>{
   selected=temporary||tabs.querySelector('input:checked')?.value||'0';
   tabs.dataset.previewing=temporary;
-  examples.forEach(el=>{el.hidden=el.dataset.previewIndex!==selected;});
   run();
+  render();
  };
  const clear=()=>{temporary='';show();};
  tabs.querySelectorAll('label').forEach(label=>{
@@ -454,10 +493,10 @@ const nxCatalogMotion = {
    run();
   },{threshold:0}).observe(stage);
  }
- motionButton.addEventListener('click',()=>{paused=!paused;render();run();});
+ motionButton.addEventListener('click',()=>{paused=!paused;run();render();});
  motionButton.hidden=false;
  document.addEventListener('visibilitychange',run);
- reduce.addEventListener('change',()=>{render();run();});
+ reduce.addEventListener('change',()=>{run();render();});
  window.addEventListener('nekronex:language',ev=>translate(ev.detail?.lang));
  window.addEventListener('nekronex:ready',()=>translate());
  translate();
