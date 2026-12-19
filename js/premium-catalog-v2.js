@@ -396,7 +396,7 @@ const nxCatalogMotion = {
   {name:'Lumen',a:'#67dceb',b:'#b292ff',src:art[1]},
   {name:'Orion',a:'#f2c275',b:'#ffaa85',src:art[2]}
  ];
- const free={name:'NYVEX',a:'',b:'',src:'/assets/products/nyvex.webp'};
+ const free={name:'NYVEX',a:'',b:'',src:'/assets/products/branding/nyvex-avatar.webp'};
  const preloads=art.map(src=>{const file=new Image();file.src=src;return file;});
  let currentLocale='es', temporary='', selected='0', frame=0, timer=null, paused=false, shown=free, animations=[];
  let onScreen=typeof IntersectionObserver!=='function';
