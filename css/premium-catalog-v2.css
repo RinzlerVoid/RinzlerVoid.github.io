@@ -64,3 +64,18 @@
 .nx-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:850px){.nx-catalog-shell{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:660px){.nx-tier-grid,.nx-catalog-policy{grid-template-columns:minmax(0,1fr)}}
+
+@media (hover:hover) and (pointer:fine){
+ .nx-tier-grid .nx-plan:hover{
+  border-color:var(--plan-accent);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--plan-accent) 20%,var(--plan-bg)),var(--nx-cat-panel) 65%);
+  box-shadow:0 12px 26px color-mix(in srgb,var(--plan-accent) 19%,transparent);
+ }
+ .nx-catalog-tabs label:hover>span{border-color:var(--plan-accent);background:color-mix(in srgb,var(--plan-bg),var(--plan-accent) 20%)}
+ .nx-catalog-tabs:not([data-previewing=""]) label:not(:hover) input:checked+span{box-shadow:none}
+}
+.nx-tier-grid .nx-plan:focus-within{border-color:var(--plan-accent)}
+@media (prefers-reduced-motion:no-preference){
+ .nx-tier-grid .nx-plan{transition:border-color .16s ease,box-shadow .18s ease}
+ .nx-catalog-tabs label>span{transition:background-color .16s ease,border-color .16s ease}
+}

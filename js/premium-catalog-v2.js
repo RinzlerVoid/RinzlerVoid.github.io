@@ -382,10 +382,26 @@ const nxCatalogText={
  // The established site runtime controls active locale and navigation.
  window.addEventListener('nekronex:ready',()=>translate());
  const tabs=root.querySelector('.nx-catalog-tabs');
+ const canHover=window.matchMedia('(hover: hover) and (pointer: fine)');
+ const examples=[...root.querySelectorAll('[data-preview-index]')];
+ let temporary='';
  const show=()=> {
-  const selected=tabs.querySelector('input:checked')?.value||'0';
-  root.querySelectorAll('[data-preview-index]').forEach(el=>{el.hidden=el.dataset.previewIndex!==selected;});
+  const selected=temporary||tabs.querySelector('input:checked')?.value||'0';
+  tabs.dataset.previewing=temporary;
+  examples.forEach(el=>{el.hidden=el.dataset.previewIndex!==selected;});
  };
- tabs.addEventListener('change',show);
+ const clear=()=>{temporary='';show();};
+ tabs.querySelectorAll('label').forEach(label=>{
+  const radio=label.querySelector('input');
+  if(!radio)return;
+  label.addEventListener('pointerenter',e=>{
+   if(e.pointerType!=='mouse'||!canHover.matches)return;
+   temporary=radio.value;show();
+  });
+  label.addEventListener('pointerleave',clear);
+ });
+ tabs.addEventListener('change',clear);
+ tabs.addEventListener('keydown',e=>{if(e.key==='Escape')clear();});
+ canHover.addEventListener('change',clear);
  show();
 })();
