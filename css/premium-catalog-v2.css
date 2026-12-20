@@ -321,3 +321,18 @@
  .nx-catalog-v2 .nx-catalog-tabs label>span::after{background:ButtonText}
  .nx-catalog-v2 .nx-tier-grid .nx-plan.nx-plan-pro h3{text-shadow:none}
 }
+
+.astra-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.astra-nav a{border:1px solid #8495b366;border-radius:20px;padding:7px 13px;color:inherit;font-size:.85rem;text-decoration:none}
+.astra-nav a:is(:focus-visible,:hover){outline:2px solid #a994ff}
+.astra-group{scroll-margin-top:100px;margin:14px 0;padding:clamp(14px,2vw,24px);border:1px solid #8495b344;border-radius:16px;background:#111522;color:#ebefff;overflow-wrap:anywhere}
+.astra-group h3{margin:0 0 10px;font-size:1.15rem}
+.astra-group p{margin:8px 0;line-height:1.5;color:#cbd3e7}
+.astra-group b{color:#99e5d1}
+.astra-group h4{color:#f3c983;margin:18px 0 10px}
+.astra-group dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.astra-group dt{grid-column:1/-1;padding-top:12px;border-top:1px solid #8495b344}
+.astra-group dd{margin:0;padding:9px 4px;background:#ffffff08;border-radius:8px;text-align:center;font-size:clamp(.8rem,2vw,.95rem)}
+.astra-group dd strong{display:block;color:#ced6e8;margin-bottom:5px}
+.astra-group dd:nth-of-type(3n+2) strong{color:#ceadff}
+.astra-group dd:nth-of-type(3n) strong{color:#ffd18a}

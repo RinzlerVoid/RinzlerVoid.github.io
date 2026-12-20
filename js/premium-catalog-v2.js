@@ -8,8 +8,8 @@ const nxCatalogText={
     "Vista previa ilustrativa",
     "Bienvenida al servidor",
     "¡Hola, @Alex! Qué bueno tenerte en la comunidad.",
-    "Avatar, apodo, banner y biografía por servidor",
-    "Pruebas de fuentes y efectos (solo en la vista previa del Dashboard)",
+    "Solo en QA · Apodo, avatar y banner",
+    "Solo en QA · Apodo, avatar y banner",
     "Precios por servidor en USD",
     "Gratis",
     "Para empezar",
@@ -17,7 +17,7 @@ const nxCatalogText={
     "Para equipos",
     "1 mes",
     "6 meses",
-    "1 año",
+    "12 meses",
     "Abrir Dashboard",
     "En preparación",
     "Información sobre compras",
@@ -37,12 +37,12 @@ const nxCatalogText={
     "Cupos superiores",
     "Bienvenida, despedida y verificación · NYVEX",
     "Editor de imagen y plantillas · NYVEX",
-    "Avatar y apodo del bot por servidor",
-    "Banner y biografía del bot por servidor",
+    "Solo en QA · Apodo, avatar y banner",
+    "Solo en QA · Apodo, avatar y banner",
     "Moderación esencial · KRYVEX",
-    "Informes y exportaciones · KRYVEX",
+    "Solo en QA · Apodo, avatar y banner",
     "Paneles y categorías de tickets · VELTRIX",
-    "Flujos de tickets por equipo · VELTRIX",
+    "Solo en QA · Apodo, avatar y banner",
     "Fuentes y personalización de alertas · SYNVEX",
     "Las funciones y los cupos de los planes de pago están en validación.",
     "Asistente del servidor",
@@ -51,7 +51,24 @@ const nxCatalogText={
     "Más opciones para que el servidor se sienta tuyo.",
     "Más control para administrar con tu equipo.",
     "Ver la comparación",
-    "Pruebas de fuentes y efectos (solo en la vista previa del Dashboard)"
+    "Solo en QA · Apodo, avatar y banner",
+    "Disponible",
+    "Planes en validación",
+    "Canales activos con paneles de roles",
+    "Diseños por tipo de tarjeta",
+    "Sin tope del plan¹",
+    "¹ Aplican los límites de Discord.",
+    "Solo en QA",
+    "Respaldos manuales",
+    "Respaldos semanales automáticos",
+    "Un administrador puede activar las copias semanales de Pro. Se conservan las dos últimas sin borrar las manuales. Solo permiten consultar y descargar la configuración.",
+    "Perfil por servidor",
+    "Apodo, avatar y banner",
+    "Por confirmar",
+    "Hasta 10",
+    "Los 2 más recientes",
+    "Todos",
+    "12 meses"
   ],
   "en": [
     "DISCORD PLANS",
@@ -61,8 +78,8 @@ const nxCatalogText={
     "Illustrative preview",
     "Welcome to the server",
     "Hi, @Alex! Glad to have you in the community.",
-    "Server-specific avatar, nickname, banner and bio",
-    "Font and effect experiments (Dashboard preview only)",
+    "QA only · Nickname, avatar and banner",
+    "QA only · Nickname, avatar and banner",
     "Prices per server in USD",
     "Free",
     "Get started",
@@ -70,7 +87,7 @@ const nxCatalogText={
     "For teams",
     "1 month",
     "6 months",
-    "1 year",
+    "12 months",
     "Open Dashboard",
     "In preparation",
     "Purchase information",
@@ -90,12 +107,12 @@ const nxCatalogText={
     "Highest limits",
     "Welcome, farewell and verification · NYVEX",
     "Image editor and templates · NYVEX",
-    "Server-specific bot avatar and nickname",
-    "Server-specific bot banner and bio",
+    "QA only · Nickname, avatar and banner",
+    "QA only · Nickname, avatar and banner",
     "Essential moderation · KRYVEX",
-    "Reports and exports · KRYVEX",
+    "QA only · Nickname, avatar and banner",
     "Ticket panels and categories · VELTRIX",
-    "Team ticket workflows · VELTRIX",
+    "QA only · Nickname, avatar and banner",
     "Alert sources and customization · SYNVEX",
     "Paid features and limits are being validated.",
     "Server assistant",
@@ -104,7 +121,24 @@ const nxCatalogText={
     "More ways to make the server your own.",
     "More control when managing with your team.",
     "See the comparison",
-    "Font and effect experiments (Dashboard preview only)"
+    "QA only · Nickname, avatar and banner",
+    "Available",
+    "Plans under review",
+    "Active role panel channels",
+    "Designs per card type",
+    "No plan cap¹",
+    "¹ Discord limits apply.",
+    "QA only",
+    "Manual backups",
+    "Automatic weekly backups",
+    "An administrator can enable weekly Pro backups. The latest two are kept separately from manual backups. Configuration preview and download only.",
+    "Server profile",
+    "Nickname, avatar and banner",
+    "Unconfirmed",
+    "Up to 10",
+    "Latest 2",
+    "All",
+    "12 months"
   ],
   "pt": [
     "PLANOS PARA DISCORD",
@@ -114,8 +148,8 @@ const nxCatalogText={
     "Prévia ilustrativa",
     "Boas-vindas ao servidor",
     "Olá, @Alex! Que bom ter você na comunidade.",
-    "Avatar, apelido, banner e bio por servidor",
-    "Experimentação de fontes e efeitos (apenas na prévia do Dashboard)",
+    "Somente em QA · Apelido, avatar e banner",
+    "Somente em QA · Apelido, avatar e banner",
     "Preços por servidor em USD",
     "Grátis",
     "Para começar",
@@ -123,7 +157,7 @@ const nxCatalogText={
     "Para equipes",
     "1 mês",
     "6 meses",
-    "1 ano",
+    "12 meses",
     "Abrir Dashboard",
     "Em preparação",
     "Informações de compra",
@@ -143,12 +177,12 @@ const nxCatalogText={
     "Limites máximos",
     "Boas-vindas, despedida e verificação · NYVEX",
     "Editor de imagem e modelos · NYVEX",
-    "Avatar e apelido do bot por servidor",
-    "Banner e bio do bot por servidor",
+    "Somente em QA · Apelido, avatar e banner",
+    "Somente em QA · Apelido, avatar e banner",
     "Moderação essencial · KRYVEX",
-    "Relatórios e exportações · KRYVEX",
+    "Somente em QA · Apelido, avatar e banner",
     "Painéis e categorias de tickets · VELTRIX",
-    "Fluxos de tickets por equipe · VELTRIX",
+    "Somente em QA · Apelido, avatar e banner",
     "Fontes e personalização de alertas · SYNVEX",
     "Todos os recursos e limites pagos estão em validação.",
     "Assistente do servidor",
@@ -157,7 +191,24 @@ const nxCatalogText={
     "Mais formas de deixar o servidor com sua cara.",
     "Mais controle para administrar com sua equipe.",
     "Ver comparação",
-    "Experimentação de fontes e efeitos (apenas na prévia do Dashboard)"
+    "Somente em QA · Apelido, avatar e banner",
+    "Disponível",
+    "Planos em validação",
+    "Canais ativos com painéis de cargos",
+    "Designs por tipo de cartão",
+    "Sem limite do plano¹",
+    "¹ Aplicam-se os limites do Discord.",
+    "Somente em QA",
+    "Backups manuais",
+    "Backups semanais automáticos",
+    "Um administrador pode ativar os backups semanais no Pro. Os dois mais recentes são mantidos sem apagar os manuais. Apenas visualização e download da configuração.",
+    "Perfil por servidor",
+    "Apelido, avatar e banner",
+    "A confirmar",
+    "Até 10",
+    "Os 2 mais recentes",
+    "Todos",
+    "12 meses"
   ],
   "fr": [
     "OFFRES POUR DISCORD",
@@ -167,8 +218,8 @@ const nxCatalogText={
     "Aperçu illustratif",
     "Bienvenue sur le serveur",
     "Bonjour @Alex ! La communauté est ravie de t’accueillir.",
-    "Avatar, pseudonyme, bannière et bio propres au serveur",
-    "Essais de polices et d’effets (aperçu du tableau de bord uniquement)",
+    "En test QA uniquement · Pseudo, avatar et bannière",
+    "En test QA uniquement · Pseudo, avatar et bannière",
     "Prix par serveur en USD",
     "Gratuit",
     "Pour commencer",
@@ -176,7 +227,7 @@ const nxCatalogText={
     "Pour les équipes",
     "1 mois",
     "6 mois",
-    "1 an",
+    "12 mois",
     "Ouvrir le tableau de bord",
     "En préparation",
     "Informations d’achat",
@@ -196,12 +247,12 @@ const nxCatalogText={
     "Limites maximales",
     "Accueil, départ et vérification · NYVEX",
     "Éditeur d’images et modèles · NYVEX",
-    "Avatar et pseudonyme du bot par serveur",
-    "Bannière et bio du bot par serveur",
+    "En test QA uniquement · Pseudo, avatar et bannière",
+    "En test QA uniquement · Pseudo, avatar et bannière",
     "Modération de base · KRYVEX",
-    "Rapports et exports · KRYVEX",
+    "En test QA uniquement · Pseudo, avatar et bannière",
     "Panneaux et catégories de tickets · VELTRIX",
-    "Flux de tickets par équipe · VELTRIX",
+    "En test QA uniquement · Pseudo, avatar et bannière",
     "Sources et personnalisation des alertes · SYNVEX",
     "Les fonctions et les quotas payants sont en cours de validation.",
     "Assistant du serveur",
@@ -210,7 +261,24 @@ const nxCatalogText={
     "Plus de façons de personnaliser votre serveur.",
     "Plus de contrôle pour administrer votre serveur en équipe.",
     "Voir le comparatif",
-    "Essais de polices et d’effets (aperçu du tableau de bord uniquement)"
+    "En test QA uniquement · Pseudo, avatar et bannière",
+    "Disponible",
+    "Offres en cours de validation",
+    "Salons actifs avec panneaux de rôles",
+    "Modèles par type de carte",
+    "Sans plafond du forfait¹",
+    "¹ Les limites de Discord s’appliquent.",
+    "En test QA uniquement",
+    "Sauvegardes manuelles",
+    "Sauvegardes hebdomadaires automatiques",
+    "Un administrateur peut activer les sauvegardes hebdomadaires Pro. Les deux dernières sont conservées sans supprimer les copies manuelles. Aperçu et téléchargement de la configuration uniquement.",
+    "Profil par serveur",
+    "Pseudo, avatar et bannière",
+    "À confirmer",
+    "Jusqu’à 10",
+    "Les 2 dernières",
+    "Tous",
+    "12 mois"
   ],
   "de": [
     "TARIFE FÜR DISCORD",
@@ -220,8 +288,8 @@ const nxCatalogText={
     "Beispielvorschau",
     "Willkommen auf dem Server",
     "Hallo, @Alex! Schön, dass du in unserer Community bist.",
-    "Avatar, Spitzname, Banner und Bio pro Server",
-    "Schriften und Effekte ausprobieren (nur in der Dashboard-Vorschau)",
+    "Nur in QA · Spitzname, Avatar und Banner",
+    "Nur in QA · Spitzname, Avatar und Banner",
     "Preise pro Server in USD",
     "Kostenlos",
     "Zum Einstieg",
@@ -229,7 +297,7 @@ const nxCatalogText={
     "Für Teams",
     "1 Monat",
     "6 Monate",
-    "1 Jahr",
+    "12 Monate",
     "Dashboard öffnen",
     "In Vorbereitung",
     "Kaufinformationen",
@@ -249,12 +317,12 @@ const nxCatalogText={
     "Höchste Limits",
     "Begrüßung, Abschied und Verifizierung · NYVEX",
     "Bildeditor und Vorlagen · NYVEX",
-    "Avatar und Spitzname des Bots pro Server",
-    "Banner und Bio des Bots pro Server",
+    "Nur in QA · Spitzname, Avatar und Banner",
+    "Nur in QA · Spitzname, Avatar und Banner",
     "Grundlegende Moderation · KRYVEX",
-    "Berichte und Exporte · KRYVEX",
+    "Nur in QA · Spitzname, Avatar und Banner",
     "Ticket-Panels und -Kategorien · VELTRIX",
-    "Ticket-Workflows nach Team · VELTRIX",
+    "Nur in QA · Spitzname, Avatar und Banner",
     "Quellen und Anpassung von Benachrichtigungen · SYNVEX",
     "Kostenpflichtige Funktionen und Limits werden geprüft.",
     "Serverassistent",
@@ -263,7 +331,24 @@ const nxCatalogText={
     "Mehr Möglichkeiten, deinen Server zu gestalten.",
     "Mehr Kontrolle bei der Verwaltung im Team.",
     "Vergleich ansehen",
-    "Schriften und Effekte ausprobieren (nur in der Dashboard-Vorschau)"
+    "Nur in QA · Spitzname, Avatar und Banner",
+    "Verfügbar",
+    "Tarife in Prüfung",
+    "Aktive Kanäle mit Rollenpanels",
+    "Designs pro Kartentyp",
+    "Kein Tariflimit¹",
+    "¹ Die Discord-Limits gelten.",
+    "Nur in QA",
+    "Manuelle Sicherungen",
+    "Automatische wöchentliche Sicherungen",
+    "Ein Administrator kann wöchentliche Pro-Sicherungen aktivieren. Die letzten zwei bleiben erhalten, ohne manuelle Sicherungen zu löschen. Nur Vorschau und Download der Konfiguration.",
+    "Serverprofil",
+    "Spitzname, Avatar und Banner",
+    "Noch offen",
+    "Bis zu 10",
+    "Letzte 2",
+    "Alle",
+    "12 Monate"
   ],
   "id": [
     "PAKET DISCORD",
@@ -273,8 +358,8 @@ const nxCatalogText={
     "Pratinjau ilustrasi",
     "Selamat datang di server",
     "Halo, @Alex! Senang kamu bergabung dengan komunitas.",
-    "Avatar, nama panggilan, banner, dan bio per server",
-    "Uji font dan efek (hanya di pratinjau Dasbor)",
+    "Hanya di QA · Nama panggilan, avatar, dan banner",
+    "Hanya di QA · Nama panggilan, avatar, dan banner",
     "Harga per server dalam USD",
     "Gratis",
     "Untuk memulai",
@@ -282,7 +367,7 @@ const nxCatalogText={
     "Untuk tim",
     "1 bulan",
     "6 bulan",
-    "1 tahun",
+    "12 bulan",
     "Buka Dasbor",
     "Sedang disiapkan",
     "Informasi pembelian",
@@ -302,12 +387,12 @@ const nxCatalogText={
     "Batas tertinggi",
     "Sambutan, perpisahan, dan verifikasi · NYVEX",
     "Editor gambar dan templat · NYVEX",
-    "Avatar dan nama panggilan bot per server",
-    "Banner dan bio bot per server",
+    "Hanya di QA · Nama panggilan, avatar, dan banner",
+    "Hanya di QA · Nama panggilan, avatar, dan banner",
     "Moderasi dasar · KRYVEX",
-    "Laporan dan ekspor · KRYVEX",
+    "Hanya di QA · Nama panggilan, avatar, dan banner",
     "Panel dan kategori tiket · VELTRIX",
-    "Alur kerja tiket per tim · VELTRIX",
+    "Hanya di QA · Nama panggilan, avatar, dan banner",
     "Sumber dan penyesuaian notifikasi · SYNVEX",
     "Fitur dan batas paket berbayar sedang diuji.",
     "Asisten server",
@@ -316,7 +401,24 @@ const nxCatalogText={
     "Lebih banyak cara menyesuaikan server.",
     "Kontrol lebih besar untuk mengelola bersama tim.",
     "Lihat perbandingan",
-    "Uji font dan efek (hanya di pratinjau Dasbor)"
+    "Hanya di QA · Nama panggilan, avatar, dan banner",
+    "Tersedia",
+    "Paket dalam peninjauan",
+    "Kanal aktif dengan panel peran",
+    "Desain per jenis kartu",
+    "Tanpa batas paket¹",
+    "¹ Batas Discord tetap berlaku.",
+    "Hanya di QA",
+    "Cadangan manual",
+    "Cadangan mingguan otomatis",
+    "Admin dapat mengaktifkan cadangan mingguan Pro. Dua cadangan terbaru disimpan tanpa menghapus cadangan manual. Konfigurasi hanya dapat dipratinjau dan diunduh.",
+    "Profil per server",
+    "Nama panggilan, avatar, dan banner",
+    "Belum pasti",
+    "Maksimal 10",
+    "2 terbaru",
+    "Semua",
+    "12 bulan"
   ],
   "sv": [
     "PLANER FÖR DISCORD",
@@ -326,8 +428,8 @@ const nxCatalogText={
     "Exempelvisning",
     "Välkommen till servern",
     "Hej @Alex! Vad kul att du är här.",
-    "Avatar, smeknamn, banner och bio per server",
-    "Test av teckensnitt och effekter (endast i kontrollpanelens förhandsvisning)",
+    "Endast i QA · Smeknamn, avatar och banner",
+    "Endast i QA · Smeknamn, avatar och banner",
     "Priser per server i USD",
     "Gratis",
     "För att komma igång",
@@ -335,7 +437,7 @@ const nxCatalogText={
     "För team",
     "1 månad",
     "6 månader",
-    "1 år",
+    "12 månader",
     "Öppna kontrollpanelen",
     "Förbereds",
     "Köpinformation",
@@ -355,12 +457,12 @@ const nxCatalogText={
     "Högsta gränser",
     "Välkomstmeddelande, avsked och verifiering · NYVEX",
     "Bildredigerare och mallar · NYVEX",
-    "Avatar och smeknamn för boten på servern",
-    "Banner och bio för boten på servern",
+    "Endast i QA · Smeknamn, avatar och banner",
+    "Endast i QA · Smeknamn, avatar och banner",
     "Grundläggande moderering · KRYVEX",
-    "Rapporter och exporter · KRYVEX",
+    "Endast i QA · Smeknamn, avatar och banner",
     "Ärendepaneler och kategorier · VELTRIX",
-    "Ärendeflöden per team · VELTRIX",
+    "Endast i QA · Smeknamn, avatar och banner",
     "Aviseringskällor och anpassning · SYNVEX",
     "Betalfunktioner och kvoter testas fortfarande.",
     "Serverassistent",
@@ -369,98 +471,27 @@ const nxCatalogText={
     "Fler sätt att göra servern till din egen.",
     "Mer kontroll när du administrerar tillsammans med teamet.",
     "Se jämförelsen",
-    "Test av teckensnitt och effekter (endast i kontrollpanelens förhandsvisning)"
+    "Endast i QA · Smeknamn, avatar och banner",
+    "Tillgängligt",
+    "Planer under granskning",
+    "Aktiva kanaler med rollpaneler",
+    "Designer per korttyp",
+    "Ingen plangräns¹",
+    "¹ Discords gränser gäller.",
+    "Endast i QA",
+    "Manuella säkerhetskopior",
+    "Automatiska veckokopior",
+    "En administratör kan aktivera veckokopior i Pro. De två senaste sparas utan att manuella kopior tas bort. Inställningarna kan bara förhandsvisas och laddas ned.",
+    "Serverprofil",
+    "Smeknamn, avatar och banner",
+    "Ej bekräftat",
+    "Högst 10",
+    "De 2 senaste",
+    "Alla",
+    "12 månader"
   ]
 };
-
-const nxCatalogBios = {
-  "es": [
-    "Bienvenidas y roles",
-    "Alertas de la comunidad",
-    "Soporte del servidor"
-  ],
-  "en": [
-    "Welcomes and roles",
-    "Community alerts",
-    "Server support"
-  ],
-  "pt": [
-    "Boas-vindas e cargos",
-    "Alertas da comunidade",
-    "Suporte do servidor"
-  ],
-  "fr": [
-    "Accueil et rôles",
-    "Alertes de la communauté",
-    "Assistance du serveur"
-  ],
-  "de": [
-    "Begrüßung und Rollen",
-    "Community-Benachrichtigungen",
-    "Server-Support"
-  ],
-  "id": [
-    "Sambutan dan peran",
-    "Notifikasi komunitas",
-    "Dukungan server"
-  ],
-  "sv": [
-    "Välkomstmeddelanden och roller",
-    "Communityaviseringar",
-    "Serversupport"
-  ]
-};
-const nxCatalogEffects = {
-  "es": [
-    "Los colores y efectos son solo de esta vista previa. No cambian el nombre del bot en Discord.",
-    "Neón",
-    "Prisma",
-    "Aurora",
-    "Aplicación verificada"
-  ],
-  "en": [
-    "Colors and effects are preview-only. They do not change the bot’s name in Discord.",
-    "Neon",
-    "Prism",
-    "Aurora",
-    "Verified app"
-  ],
-  "pt": [
-    "As cores e os efeitos aparecem só nesta prévia. Eles não alteram o nome do bot no Discord.",
-    "Neon",
-    "Prisma",
-    "Aurora",
-    "Aplicativo verificado"
-  ],
-  "fr": [
-    "Les couleurs et les effets ne s’affichent que dans cet aperçu. Ils ne changent pas le nom du bot dans Discord.",
-    "Néon",
-    "Prisme",
-    "Aurora",
-    "Application vérifiée"
-  ],
-  "de": [
-    "Farben und Effekte sind nur in dieser Vorschau sichtbar. Sie ändern den Bot-Namen in Discord nicht.",
-    "Neon",
-    "Prisma",
-    "Polarlicht",
-    "Verifizierte App"
-  ],
-  "id": [
-    "Warna dan efek hanya tampil dalam pratinjau ini. Nama bot di Discord tidak berubah.",
-    "Neon",
-    "Prisma",
-    "Aurora",
-    "Aplikasi terverifikasi"
-  ],
-  "sv": [
-    "Färger och effekter visas bara här i förhandsvisningen. De ändrar inte botens namn i Discord.",
-    "Neon",
-    "Prisma",
-    "Norrsken",
-    "Verifierad app"
-  ]
-};
+const verifiedLabels={"es":"Aplicación verificada","en":"Verified app","pt":"Aplicativo verificado","fr":"Application vérifiée","de":"Verifizierte App","id":"Aplikasi terverifikasi","sv":"Verifierad app"};
 (() => {
  const root=document.querySelector('.nx-catalog-v2');
  if(!root)return;
@@ -471,18 +502,15 @@ const nxCatalogEffects = {
  const previousName=box.querySelector('[data-preview-alias-last]');
  const avatar=box.querySelector('[data-preview-avatar]');
  const previousAvatar=box.querySelector('[data-preview-avatar-last]');
- const bio=box.querySelector('[data-preview-bio]');
  const note=box.querySelector('[data-preview-note]');
- const proProfile=box.querySelector('[data-preview-pro]');
- const effectName=box.querySelector('[data-preview-effect-name]');
  const verifiedName=box.querySelector('[data-preview-verified-name]');
  const previewOnly=stage.querySelector('[data-preview-only]');
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
  const portraitBase="/assets/products/branding/premium-portrait-";
  const looks=[
-  {name:"Nyra",a:"#c28bff",b:"#ff79d8",effect:"neon",src:portraitBase+"nyra.webp"},
-  {name:"Lumen",a:"#67dceb",b:"#b292ff",effect:"prism",src:portraitBase+"lumen.webp"},
-  {name:"Orion",a:"#f2c275",b:"#ffaa85",effect:"aurora",src:portraitBase+"orion.webp"}
+  {name:"Nyra",a:"#c28bff",b:"#ff79d8",src:portraitBase+"nyra.webp"},
+  {name:"Lumen",a:"#67dceb",b:"#b292ff",src:portraitBase+"lumen.webp"},
+  {name:"Orion",a:"#f2c275",b:"#ffaa85",src:portraitBase+"orion.webp"}
  ];
  const free={name:'NYVEX',a:'',b:'',src:'/assets/products/branding/nyvex-avatar.webp'};
  let preloads=[];
@@ -503,7 +531,6 @@ const nxCatalogEffects = {
  }
  function render(animate=false){
   const look=selected==='0'?free:looks[frame], strings=nxCatalogText[currentLocale]||nxCatalogText.es;
-  const bios=nxCatalogBios[currentLocale]||nxCatalogBios.es;
   if(shown!==look){
    clearFades();
    const mayFade=animate&&onScreen&&!document.hidden&&!reduce.matches&&typeof name.animate==='function';
@@ -529,13 +556,8 @@ const nxCatalogEffects = {
   }
   box.style.setProperty('--nx-preview-accent',look.a||'#8993a5');
   box.dataset.previewIndex=selected;
-  bio.textContent=bios[frame];
-  const effects=nxCatalogEffects[currentLocale]||nxCatalogEffects.es;
-  previewOnly.textContent=effects[0];
-  verifiedName.textContent=effects[4];
-  proProfile.hidden=selected!=='2';
-  if(selected==='2'){box.dataset.previewEffect=look.effect;effectName.textContent=effects[1+frame];}
-  else{delete box.dataset.previewEffect;effectName.textContent='';}
+  previewOnly.textContent=strings[4];
+  verifiedName.textContent=verifiedLabels[currentLocale]||verifiedLabels.es;
   note.textContent=strings[selected==='2'?8:7];
   note.hidden=selected==='0';
  }
