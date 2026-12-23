@@ -32,7 +32,11 @@ const nxCatalogText={
     "58": "Roles",
     "59": "Moderación esencial",
     "60": "Paneles de tickets",
-    "61": "Categorías de tickets"
+    "61": "Categorías de tickets",
+    "62": "Comparación detallada por bot",
+    "63": "Las funciones en preparación, propuestas o pendientes aún no están disponibles. El objetivo de Premium y Pro es una licencia por servidor para los cinco bots. Las compras siguen desactivadas.",
+    "64": "En pantallas estrechas, desplazá la tabla horizontalmente. También podés enfocarla con Tab y usar las flechas.",
+    "65": "Perfil por servidor"
   },
   "en": {
     "0": "DISCORD PLANS",
@@ -66,7 +70,11 @@ const nxCatalogText={
     "58": "Roles",
     "59": "Essential moderation",
     "60": "Ticket panels",
-    "61": "Ticket categories"
+    "61": "Ticket categories",
+    "62": "Detailed comparison by bot",
+    "63": "Features in preparation, proposed or pending are not yet available. Premium and Pro aim to cover all five bots with one license per server. Purchases remain disabled. The detailed table is in Spanish.",
+    "64": "On narrow screens, scroll the table horizontally. You can also focus it with Tab and use the arrow keys.",
+    "65": "Server profile"
   },
   "pt": {
     "0": "PLANOS PARA DISCORD",
@@ -100,7 +108,11 @@ const nxCatalogText={
     "58": "Cargos",
     "59": "Moderação essencial",
     "60": "Painéis de tickets",
-    "61": "Categorias de tickets"
+    "61": "Categorias de tickets",
+    "62": "Comparação detalhada por bot",
+    "63": "Recursos em preparação, propostos ou pendentes ainda não estão disponíveis. Premium e Pro visam abranger os cinco bots com uma licença por servidor. Compras desativadas. A tabela detalhada está em espanhol.",
+    "64": "Em telas estreitas, deslize a tabela horizontalmente. Use Tab e as setas para navegar.",
+    "65": "Perfil por servidor"
   },
   "fr": {
     "0": "OFFRES POUR DISCORD",
@@ -134,7 +146,11 @@ const nxCatalogText={
     "58": "Rôles",
     "59": "Modération de base",
     "60": "Panneaux de tickets",
-    "61": "Catégories de tickets"
+    "61": "Catégories de tickets",
+    "62": "Comparaison détaillée par bot",
+    "63": "Les fonctions en préparation, proposées ou en attente ne sont pas encore disponibles. Premium et Pro visent à couvrir les cinq bots avec une seule licence par serveur. Achats désactivés. Le tableau détaillé est en espagnol.",
+    "64": "Sur les écrans étroits, faites défiler le tableau horizontalement. Utilisez Tab et les flèches pour naviguer.",
+    "65": "Profil par serveur"
   },
   "de": {
     "0": "TARIFE FÜR DISCORD",
@@ -168,7 +184,11 @@ const nxCatalogText={
     "58": "Rollen",
     "59": "Grundlegende Moderation",
     "60": "Ticket-Panels",
-    "61": "Ticket-Kategorien"
+    "61": "Ticket-Kategorien",
+    "62": "Detaillierter Vergleich nach Bot",
+    "63": "Funktionen in Vorbereitung, vorgeschlagene oder ausstehende Funktionen sind noch nicht verfügbar. Premium und Pro sollen alle fünf Bots mit einer Lizenz pro Server abdecken. Käufe sind deaktiviert. Die Detailtabelle ist auf Spanisch.",
+    "64": "Auf schmalen Bildschirmen die Tabelle horizontal scrollen. Mit Tab und Pfeiltasten navigieren.",
+    "65": "Serverprofil"
   },
   "id": {
     "0": "PAKET DISCORD",
@@ -202,7 +222,11 @@ const nxCatalogText={
     "58": "Peran",
     "59": "Moderasi dasar",
     "60": "Panel tiket",
-    "61": "Kategori tiket"
+    "61": "Kategori tiket",
+    "62": "Perbandingan terperinci per bot",
+    "63": "Fitur dalam persiapan, usulan atau tertunda belum tersedia. Premium dan Pro ditujukan untuk kelima bot dengan satu lisensi per server. Pembelian dinonaktifkan. Tabel terperinci berbahasa Spanyol.",
+    "64": "Pada layar sempit, gulir tabel secara horizontal. Gunakan Tab dan tombol panah untuk menavigasi.",
+    "65": "Profil server"
   },
   "sv": {
     "0": "PLANER FÖR DISCORD",
@@ -236,7 +260,11 @@ const nxCatalogText={
     "58": "Roller",
     "59": "Grundläggande moderering",
     "60": "Ärendepaneler",
-    "61": "Ärendekategorier"
+    "61": "Ärendekategorier",
+    "62": "Detaljerad jämförelse per bot",
+    "63": "Funktioner under förberedelse, föreslagna eller väntande är inte tillgängliga ännu. Premium och Pro ska omfatta alla fem botar med en licens per server. Köp är inaktiverade. Detaljtabellen är på spanska.",
+    "64": "På smala skärmar kan du rulla tabellen i sidled. Fokusera den med Tab och använd piltangenterna.",
+    "65": "Serverprofil"
   }
 };
 const verifiedLabels={"es":"Aplicación verificada","en":"Verified app","pt":"Aplicativo verificado","fr":"Application vérifiée","de":"Verifizierte App","id":"Aplikasi terverifikasi","sv":"Verifierad app"};
