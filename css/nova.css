@@ -162,7 +162,8 @@
 }
 .atlas-site.nx-home .nova-home-premium .premium-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1.1rem,3.8vw,2.9rem);padding:0}
 .nova-premium-intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(1rem,4.6vw,4.2rem);align-items:center}
-.atlas-site.nx-home .nova-premium-heading .kicker{color:var(--chroma-text)}
+.atlas-site.nx-home .nova-premium-heading .kicker{font-size:clamp(12px,1.05vw,14px);line-height:1.45;color:#ffc13b;text-shadow:0 0 7px #ffb71770,0 1px 16px #ffc13b42}
+@media(forced-colors:active){.atlas-site.nx-home .nova-premium-heading .kicker{color:CanvasText;text-shadow:none}}
 .atlas-site.nx-home .nova-premium-heading h2{font-size:clamp(2rem,4.2vw,4rem);line-height:1.05;max-width:18ch;margin:.7rem 0 .85rem}
 .atlas-site.nx-home .nova-premium-heading p{max-width:58ch;margin:0}
 .atlas-site.nx-home .nova-premium-benefits{padding:clamp(1rem,2.8vw,2rem);border:1px solid #78521f;border-radius:15px;background:#1a1010}
