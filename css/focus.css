@@ -25,3 +25,13 @@ body :where(input:not([type]),input:is([type="text"],[type="email"],[type="passw
     outline-color: Highlight !important;
   }
 }
+
+/* Standalone legal pages do not load style.css: same 2-by-2 background tile. */
+html:not(:has(head link[href*="/css/style.css"])) body{
+ background-image:radial-gradient(circle,rgba(196,229,255,.12) 1px,transparent 1.4px),
+ linear-gradient(rgba(235,246,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(235,246,255,.025) 1px,transparent 1px);
+ background-size:24px 24px,48px 48px,48px 48px;
+ background-position:0 0,0 0,0 0;
+ background-attachment:fixed,fixed,fixed;
+}
+@media(forced-colors:active){html:not(:has(head link[href*="/css/style.css"])) body{background-image:none}}

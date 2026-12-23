@@ -294,3 +294,29 @@
 .nova-home-plan-prices dt{color:#d7dae5;overflow-wrap:anywhere}
 .nova-home-plan-prices dd{color:var(--nx-home-plan-title);font-weight:760;white-space:nowrap;font-variant-numeric:tabular-nums}
 .atlas-site.nx-home .nova-home-plan[data-home-plan="free"] dd{font-size:clamp(1.06rem,2.2vw,1.38rem)}
+
+/* Home pricing cards share the official Premium metallic finishes. */
+.nova-home-plan[data-home-plan="free"]{--card-metal-base:#171a20;--card-metal-ink:#111317;--card-metal-edge:#555b68;--card-metal-light:#7c889a29;--card-metal-title:#b0bbc9;
+ --card-metal-foil:linear-gradient(115deg,#424953 0%,#707b8c 28%,#aeb9c7 45%,#e0e6ed 49%,#656e7c 55%,#424953 90%);
+}
+.nova-home-plan[data-home-plan="premium"]{--card-metal-base:#150c21;--card-metal-ink:#13091e;--card-metal-edge:#7c36ad;--card-metal-light:#ae4cff29;--card-metal-title:#c477ff;
+ --card-metal-foil:linear-gradient(115deg,#3a216a 0%,#7740ed 20%,#ae4cff 39%,#dcc0ff 44%,#f8eaff 47%,#e45dfb 52%,#ae4cff 62%,#7740ed 76%,#35d9ff 88%,#7740ed 93%,#3a216a 100%);
+}
+.nova-home-plan[data-home-plan="pro"]{--card-metal-base:#1a1108;--card-metal-ink:#160e05;--card-metal-edge:#90631f;--card-metal-light:#ffb71729;--card-metal-title:#ffc13b;
+ --card-metal-foil:linear-gradient(115deg,#90631f 0%,#a56c17 21%,#ffb717 34%,#ffc13b 43%,#fff1a6 48%,#ffc13b 54%,#cf911d 63%,#90631f 72%,#ffb717 88%,#90631f 100%);
+}
+.atlas-site.nx-home .nova-home-premium .nova-home-plan[data-home-plan]{
+ position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--card-metal-edge);
+ background:radial-gradient(ellipse at 94% 0,var(--card-metal-light),transparent 60%),linear-gradient(168deg,var(--card-metal-base) 5%,var(--card-metal-ink) 87%);
+}
+.atlas-site.nx-home .nova-home-premium .nova-home-plan[data-home-plan]::before{
+ content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--card-metal-foil);border-radius:0;opacity:1;z-index:auto;mask-image:none;pointer-events:none;
+}
+.atlas-site.nx-home .nova-home-premium .nova-home-plan[data-home-plan]>strong{color:var(--card-metal-title);text-shadow:none}
+.atlas-site.nx-home .nova-home-premium .nova-home-plan[data-home-plan]>strong::after{
+ content:"";display:block;width:36px;height:2px;margin:.28em 0 .36em;border-radius:20px;background:var(--card-metal-foil);
+}
+.atlas-site.nx-home .nova-home-premium .nova-home-plan[data-home-plan=pro]{box-shadow:0 0 27px #ffb71745,0 13px 40px #ffb71728}
+.atlas-site.nx-home .nova-home-premium .nova-home-plan[data-home-plan=pro]>strong{text-shadow:0 0 7px #ffb71770,0 1px 16px #ffc13b42}
+@media(hover:hover) and (pointer:fine){.atlas-site.nx-home .nova-home-premium .nova-home-plan[data-home-plan=pro]:hover{box-shadow:0 0 34px #ffb71754,0 15px 44px #ffb71737}}
+@media(forced-colors:active){.atlas-site.nx-home .nova-home-premium .nova-home-plan[data-home-plan] {border:1px solid ButtonText;box-shadow:none;background:Canvas}.atlas-site.nx-home .nova-home-premium .nova-home-plan[data-home-plan]>strong{color:CanvasText;text-shadow:none}.atlas-site.nx-home .nova-home-premium .nova-home-plan[data-home-plan]::before,.atlas-site.nx-home .nova-home-premium .nova-home-plan[data-home-plan]>strong::after{background:ButtonText}}
