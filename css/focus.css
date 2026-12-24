@@ -35,3 +35,4 @@ html:not(:has(head link[href*="/css/style.css"])) body{
  background-attachment:fixed,fixed,fixed;
 }
 @media(forced-colors:active){html:not(:has(head link[href*="/css/style.css"])) body{background-image:none}}
+@media(max-width:480px){h1,h2,h3,nav a{overflow-wrap:anywhere;min-width:0}}

@@ -435,3 +435,7 @@
 .nx-catalog-comparison .nx-compare-notice{margin:0 0 8px;color:#e5e7f0;max-width:100%;line-height:1.5}
 .nx-catalog-comparison .nx-compare-hint{font-size:.88rem;color:#c9cadb;margin:0 0 12px}
 @media(max-width:660px){.nx-catalog-comparison table{min-width:680px;font-size:.83rem}.nx-catalog-comparison :is(th,td){padding:9px}.nx-catalog-comparison .group-label{left:9px}}
+
+/* Localized plan names and periods: preserve separation, wrap copy rather than clipping. */
+.nx-plan-prices div{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:12px;align-items:start}.nx-plan-prices dt{white-space:nowrap}.nx-plan-prices dd{text-align:right;min-width:0}.nx-tier-grid .nx-plan h3{overflow-wrap:anywhere;line-height:1.16}.nx-catalog-comparison thead th[data-plan]{overflow-wrap:normal;white-space:normal}
+@media(max-width:1000px){.nx-tier-grid{grid-template-columns:minmax(0,1fr)}}
