@@ -8,6 +8,12 @@
   const PARAM = "__nx_locale_jump";
   const HISTORY = "nxLocale";
   const ROOTS = ["main", "footer"];
+  const COMPARISON = "#plan-comparison .tablewrap";
+  const validScroll = n => Number.isSafeInteger(n) && n >= 0 && n < 10000000;
+  const comparisonPosition = () => {
+    const table = document.querySelector(COMPARISON);
+    return table ? [Math.round(Math.max(0, table.scrollLeft)), Math.round(Math.max(0, table.scrollTop))] : null;
+  };
   const BLOCKS = "h1,h2,h3,h4,h5,p,li,article,section,dt,dd,summary,figcaption";
   const swedish = path => /^\/sv(?:\/|$)/.test(path);
   const state = () => history.state && typeof history.state === "object" ? history.state : {};
@@ -61,7 +67,7 @@
     if (LOCALES.has(oldLanguage)) markLanguage(oldLanguage);
     const target = destination.pathname + destination.search + destination.hash;
     const item = { l: lang, y: Math.round(scrollY), x: Math.round(scrollX),
-                   a: scrollY > 0 ? sectionPosition() : null, u: target, t: Date.now() };
+                   a: scrollY > 0 ? sectionPosition() : null, c: comparisonPosition(), u: target, t: Date.now() };
     let stored = false;
     try {
       const data = JSON.stringify(item);
@@ -71,9 +77,9 @@
     if (!stored) {
       // When storage is disabled, use a one-time, same-origin transfer and
       // remove it before the page hydrates. Do not forward the original URL.
-      const { l, y, x, a } = item;
+      const { l, y, x, a, c } = item;
       destination.search += (destination.search ? "&" : "?") + PARAM + "=" +
-        encodeURIComponent(JSON.stringify({ l, y, x, a }));
+        encodeURIComponent(JSON.stringify({ l, y, x, a, c }));
     }
     location.assign(destination.href);
     return true;
@@ -100,7 +106,9 @@
       } catch {}
     }
     if (!info || !LOCALES.has(info.l) || (info.l === "sv") !== swedish(location.pathname) ||
-        ![info.x,info.y].every(n => Number.isSafeInteger(n) && n >= 0 && n < 10000000)) return null;
+        ![info.x,info.y].every(validScroll)) return null;
+    // Optional, bounded coordinates only; old transfers and non-plan pages remain compatible.
+    info.c = Array.isArray(info.c) && info.c.length === 2 && info.c.every(validScroll) ? info.c : null;
     // The browser may perform its default fragment scroll after DOMContentLoaded.
     // Restore the original address (without triggering a fragment navigation)
     // only after placing the viewport, leaving auth fragments alone.
@@ -147,6 +155,10 @@
       }
     }
     window.scrollTo({ top: y, left: pending.x, behavior: "instant" });
+    if (pending.c) {
+      const table = document.querySelector(COMPARISON);
+      if (table) table.scrollTo({left: pending.c[0], top: pending.c[1], behavior: "instant"});
+    }
   }
   function afterDOM() {
     requestAnimationFrame(() => {
