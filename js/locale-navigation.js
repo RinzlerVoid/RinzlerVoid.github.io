@@ -16,6 +16,47 @@
   };
   const BLOCKS = "h1,h2,h3,h4,h5,p,li,article,section,dt,dd,summary,figcaption";
   const swedish = path => /^\/sv(?:\/|$)/.test(path);
+  const neutralPath = path => path.replace(/^\/sv(?=\/|$)/, "") || "/";
+  const noMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let languageNavigation = false;
+  let prefetched = false;
+  // Same-origin native cross-document transition; unrelated navigation skips it.
+  if ("onpageswap" in window && "onpagereveal" in window && !noMotion()) {
+    const style = document.createElement("style");
+    style.textContent = "@view-transition{navigation:auto}" +
+      "::view-transition-group(root){animation-duration:130ms;animation-timing-function:ease-out}" +
+      "::view-transition-old(root){animation:none;mix-blend-mode:normal;opacity:1}" +
+      "::view-transition-new(root){animation:nx-locale-reveal 130ms ease-out both;mix-blend-mode:normal}" +
+      "@keyframes nx-locale-reveal{from{opacity:0}to{opacity:1}}" +
+      "@media(prefers-reduced-motion:reduce){::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}}";
+    document.head.appendChild(style);
+  }
+  addEventListener("pageswap", event => {
+    if (event.viewTransition && (!languageNavigation || noMotion())) event.viewTransition.skipTransition();
+  });
+  function prefetchAlternate() {
+    // Never send query strings, hashes, OAuth codes or private form inputs in
+    // speculative requests. One alternate HTML document at most per page.
+    if (prefetched || location.search || location.hash || navigator.connection?.saveData ||
+        /(^|-)2g$/.test(navigator.connection?.effectiveType || "")) return;
+    const otherPath = swedish(location.pathname) ? neutralPath(location.pathname) : "/sv" + neutralPath(location.pathname);
+    const locale = swedish(location.pathname) ? "es" : "sv";
+    const alternate = document.querySelector('link[rel="alternate"][hreflang="'+locale+'"]');
+    if (!alternate) return;
+    try {
+      if (new URL(alternate.href,location.href).pathname !== otherPath) return;
+      const link = document.createElement("link");
+      link.rel = "prefetch"; link.href = otherPath; link.as = "document";
+      document.head.appendChild(link);
+      prefetched = true;
+    } catch {}
+  }
+  for (const type of ["pointerover","focusin","click"]) {
+    document.addEventListener(type, event => {
+      if (event.target instanceof Element && event.target.closest(".lang,[data-lang-toggle],.lang-btn,[data-language]"))
+        prefetchAlternate();
+    }, {passive:true,capture:true});
+  }
   const state = () => history.state && typeof history.state === "object" ? history.state : {};
   const entryLanguage = () => {
     const lang = state()[HISTORY];
@@ -81,6 +122,7 @@
       destination.search += (destination.search ? "&" : "?") + PARAM + "=" +
         encodeURIComponent(JSON.stringify({ l, y, x, a, c }));
     }
+    languageNavigation = !noMotion();
     location.assign(destination.href);
     return true;
   }
@@ -121,7 +163,10 @@
   const pending = incoming();
   const backForward = performance.getEntriesByType("navigation")[0]?.type === "back_forward";
   window.nxLocaleNavigation = { go, markLanguage, initialLanguage: pending?.l || (backForward ? entryLanguage() : null) };
-  if (!pending) return;
+  if (!pending) {
+    addEventListener("pagereveal", event => event.viewTransition?.skipTransition(), {once:true});
+    return;
+  }
 
   // The old page stays visible until navigation commits. Hold the incoming
   // document only until its first laid-out, correctly localized viewport.
@@ -160,6 +205,25 @@
       if (table) table.scrollTo({left: pending.c[0], top: pending.c[1], behavior: "instant"});
     }
   }
+  addEventListener("pagereveal", event => {
+    if (!event.viewTransition) return;
+    const ref = pending.a;
+    let node = Array.isArray(ref) && ROOTS.includes(ref[0]) ? document.querySelector(ref[0]) : null;
+    if (node && Array.isArray(ref[1])) for (const n of ref[1]) node = node?.children[n];
+    const anchorReady = !ref || (node?.tagName === ref[2] && node.getBoundingClientRect().height > 0);
+    const table = pending.c ? document.querySelector(COMPARISON) : null;
+    // In a fast stream pagereveal can occur while the HTML parser is still
+    // loading. Only capture when the reading anchor/scroll surface exists.
+    const scrollReady = pending.y <= Math.max(0,ROOT.scrollHeight-innerHeight)+20;
+    if (noMotion() || ROOT.lang.slice(0,2) !== pending.l || !document.querySelector("main") ||
+        !anchorReady || !scrollReady || (pending.c && (!table || table.scrollHeight-table.clientHeight < pending.c[1]))) {
+      event.viewTransition.skipTransition();
+      return;
+    }
+    // Restore the localized viewport before its destination snapshot.
+    restore();
+    ROOT.style.removeProperty('visibility');
+  }, {once:true});
   function afterDOM() {
     requestAnimationFrame(() => {
       restore();
