@@ -267,8 +267,21 @@
           event.preventDefault();
           toggle.click();
         }
-        if (event.key === "Escape") closeAll();
+        if (event.key === "Escape" && wrap.classList.contains("open")) {
+          event.preventDefault();
+          closeAll();
+          toggle.focus({preventScroll:true});
+        }
       });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      const wrap = wraps.find(w => w.classList.contains("open") && w.contains(document.activeElement));
+      if (!wrap) return;
+      event.preventDefault();
+      closeAll();
+      wrap.querySelector("[data-lang-toggle], .lang-btn")?.focus({preventScroll:true});
     });
 
     window.NekroNexLanguage = {
@@ -292,6 +305,16 @@
 
       });
     });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      const group = groups.find(g => g.classList.contains("open") && g.contains(document.activeElement));
+      if (!group) return;
+      event.preventDefault();
+      group.classList.remove("open");
+      const trigger = group.querySelector(".nav-menu-trigger");
+      trigger?.setAttribute("aria-expanded", "false");
+      trigger?.focus({preventScroll:true});
+    });
     document.addEventListener("click", (event) => {
       if (event.target.closest(".nav-menu-group")) return;
       groups.forEach((group) => { group.classList.remove("open"); group.querySelector(".nav-menu-trigger")?.setAttribute("aria-expanded", "false"); });
@@ -310,6 +333,18 @@
         button.setAttribute("aria-expanded", String(open));
 
       });
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      const menu = document.querySelector(".mobile-menu, #mobile-menu");
+      const button = [...document.querySelectorAll(".mobile-toggle, #mobile-menu-button")]
+        .find(b => b.getAttribute("aria-expanded") === "true");
+      if (!menu || !button || !(menu.classList.contains("open") || menu.classList.contains("active")) ||
+          !(menu.contains(document.activeElement) || button === document.activeElement)) return;
+      event.preventDefault();
+      menu.classList.remove("open", "active");
+      document.querySelectorAll(".mobile-toggle, #mobile-menu-button").forEach(b => b.setAttribute("aria-expanded", "false"));
+      button.focus({preventScroll:true});
     });
     document.querySelectorAll(".mobile-menu a").forEach((link) => {
       link.addEventListener("click", () => { document.querySelector(".mobile-menu")?.classList.remove("open", "active"); document.querySelectorAll(".mobile-toggle, #mobile-menu-button").forEach((button) => button.setAttribute("aria-expanded", "false")); });

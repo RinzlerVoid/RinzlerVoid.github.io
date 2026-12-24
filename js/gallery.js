@@ -18,6 +18,7 @@
   let language = currentLanguage();
   let viewer;
   let currentButton = null;
+  const inerted = new Set();
 
   document.querySelectorAll('.portfolio-browser').forEach((browser) => {
     const filters = [...browser.querySelectorAll('[data-filter]')];
@@ -74,12 +75,20 @@
     img.alt = button.querySelector('img')?.alt || copy.image;
     modal.querySelector('figcaption').textContent = button.dataset.caption || img.alt;
     modal.hidden = false;
+    for (const el of document.body.children) {
+      if (el !== modal && !el.inert && !["SCRIPT", "STYLE", "LINK"].includes(el.tagName)) {
+        el.inert = true;
+        inerted.add(el);
+      }
+    }
     document.body.classList.add('viewer-open');
     modal.querySelector('.image-viewer-close').focus({preventScroll:true});
   }
   function closeViewer() {
-    if (!viewer) return;
+    if (!viewer || viewer.hidden) return;
     viewer.hidden = true;
+    for (const el of inerted) el.inert = false;
+    inerted.clear();
     const image = viewer.querySelector('img');
     image.removeAttribute('src');
     document.body.classList.remove('viewer-open');
@@ -90,5 +99,17 @@
     const button = event.target.closest('.gallery-image-button');
     if (button) { event.preventDefault(); openViewer(button); }
   });
-  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeViewer(); });
+  document.addEventListener('keydown', (event) => {
+    if (!viewer || viewer.hidden) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeViewer();
+      return;
+    }
+    if (event.key === 'Tab') {
+      // The close button is the only interactive control in this modal.
+      event.preventDefault();
+      viewer.querySelector('.image-viewer-close')?.focus({preventScroll:true});
+    }
+  });
 })();
