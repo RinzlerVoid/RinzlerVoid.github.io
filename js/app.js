@@ -418,6 +418,32 @@
     const status = widget.querySelector("[data-support-status]");
     const categoryInput = form.querySelector('[name="category"]');
     const templatesBox = widget.querySelector(".nx-support-templates");
+    const subjectField = form.querySelector('[name="subject"]');
+    const messageField = form.querySelector('[name="message"]');
+    // Separate automatically generated copy from the visitor's own draft.
+    const generated = new Map();
+    for (const field of [subjectField, messageField]) field.addEventListener('input', () => generated.delete(field));
+    const generatedValue = field => {
+      const prior = generated.get(field);
+      return prior && field.value === prior.value ? prior : null;
+    };
+    const canGenerate = field => !field.value.trim() || !!generatedValue(field);
+    function writeGenerated(field, value, source, category, index = -1) {
+      field.value = value;
+      generated.set(field, {value, source, category, index});
+    }
+    function clearGenerated(field) {
+      if (generatedValue(field)) field.value = "";
+      generated.delete(field);
+    }
+    const partnerTitle = category => category === "urban" ? "Urban Studio" : category === "mellis" ? "Melli\u2019s Store" : "";
+    function partnerDraft(category, field) {
+      const title = partnerTitle(category), d = getTranslationCatalog()[currentLang] || {};
+      return field === subjectField
+        ? (d.nx_sp_contact_about || "Consulta sobre") + " " + title
+        : (d.nx_sp_partner_message || "Hola, quisiera consultar sobre el cat\u00e1logo de {product}.").replace("{product}", title);
+    }
+
 
     let previousFocus = null;
     const inerted = new Set();
@@ -459,11 +485,17 @@
       button.addEventListener("click", () => {
         widget.querySelectorAll(".nx-support-category").forEach((b) => b.classList.remove("active"));
         button.classList.add("active");
-        categoryInput.value = button.dataset.category || "tecnico";
-        const subject = form.querySelector('[name="subject"]');
-        if (subject && !subject.value && (categoryInput.value === "urban" || categoryInput.value === "mellis")) {
-          const title = categoryInput.value === "urban" ? "Urban Studio" : "Melli’s Store";
-          subject.value = `${getTranslationCatalog()[currentLang]?.nx_sp_contact_about || "Consulta sobre"} ${title}`;
+        const priorCategory = categoryInput.value;
+        const category = button.dataset.category || "tecnico";
+        categoryInput.value = category;
+        if (category !== priorCategory) {
+          if (partnerTitle(category) && canGenerate(subjectField)) {
+            writeGenerated(subjectField, partnerDraft(category, subjectField), "partner", category);
+          } else if (!partnerTitle(category)) clearGenerated(subjectField);
+          const priorMessage = generatedValue(messageField);
+          if (priorMessage && priorMessage.source === "partner" && partnerTitle(category)) {
+            writeGenerated(messageField, partnerDraft(category, messageField), "partner", category);
+          } else if (priorMessage) clearGenerated(messageField);
         }
         renderSupportLanguage();
       });
@@ -515,17 +547,26 @@ return;
       templatesBox.innerHTML = "";
       const chosenPartnerTemplates = (partnerSupportTemplates[currentLang] || partnerSupportTemplates.es)[categoryInput.value];
       const launcherTemplates = categoryInput.value === "launcher" ? ["launcher_template","launcher_account","launcher_game","launcher_mods"].map(key => extra["nx_sp_"+key]) : null;
-      (launcherTemplates || chosenPartnerTemplates || templates[currentLang] || templates.es).forEach((value) => {
+      const choices = launcherTemplates || chosenPartnerTemplates || templates[currentLang] || templates.es;
+      // Re-localize only generated text that remains unedited.
+      for (const field of [subjectField, messageField]) {
+        const state = generatedValue(field);
+        if (!state || state.category !== categoryInput.value) continue;
+        if (state.source === "partner" && partnerTitle(state.category)) {
+          writeGenerated(field, partnerDraft(state.category, field), "partner", state.category);
+        } else if (state.source === "template" && typeof choices[state.index] === "string") {
+          writeGenerated(field, choices[state.index], "template", state.category, state.index);
+        }
+      }
+      choices.forEach((value, index) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "nx-support-template";
         btn.textContent = value;
         btn.addEventListener("click", () => {
-          const message = form.querySelector('[name="message"]');
-          const subject = form.querySelector('[name="subject"]');
-          message.value = value;
-          if (!subject.value) subject.value = value;
-          message.focus();
+          writeGenerated(messageField, value, "template", categoryInput.value, index);
+          if (canGenerate(subjectField)) writeGenerated(subjectField, value, "template", categoryInput.value, index);
+          messageField.focus();
 
         });
         templatesBox.appendChild(btn);
@@ -539,11 +580,8 @@ return;
       if (button) {
         widget.querySelectorAll(".nx-support-category").forEach((item) => item.classList.toggle("active", item === button));
         categoryInput.value = partnerParam;
-        const subject = form.querySelector('[name="subject"]');
-        const message = form.querySelector('[name="message"]');
-        const title = partnerParam === "urban" ? "Urban Studio" : "Melli’s Store";
-        if (subject) subject.value = `${getTranslationCatalog()[currentLang]?.nx_sp_contact_about || "Consulta sobre"} ${title}`;
-        if (message) message.value = (getTranslationCatalog()[currentLang]?.nx_sp_partner_message || "Hola, quisiera consultar sobre el catálogo de {product}.").replace("{product}", title);
+        writeGenerated(subjectField, partnerDraft(partnerParam, subjectField), "partner", partnerParam);
+        writeGenerated(messageField, partnerDraft(partnerParam, messageField), "partner", partnerParam);
         renderSupportLanguage();
         setOpen(true);
       }

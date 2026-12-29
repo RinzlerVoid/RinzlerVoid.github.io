@@ -43,7 +43,7 @@ body,body.nx-home,body.partner-page,body.nx-premium,body.nx-support-page{backgro
 .atlas-site .heading p,.atlas-site .product-subtitle,.atlas-site .legal-card p{color:#b9c2cf}
 .atlas-site :is(.kicker,.eyebrow,.fivem-code,.partner-eyebrow,.nx-sp-kicker){color:#efcf8d}
 .atlas-site .site-footer{background:#101319;border-top:1px solid #313844;color:#c0c9d5}
-.atlas-site .site-footer :is(h4,.brand){color:#f2d99e}
+.atlas-site .site-footer :is(h2,h4,.brand){color:#f2d99e}
 .atlas-site .site-footer a:hover{color:#f5deac}
 
 /* Cover: no canvas or ambient layers; the emblem is the only hero media. */
@@ -192,7 +192,7 @@ body,body.nx-home,body.partner-page,body.nx-premium,body.nx-support-page{backgro
 .atlas-site .button-secondary:hover{background:#2c1e4f}
 .atlas-site :is(.kicker,.eyebrow,.partner-eyebrow,.nx-sp-kicker){color:#c2abff}
 .atlas-site .site-footer{background:#0f0a20;border-color:#422865;color:#c6bfde}
-.atlas-site .site-footer :is(h4,.brand){color:#d5c4ff}
+.atlas-site .site-footer :is(h2,h4,.brand){color:#d5c4ff}
 .atlas-site .site-footer a:hover{color:#b1eaff}
 .atlas-site main > section.section:not(.section-intro){border-color:#281e41}
 .atlas-site.nx-home .hero.hero-signature{
