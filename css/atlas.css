@@ -362,3 +362,6 @@ body,body.nx-home,body.partner-page,body.nx-premium,body.nx-support-page{backgro
 }
 
 .nx-catalog-notice{margin:12px auto;padding:10px 14px;max-width:min(100% - 24px,960px);background:#231a38;color:#f6efff;border:1px solid #705598;border-radius:10px;font-size:.875rem;line-height:1.45}
+
+/* R20: invalid support fields remain visibly identifiable. */
+.nx-support-panel .nx-support-fields [aria-invalid="true"]{border-color:#fca5a5;outline:1px solid #fca5a5;outline-offset:1px}

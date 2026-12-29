@@ -25,6 +25,10 @@
     id: "Pemberitahuan privasi terbuka di tab lain. Jika Anda memuat ulang atau meninggalkan halaman ini dengan draf, browser dapat meminta konfirmasi. Draf tidak disimpan secara permanen.",
     sv: "Integritetsmeddelandet öppnas i en annan flik. Om du laddar om eller lämnar sidan med ett utkast kan webbläsaren be om bekräftelse. Utkastet sparas inte permanent."
   };
+  // Keep essential support copy available even when the route catalog and recovery both fail.
+  const supportEssentialCopy = {"es":{"privacy":"Política de privacidad","nx_sp_invalid":"Revisa los campos obligatorios y la dirección de correo.","nx_sp_privacy":"No incluyas contraseñas, tokens ni datos sensibles.","nx_sp_channel":"Contacto por correo electrónico","nx_sp_delivery":"Al continuar se abrirá tu aplicación de correo; podrás revisar y enviar el mensaje.","nx_sp_launcher":"NEKRONEX Launcher","nx_sp_launcher_template":"Tengo problemas al instalar el Launcher.","nx_sp_launcher_account":"Necesito ayuda con mi cuenta del Launcher.","nx_sp_launcher_game":"Minecraft no se inicia correctamente.","nx_sp_launcher_mods":"Tengo un problema con una instancia o un modpack.","nx_sp_contact_about":"Consulta sobre","nx_sp_partner_message":"Hola, quisiera consultar sobre el catálogo de {product}.\n\nReferencia o categoría de interés:","nx_sp_details":"Datos de la solicitud","nx_sp_email_action":"Preparar correo"},"en":{"privacy":"Privacy policy","nx_sp_invalid":"Check the required fields and email address.","nx_sp_privacy":"Do not include passwords, tokens or sensitive data.","nx_sp_channel":"Email support","nx_sp_delivery":"Continuing opens your email application so you can review and send the message.","nx_sp_launcher":"NEKRONEX Launcher","nx_sp_launcher_template":"I have trouble installing the Launcher.","nx_sp_launcher_account":"I need help with my Launcher account.","nx_sp_launcher_game":"Minecraft does not start correctly.","nx_sp_launcher_mods":"I have a problem with an instance or modpack.","nx_sp_contact_about":"Inquiry about","nx_sp_partner_message":"Hello, I would like to ask about the {product} catalog.\n\nReference or category of interest:","nx_sp_details":"Request details","nx_sp_email_action":"Prepare email"},"pt":{"privacy":"Política de privacidade","nx_sp_invalid":"Confira os campos obrigatórios e o endereço de e-mail.","nx_sp_privacy":"Não inclua senhas, tokens nem dados sensíveis.","nx_sp_channel":"Suporte por e-mail","nx_sp_delivery":"Ao continuar, seu aplicativo de e-mail será aberto para revisar e enviar a mensagem.","nx_sp_launcher":"NEKRONEX Launcher","nx_sp_launcher_template":"Tenho problemas ao instalar o Launcher.","nx_sp_launcher_account":"Preciso de ajuda com minha conta do Launcher.","nx_sp_launcher_game":"O Minecraft não inicia corretamente.","nx_sp_launcher_mods":"Tenho um problema com uma instância ou modpack.","nx_sp_contact_about":"Consulta sobre","nx_sp_partner_message":"Olá, gostaria de consultar o catálogo de {product}.\n\nReferência ou categoria de interesse:","nx_sp_details":"Dados da solicitação","nx_sp_email_action":"Preparar e-mail"},"de":{"privacy":"Datenschutz","nx_sp_invalid":"Prüfe die Pflichtfelder und die E-Mail-Adresse.","nx_sp_privacy":"Gib keine Passwörter, Tokens oder sensiblen Daten an.","nx_sp_channel":"Kontakt per E-Mail","nx_sp_delivery":"Beim Fortfahren öffnet sich dein E-Mail-Programm, damit du die Nachricht prüfen und senden kannst.","nx_sp_launcher":"NEKRONEX Launcher","nx_sp_launcher_template":"Ich habe Probleme bei der Installation des Launchers.","nx_sp_launcher_account":"Ich brauche Hilfe mit meinem Launcher-Konto.","nx_sp_launcher_game":"Minecraft startet nicht richtig.","nx_sp_launcher_mods":"Ich habe ein Problem mit einer Instanz oder einem Modpack.","nx_sp_contact_about":"Anfrage zu","nx_sp_partner_message":"Hallo, ich möchte mich zum Katalog von {product} erkundigen.\n\nReferenz oder gewünschte Kategorie:","nx_sp_details":"Angaben zur Anfrage","nx_sp_email_action":"E-Mail vorbereiten"},"fr":{"privacy":"Politique de confidentialité","nx_sp_invalid":"Vérifiez les champs obligatoires et l’adresse e-mail.","nx_sp_privacy":"N’indiquez aucun mot de passe, jeton ou donnée sensible.","nx_sp_channel":"Assistance par e-mail","nx_sp_delivery":"Votre application de messagerie s’ouvrira pour vous permettre de vérifier et d’envoyer le message.","nx_sp_launcher":"NEKRONEX Launcher","nx_sp_launcher_template":"J’ai des difficultés à installer le Launcher.","nx_sp_launcher_account":"J’ai besoin d’aide avec mon compte Launcher.","nx_sp_launcher_game":"Minecraft ne démarre pas correctement.","nx_sp_launcher_mods":"J’ai un problème avec une instance ou un modpack.","nx_sp_contact_about":"Demande concernant","nx_sp_partner_message":"Bonjour, je souhaite obtenir des renseignements sur le catalogue de {product}.\n\nRéférence ou catégorie souhaitée :","nx_sp_details":"Détails de la demande","nx_sp_email_action":"Préparer l’e-mail"},"id":{"privacy":"Kebijakan privasi","nx_sp_invalid":"Periksa kolom wajib dan alamat email.","nx_sp_privacy":"Jangan sertakan kata sandi, token, atau data sensitif.","nx_sp_channel":"Dukungan melalui email","nx_sp_delivery":"Aplikasi email Anda akan dibuka agar Anda dapat meninjau dan mengirim pesan.","nx_sp_launcher":"NEKRONEX Launcher","nx_sp_launcher_template":"Saya mengalami masalah saat memasang Launcher.","nx_sp_launcher_account":"Saya memerlukan bantuan dengan akun Launcher.","nx_sp_launcher_game":"Minecraft tidak dapat dimulai dengan benar.","nx_sp_launcher_mods":"Saya mengalami masalah dengan instans atau modpack.","nx_sp_contact_about":"Pertanyaan tentang","nx_sp_partner_message":"Halo, saya ingin bertanya tentang katalog {product}.\n\nReferensi atau kategori yang diminati:","nx_sp_details":"Detail permintaan","nx_sp_email_action":"Siapkan email"},"sv":{"privacy":"Integritetspolicy","nx_sp_invalid":"Kontrollera de obligatoriska fälten och e-postadressen.","nx_sp_privacy":"Skicka inte lösenord, åtkomsttoken eller känsliga uppgifter.","nx_sp_channel":"Support via e-post","nx_sp_delivery":"När du fortsätter öppnas ditt e-postprogram, där du kan läsa igenom och skicka meddelandet.","nx_sp_launcher":"NEKRONEX Launcher","nx_sp_launcher_template":"Jag har problem med att installera Launcher.","nx_sp_launcher_account":"Jag behöver hjälp med mitt Launcher-konto.","nx_sp_launcher_game":"Minecraft startar inte som det ska.","nx_sp_launcher_mods":"Jag har problem med en instans eller ett moddpaket.","nx_sp_contact_about":"Förfrågan om","nx_sp_partner_message":"Hej! Jag har en fråga om katalogen för {product}.\n\nExempel eller kategori som intresserar mig:","nx_sp_details":"Uppgifter om förfrågan","nx_sp_email_action":"Förbered e-postmeddelande"}};
+  const supportActionsCopy = {"es":{"replace":"Esta plantilla reemplazará el mensaje que escribiste. ¿Quieres continuar?","required":"Escribe un texto que no esté compuesto solo por espacios."},"en":{"replace":"This template will replace the message you wrote. Do you want to continue?","required":"Enter text that is not just spaces."},"pt":{"replace":"Este modelo substituirá a mensagem que você escreveu. Deseja continuar?","required":"Digite um texto que não contenha apenas espaços."},"de":{"replace":"Diese Vorlage ersetzt deine bereits geschriebene Nachricht. Möchtest du fortfahren?","required":"Gib einen Text ein, der nicht nur aus Leerzeichen besteht."},"fr":{"replace":"Ce modèle remplacera le message que vous avez écrit. Voulez-vous continuer ?","required":"Saisissez un texte qui ne contient pas uniquement des espaces."},"id":{"replace":"Templat ini akan mengganti pesan yang telah Anda tulis. Lanjutkan?","required":"Masukkan teks yang tidak hanya berisi spasi."},"sv":{"replace":"Den här mallen ersätter meddelandet du har skrivit. Vill du fortsätta?","required":"Skriv en text som inte bara består av blanksteg."}};
+  const supportCopy = lang => Object.assign({}, supportEssentialCopy[lang] || supportEssentialCopy.es, window.translations?.[lang] || {});
   const supportPrivacy = {
     "es": {
       "purpose": "Los datos que incluyás se usan para atender tu consulta. Esta web no envía el formulario: prepara un borrador en tu aplicación de correo.",
@@ -467,7 +471,7 @@
             <label class="wide"><span data-support-ui="subject"></span><input name="subject" required></label>
             <label class="wide"><span data-support-ui="message"></span><textarea name="message" rows="5" required></textarea></label>
           </div>
-          <p class="nx-support-privacy-note" data-support-ui="purpose"></p><p class="nx-support-privacy-note" data-support-ui="privacy"></p><p class="nx-support-privacy-note" data-support-ui="draft_transfer"></p><a class="nx-support-privacy-link" target="_blank" rel="noopener noreferrer" href="${swedishRoute ? "/sv/legal/privacy/" : "/legal/privacy/"}" data-i18n="privacy"></a><p class="nx-support-status-msg" role="status" aria-live="polite" data-support-status hidden></p>
+          <p class="nx-support-privacy-note" data-support-ui="purpose"></p><p class="nx-support-privacy-note" data-support-ui="privacy"></p><p class="nx-support-privacy-note" data-support-ui="draft_transfer"></p><a class="nx-support-privacy-link" target="_blank" rel="noopener noreferrer" href="${swedishRoute ? "/sv/legal/privacy/" : "/legal/privacy/"}" data-i18n="privacy"></a><p class="nx-support-status-msg" id="nx-support-status-message" role="status" aria-live="polite" data-support-status hidden></p>
           <div class="nx-support-actions"><button type="button" class="nx-support-secondary" data-support-close></button><button type="submit" class="nx-support-primary"><span data-support-ui="email_action"></span><span>↗</span></button></div>
         </form>
       </section>
@@ -510,10 +514,39 @@
       status.className = "nx-support-status-msg" + (statusKind === "invalid" ? " error" : statusKind === "prepared" ? " success" : "");
       const copy = uiText[currentLang] || uiText.es;
       status.textContent = statusKind === "invalid"
-        ? (getTranslationCatalog()[currentLang]?.nx_sp_invalid || copy.missing)
+        ? (supportCopy(currentLang).nx_sp_invalid || copy.missing)
         : statusKind === "prepared" ? copy.sent : "";
     }
-    function updateStatus(kind) { statusKind = kind; renderSupportStatus(); }
+    const validationFields = [form.elements.email, subjectField, messageField];
+    function clearValidation() {
+      for (const field of validationFields) {
+        field.setCustomValidity("");
+        field.removeAttribute("aria-invalid");
+        field.removeAttribute("aria-describedby");
+      }
+    }
+    function updateStatus(kind) {
+      if (kind !== "invalid") clearValidation();
+      statusKind = kind;
+      renderSupportStatus();
+    }
+    function validateSupport() {
+      clearValidation();
+      const requiredCopy = (supportActionsCopy[currentLang] || supportActionsCopy.es).required;
+      for (const field of [subjectField, messageField]) {
+        if (field.value && !field.value.trim()) field.setCustomValidity(requiredCopy);
+      }
+      const invalid = validationFields.filter(field => !field.validity.valid);
+      if (!invalid.length) return true;
+      for (const field of invalid) {
+        field.setAttribute("aria-invalid", "true");
+        field.setAttribute("aria-describedby", "nx-support-status-message");
+      }
+      updateStatus("invalid");
+      invalid[0].focus();
+      form.reportValidity();
+      return false;
+    }
     for (const name of draftFields) form.elements[name].addEventListener("input", () => {
       draftTouched = true;
       syncDraftGuard();
@@ -602,7 +635,7 @@
     }
     const incomingDraft = readHandoff();
     function partnerDraft(category, field) {
-      const title = partnerTitle(category), d = getTranslationCatalog()[currentLang] || {};
+      const title = partnerTitle(category), d = supportCopy(currentLang);
       return field === subjectField
         ? (d.nx_sp_contact_about || "Consulta sobre") + " " + title
         : (d.nx_sp_partner_message || "Hola, quisiera consultar sobre el cat\u00e1logo de {product}.").replace("{product}", title);
@@ -671,13 +704,8 @@
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const copy = uiText[currentLang] || uiText.es;
+      if (!validateSupport()) return;
       const data = new FormData(form);
-      if (!form.checkValidity() || ["subject","message"].some(key => !String(data.get(key) || "").trim())) {
-        updateStatus("invalid");
-        form.reportValidity();
-
-return;
-      }
       updateStatus("prepared");
 
       const subject = encodeURIComponent(`[NEKRONEX Support] ${data.get("subject")}`);
@@ -694,7 +722,7 @@ return;
 
     function renderSupportLanguage() {
       const copy = uiText[currentLang] || uiText.es;
-      const extra = getTranslationCatalog()[currentLang] || {};
+      const extra = supportCopy(currentLang);
       launcher.setAttribute("aria-label", copy.support);
       panel.querySelector(".nx-support-close").setAttribute("aria-label", copy.back);
       widget.querySelectorAll(".nx-support-category").forEach(b => b.setAttribute("aria-pressed", String(b.classList.contains("active"))));
@@ -703,6 +731,13 @@ return;
         el.textContent = key === "draft_transfer" ? (supportTransferCopy[currentLang] || supportTransferCopy.es).notice + " " + (supportDraftNotice[currentLang] || supportDraftNotice.es)
           : (supportPrivacy[currentLang] || supportPrivacy.es)[key] || extra["nx_sp_" + key] || copy[key] || key;
       });
+      widget.querySelector(".nx-support-privacy-link").textContent = extra.privacy;
+      if (statusKind === "invalid") {
+        const requiredCopy = (supportActionsCopy[currentLang] || supportActionsCopy.es).required;
+        for (const field of [subjectField, messageField]) {
+          if (field.validity.customError && field.value && !field.value.trim()) field.setCustomValidity(requiredCopy);
+        }
+      }
       renderSupportStatus();
       widget.querySelectorAll("input, textarea").forEach((el) => {
         const key = el.name === "name" ? "placeholderName" : el.name === "email" ? "placeholderEmail" : el.name === "subject" ? "placeholderSubject" : el.name === "message" ? "placeholderMessage" : "";
@@ -729,6 +764,7 @@ return;
         btn.className = "nx-support-template";
         btn.textContent = value;
         btn.addEventListener("click", () => {
+          if (!canGenerate(messageField) && !window.confirm((supportActionsCopy[currentLang] || supportActionsCopy.es).replace)) return;
           draftTouched = true;
           updateStatus(null);
           writeGenerated(messageField, value, "template", categoryInput.value, index);
