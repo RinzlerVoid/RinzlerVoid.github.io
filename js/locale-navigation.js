@@ -8,7 +8,7 @@
   const PARAM = "__nx_locale_jump";
   const HISTORY = "nxLocale";
   const ROOTS = ["main", "footer"];
-  const COMPARISON = "#plan-comparison .tablewrap";
+  const COMPARISON = "#plan-comparison .nx-scroll, #plan-comparison .tablewrap";
   const validScroll = n => Number.isSafeInteger(n) && n >= 0 && n < 10000000;
   const comparisonPosition = () => {
     const table = document.querySelector(COMPARISON);

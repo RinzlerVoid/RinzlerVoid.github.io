@@ -553,3 +553,8 @@
  .nx-catalog-v2 .nx-compact .nx-table thead th[data-plan]{font-size:15px}
  .nx-catalog-v2 .nx-compact .nx-table .nx-limit{max-width:100%;white-space:normal;text-align:center;font-size:12px}
 }
+
+/* R15: the pinned feature header must paint above horizontally scrolling tier headers. */
+@media(max-width:620px){
+ .nx-catalog-v2 .nx-compact .nx-table thead th:first-child{position:sticky;left:0;z-index:4}
+}
