@@ -3,6 +3,19 @@
 
   const LANG_KEY = "nekronex-language-v3";
   const COOKIE_KEY = "nekronex-cookie-consent-v3";
+  // Only a one-use, tab-local transfer when the visitor chooses a language
+  // that needs a new document. Never put form content in a URL.
+  const DRAFT_HANDOFF_KEY = "nekronex-support-language-handoff-v1";
+  const DRAFT_HANDOFF_TTL = 120000;
+  const supportTransferCopy = {
+    es: { notice: "Al cambiar hacia o desde el sueco, el borrador se conserva temporalmente en esta pestaña y se elimina del almacenamiento al recuperarlo.", blocked: "No se puede conservar tu borrador al cambiar de idioma. ¿Cambiar de todos modos y descartar el borrador?" },
+    en: { notice: "When switching to or from Swedish, the draft is held temporarily in this tab and removed from storage when restored.", blocked: "Your draft cannot be kept during this language change. Switch anyway and discard the draft?" },
+    pt: { notice: "Ao mudar para o sueco ou sair dele, o rascunho fica temporariamente nesta aba e é removido do armazenamento ao ser restaurado.", blocked: "Não foi possível conservar seu rascunho ao mudar de idioma. Trocar mesmo assim e descartar o rascunho?" },
+    de: { notice: "Beim Wechsel zu oder von Schwedisch bleibt der Entwurf vorübergehend in diesem Tab und wird beim Wiederherstellen aus dem Speicher gelöscht.", blocked: "Dein Entwurf kann beim Sprachwechsel nicht erhalten bleiben. Trotzdem wechseln und den Entwurf verwerfen?" },
+    fr: { notice: "Lors du passage au suédois ou depuis le suédois, le brouillon est conservé temporairement dans cet onglet puis retiré du stockage lors de sa restauration.", blocked: "Votre brouillon ne peut pas être conservé lors du changement de langue. Changer quand même et supprimer le brouillon ?" },
+    id: { notice: "Saat beralih ke atau dari bahasa Swedia, draf disimpan sementara di tab ini dan dihapus dari penyimpanan setelah dipulihkan.", blocked: "Draf Anda tidak dapat dipertahankan saat mengganti bahasa. Tetap ganti dan buang draf?" },
+    sv: { notice: "När du byter till eller från svenska sparas utkastet tillfälligt i den här fliken och tas bort från lagringen när det återställs.", blocked: "Utkastet kan inte bevaras vid språkbytet. Vill du ändå byta språk och kasta utkastet?" }
+  };
   const supportPrivacy = {
     "es": {
       "purpose": "Los datos que incluyás se usan para atender tu consulta. Esta web no envía el formulario: prepara un borrador en tu aplicación de correo.",
@@ -217,16 +230,27 @@
         event.stopImmediatePropagation();
         const lang = languageOption.getAttribute("data-language");
         if (lang) {
-          const langLink = languageOption.getAttribute("data-sv-href");
+          const errorPage = document.body.dataset.prism === "error";
+          const langLink = errorPage && !swedishRoute
+            ? "/sv" + location.pathname : languageOption.getAttribute("data-sv-href");
+          const carryDraft = (path) => {
+            const target = new URL(path, location.href);
+            if (target.origin !== location.origin) return false;
+            target.search = location.search;
+            const widget = document.querySelector(".nx-support-widget");
+            return !widget?._prepareLocaleDraft || widget._prepareLocaleDraft(target, lang);
+          };
           if (lang === "sv" && langLink && !swedishRoute) {
+            if (!carryDraft(langLink)) return;
             if (window.nxLocaleNavigation?.go(langLink, lang, currentLang)) return;
             location.assign(langLink + location.search + location.hash);
             return;
           }
           if (swedishRoute && lang !== "sv") {
+            const neutral = location.pathname.replace(/^\/sv(?=\/|$)/, "") || "/";
+            if (!carryDraft(neutral)) return;
             storage.set(LANG_KEY, lang);
             storage.set("nyvex-language", lang);
-            const neutral = location.pathname.replace(/^\/sv(?=\/|$)/, "") || "/";
             if (window.nxLocaleNavigation?.go(neutral, lang, currentLang)) return;
             location.assign(neutral + location.search + location.hash);
             return;
@@ -405,7 +429,7 @@
             <label class="wide"><span data-support-ui="subject"></span><input name="subject" required></label>
             <label class="wide"><span data-support-ui="message"></span><textarea name="message" rows="5" required></textarea></label>
           </div>
-          <p class="nx-support-privacy-note" data-support-ui="purpose"></p><p class="nx-support-privacy-note" data-support-ui="privacy"></p><a class="nx-support-privacy-link" href="${swedishRoute ? "/sv/legal/privacy/" : "/legal/privacy/"}" data-i18n="privacy"></a><p class="nx-support-status-msg" role="status" aria-live="polite" data-support-status hidden></p>
+          <p class="nx-support-privacy-note" data-support-ui="purpose"></p><p class="nx-support-privacy-note" data-support-ui="privacy"></p><p class="nx-support-privacy-note" data-support-ui="draft_transfer"></p><a class="nx-support-privacy-link" href="${swedishRoute ? "/sv/legal/privacy/" : "/legal/privacy/"}" data-i18n="privacy"></a><p class="nx-support-status-msg" role="status" aria-live="polite" data-support-status hidden></p>
           <div class="nx-support-actions"><button type="button" class="nx-support-secondary" data-support-close></button><button type="submit" class="nx-support-primary"><span data-support-ui="email_action"></span><span>↗</span></button></div>
         </form>
       </section>
@@ -420,6 +444,24 @@
     const templatesBox = widget.querySelector(".nx-support-templates");
     const subjectField = form.querySelector('[name="subject"]');
     const messageField = form.querySelector('[name="message"]');
+    const draftFields = ["name", "email", "subject", "message"];
+    const categoryButtons = [...widget.querySelectorAll(".nx-support-category")];
+    const categories = new Set(categoryButtons.map(button => button.dataset.category));
+    let statusKind = null;
+    let draftTouched = false;
+    function renderSupportStatus() {
+      status.hidden = statusKind === null;
+      status.className = "nx-support-status-msg" + (statusKind === "invalid" ? " error" : statusKind === "prepared" ? " success" : "");
+      const copy = uiText[currentLang] || uiText.es;
+      status.textContent = statusKind === "invalid"
+        ? (getTranslationCatalog()[currentLang]?.nx_sp_invalid || copy.missing)
+        : statusKind === "prepared" ? copy.sent : "";
+    }
+    function updateStatus(kind) { statusKind = kind; renderSupportStatus(); }
+    for (const name of draftFields) form.elements[name].addEventListener("input", () => {
+      draftTouched = true;
+      updateStatus(null);
+    });
     // Separate automatically generated copy from the visitor's own draft.
     const generated = new Map();
     for (const field of [subjectField, messageField]) field.addEventListener('input', () => generated.delete(field));
@@ -437,6 +479,70 @@
       generated.delete(field);
     }
     const partnerTitle = category => category === "urban" ? "Urban Studio" : category === "mellis" ? "Melli\u2019s Store" : "";
+    function readHandoff() {
+      try {
+        const raw = sessionStorage.getItem(DRAFT_HANDOFF_KEY);
+        sessionStorage.removeItem(DRAFT_HANDOFF_KEY);
+        if (!raw || raw.length > 131072) return null;
+        const draft = JSON.parse(raw);
+        const age = Date.now() - draft.time;
+        // Locale navigation temporarily hides fragments while restoring scroll.
+        if (draft.target !== location.pathname + location.search || draft.lang !== currentLang ||
+            !Number.isFinite(age) || age < 0 || age > DRAFT_HANDOFF_TTL ||
+            !categories.has(draft.category) || !draft.fields ||
+            !draftFields.every(key => typeof draft.fields[key] === "string") ||
+            !Array.isArray(draft.generated) || draft.generated.length !== 2) return null;
+        return draft;
+      } catch { return null; }
+    }
+    widget._prepareLocaleDraft = (target, lang) => {
+      if (target.origin !== location.origin) return false;
+      const fields = Object.fromEntries(draftFields.map(key => [key, form.elements[key].value]));
+      if (!draftTouched && !Object.values(fields).some(Boolean) && categoryInput.value === "tecnico") {
+        try { sessionStorage.removeItem(DRAFT_HANDOFF_KEY); } catch {}
+        return true;
+      }
+      const draft = {
+        target: target.pathname + target.search, lang, time: Date.now(), category: categoryInput.value,
+        fields, touched: draftTouched,
+        generated: [subjectField, messageField].map(field => {
+          const prior = generatedValue(field);
+          return prior ? { source: prior.source, category: prior.category, index: prior.index } : null;
+        })
+      };
+      try {
+        const raw = JSON.stringify(draft);
+        if (raw.length <= 131072) {
+          sessionStorage.setItem(DRAFT_HANDOFF_KEY, raw);
+          if (sessionStorage.getItem(DRAFT_HANDOFF_KEY) === raw) {
+            setTimeout(() => {
+              try {
+                if (sessionStorage.getItem(DRAFT_HANDOFF_KEY) === raw) sessionStorage.removeItem(DRAFT_HANDOFF_KEY);
+              } catch {}
+            }, DRAFT_HANDOFF_TTL);
+            return true;
+          }
+        }
+      } catch {}
+      try { sessionStorage.removeItem(DRAFT_HANDOFF_KEY); } catch {}
+      return window.confirm((supportTransferCopy[currentLang] || supportTransferCopy.es).blocked);
+    };
+    function restoreHandoff(draft) {
+      categoryInput.value = draft.category;
+      categoryButtons.forEach(button => button.classList.toggle("active", button.dataset.category === draft.category));
+      generated.clear();
+      for (const key of draftFields) form.elements[key].value = draft.fields[key];
+      for (const [index, field] of [subjectField, messageField].entries()) {
+        const prior = draft.generated[index];
+        if (prior && prior.category === draft.category &&
+            (prior.source === "partner" && partnerTitle(prior.category) ||
+             prior.source === "template" && Number.isInteger(prior.index) && prior.index >= 0 && prior.index < 4)) {
+          generated.set(field, { value: field.value, source: prior.source, category: prior.category, index: prior.index });
+        }
+      }
+      draftTouched = Boolean(draft.touched);
+    }
+    const incomingDraft = readHandoff();
     function partnerDraft(category, field) {
       const title = partnerTitle(category), d = getTranslationCatalog()[currentLang] || {};
       return field === subjectField
@@ -489,6 +595,8 @@
         const category = button.dataset.category || "tecnico";
         categoryInput.value = category;
         if (category !== priorCategory) {
+          draftTouched = true;
+          updateStatus(null);
           if (partnerTitle(category) && canGenerate(subjectField)) {
             writeGenerated(subjectField, partnerDraft(category, subjectField), "partner", category);
           } else if (!partnerTitle(category)) clearGenerated(subjectField);
@@ -506,16 +614,12 @@
       const copy = uiText[currentLang] || uiText.es;
       const data = new FormData(form);
       if (!form.checkValidity() || ["subject","message"].some(key => !String(data.get(key) || "").trim())) {
-        status.hidden = false;
-        status.className = "nx-support-status-msg error";
-        status.textContent = getTranslationCatalog()[currentLang]?.nx_sp_invalid || copy.missing;
+        updateStatus("invalid");
         form.reportValidity();
 
 return;
       }
-      status.hidden = false;
-      status.className = "nx-support-status-msg success";
-      status.textContent = copy.sent;
+      updateStatus("prepared");
 
       const subject = encodeURIComponent(`[NEKRONEX Support] ${data.get("subject")}`);
       const details = [["name", copy.name], ["email", copy.email]]
@@ -537,8 +641,10 @@ return;
       widget.querySelectorAll(".nx-support-category").forEach(b => b.setAttribute("aria-pressed", String(b.classList.contains("active"))));
       widget.querySelectorAll("[data-support-ui]").forEach((el) => {
         const key = el.getAttribute("data-support-ui");
-        el.textContent = (supportPrivacy[currentLang] || supportPrivacy.es)[key] || extra["nx_sp_" + key] || copy[key] || key;
+        el.textContent = key === "draft_transfer" ? (supportTransferCopy[currentLang] || supportTransferCopy.es).notice
+          : (supportPrivacy[currentLang] || supportPrivacy.es)[key] || extra["nx_sp_" + key] || copy[key] || key;
       });
+      renderSupportStatus();
       widget.querySelectorAll("input, textarea").forEach((el) => {
         const key = el.name === "name" ? "placeholderName" : el.name === "email" ? "placeholderEmail" : el.name === "subject" ? "placeholderSubject" : el.name === "message" ? "placeholderMessage" : "";
         if (key) el.placeholder = copy[key];
@@ -564,6 +670,8 @@ return;
         btn.className = "nx-support-template";
         btn.textContent = value;
         btn.addEventListener("click", () => {
+          draftTouched = true;
+          updateStatus(null);
           writeGenerated(messageField, value, "template", categoryInput.value, index);
           if (canGenerate(subjectField)) writeGenerated(subjectField, value, "template", categoryInput.value, index);
           messageField.focus();
@@ -575,7 +683,11 @@ return;
 
     renderSupportLanguage();
     const partnerParam = new URLSearchParams(window.location.search).get("partner");
-    if (partnerParam === "urban" || partnerParam === "mellis") {
+    if (incomingDraft) {
+      restoreHandoff(incomingDraft);
+      renderSupportLanguage();
+      if (partnerParam === "urban" || partnerParam === "mellis") setOpen(true);
+    } else if (partnerParam === "urban" || partnerParam === "mellis") {
       const button = widget.querySelector(`[data-category="${partnerParam}"]`);
       if (button) {
         widget.querySelectorAll(".nx-support-category").forEach((item) => item.classList.toggle("active", item === button));
@@ -633,6 +745,14 @@ return;
     // translatePage() from running — that's what was leaving the
     // language flag and other data-i18n text un-translated.
     const safe = (name, fn) => { try { fn(); } catch (err) { console.error(`[NekroApp] "${name}" failed, continuing:`, err); } };
+    safe("error locale navigation", () => {
+      if (!swedishRoute || document.body.dataset.prism !== "error") return;
+      document.querySelectorAll('a[href^="/"]').forEach(link => {
+        const href = link.getAttribute("href");
+        if (href && !href.startsWith("//") && !/^\/sv(?:\/|$)/.test(href))
+          link.setAttribute("href", "/sv" + href);
+      });
+    });
     safe("language", setupLanguage);
     safe("nav-menus", setupNavMenus);
     safe("mobile", setupMobile);
