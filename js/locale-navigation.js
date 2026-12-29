@@ -31,8 +31,16 @@
       "@media(prefers-reduced-motion:reduce){::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}}";
     document.head.appendChild(style);
   }
+  function skipViewTransition(transition) {
+    // skipTransition intentionally rejects ready with AbortError. Observe only
+    // that expected cancellation; report other failures rather than hide them.
+    transition.ready?.catch(error => {
+      if (error?.name !== "AbortError") console.error("Locale transition failed:", error);
+    });
+    transition.skipTransition();
+  }
   addEventListener("pageswap", event => {
-    if (event.viewTransition && (!languageNavigation || noMotion())) event.viewTransition.skipTransition();
+    if (event.viewTransition && (!languageNavigation || noMotion())) skipViewTransition(event.viewTransition);
   });
   function prefetchAlternate() {
     // Never send query strings, hashes, OAuth codes or private form inputs in
@@ -164,7 +172,7 @@
   const backForward = performance.getEntriesByType("navigation")[0]?.type === "back_forward";
   window.nxLocaleNavigation = { go, markLanguage, initialLanguage: pending?.l || (backForward ? entryLanguage() : null) };
   if (!pending) {
-    addEventListener("pagereveal", event => event.viewTransition?.skipTransition(), {once:true});
+    addEventListener("pagereveal", event => { if (event.viewTransition) skipViewTransition(event.viewTransition); }, {once:true});
     return;
   }
 
@@ -217,7 +225,7 @@
     const scrollReady = pending.y <= Math.max(0,ROOT.scrollHeight-innerHeight)+20;
     if (noMotion() || ROOT.lang.slice(0,2) !== pending.l || !document.querySelector("main") ||
         !anchorReady || !scrollReady || (pending.c && (!table || table.scrollHeight-table.clientHeight < pending.c[1]))) {
-      event.viewTransition.skipTransition();
+      skipViewTransition(event.viewTransition);
       return;
     }
     // Restore the localized viewport before its destination snapshot.

@@ -16,6 +16,15 @@
     id: { notice: "Saat beralih ke atau dari bahasa Swedia, draf disimpan sementara di tab ini dan dihapus dari penyimpanan setelah dipulihkan.", blocked: "Draf Anda tidak dapat dipertahankan saat mengganti bahasa. Tetap ganti dan buang draf?" },
     sv: { notice: "När du byter till eller från svenska sparas utkastet tillfälligt i den här fliken och tas bort från lagringen när det återställs.", blocked: "Utkastet kan inte bevaras vid språkbytet. Vill du ändå byta språk och kasta utkastet?" }
   };
+  const supportDraftNotice = {
+    es: "El aviso de privacidad se abre en otra pestaña. Si recargas o abandonas esta página con un borrador, tu navegador puede pedirte confirmación. No se guarda permanentemente.",
+    en: "The privacy notice opens in another tab. If you reload or leave this page with an unfinished draft, your browser may ask you to confirm. It is not permanently saved.",
+    pt: "O aviso de privacidade abre em outra aba. Ao recarregar ou sair desta página com um rascunho, seu navegador pode pedir confirmação. Ele não é salvo permanentemente.",
+    de: "Der Datenschutzhinweis öffnet sich in einem anderen Tab. Wenn du diese Seite mit einem Entwurf neu lädst oder verlässt, kann dein Browser um Bestätigung bitten. Er wird nicht dauerhaft gespeichert.",
+    fr: "L’avis de confidentialité s’ouvre dans un autre onglet. Si vous rechargez ou quittez cette page avec un brouillon, votre navigateur peut demander une confirmation. Il n’est pas enregistré de façon permanente.",
+    id: "Pemberitahuan privasi terbuka di tab lain. Jika Anda memuat ulang atau meninggalkan halaman ini dengan draf, browser dapat meminta konfirmasi. Draf tidak disimpan secara permanen.",
+    sv: "Integritetsmeddelandet öppnas i en annan flik. Om du laddar om eller lämnar sidan med ett utkast kan webbläsaren be om bekräftelse. Utkastet sparas inte permanent."
+  };
   const supportPrivacy = {
     "es": {
       "purpose": "Los datos que incluyás se usan para atender tu consulta. Esta web no envía el formulario: prepara un borrador en tu aplicación de correo.",
@@ -258,7 +267,9 @@
           translatePage(lang);
           const wrap = languageOption.closest(".lang");
           wrap?.classList.remove("open");
-          wrap?.querySelector("[data-lang-toggle], .lang-btn")?.setAttribute("aria-expanded", "false");
+          const languageToggle = wrap?.querySelector("[data-lang-toggle], .lang-btn");
+          languageToggle?.setAttribute("aria-expanded", "false");
+          languageToggle?.focus({preventScroll:true});
 
         }
         return;
@@ -429,7 +440,7 @@
             <label class="wide"><span data-support-ui="subject"></span><input name="subject" required></label>
             <label class="wide"><span data-support-ui="message"></span><textarea name="message" rows="5" required></textarea></label>
           </div>
-          <p class="nx-support-privacy-note" data-support-ui="purpose"></p><p class="nx-support-privacy-note" data-support-ui="privacy"></p><p class="nx-support-privacy-note" data-support-ui="draft_transfer"></p><a class="nx-support-privacy-link" href="${swedishRoute ? "/sv/legal/privacy/" : "/legal/privacy/"}" data-i18n="privacy"></a><p class="nx-support-status-msg" role="status" aria-live="polite" data-support-status hidden></p>
+          <p class="nx-support-privacy-note" data-support-ui="purpose"></p><p class="nx-support-privacy-note" data-support-ui="privacy"></p><p class="nx-support-privacy-note" data-support-ui="draft_transfer"></p><a class="nx-support-privacy-link" target="_blank" rel="noopener noreferrer" href="${swedishRoute ? "/sv/legal/privacy/" : "/legal/privacy/"}" data-i18n="privacy"></a><p class="nx-support-status-msg" role="status" aria-live="polite" data-support-status hidden></p>
           <div class="nx-support-actions"><button type="button" class="nx-support-secondary" data-support-close></button><button type="submit" class="nx-support-primary"><span data-support-ui="email_action"></span><span>↗</span></button></div>
         </form>
       </section>
@@ -449,6 +460,24 @@
     const categories = new Set(categoryButtons.map(button => button.dataset.category));
     let statusKind = null;
     let draftTouched = false;
+    let allowDraftDeparture = false;
+    let draftDepartureTimer = 0;
+    const hasDraft = () => draftFields.some(key => !!form.elements[key].value.trim());
+    const warnDraftDeparture = (event) => {
+      if (allowDraftDeparture || !draftTouched || !hasDraft()) return;
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    function syncDraftGuard() {
+      window.removeEventListener("beforeunload", warnDraftDeparture);
+      if (draftTouched && hasDraft()) window.addEventListener("beforeunload", warnDraftDeparture);
+    }
+    function permitOneDeparture() {
+      allowDraftDeparture = true;
+      clearTimeout(draftDepartureTimer);
+      draftDepartureTimer = setTimeout(() => { allowDraftDeparture = false; }, 2000);
+      return true;
+    }
     function renderSupportStatus() {
       status.hidden = statusKind === null;
       status.className = "nx-support-status-msg" + (statusKind === "invalid" ? " error" : statusKind === "prepared" ? " success" : "");
@@ -460,6 +489,7 @@
     function updateStatus(kind) { statusKind = kind; renderSupportStatus(); }
     for (const name of draftFields) form.elements[name].addEventListener("input", () => {
       draftTouched = true;
+      syncDraftGuard();
       updateStatus(null);
     });
     // Separate automatically generated copy from the visitor's own draft.
@@ -520,12 +550,12 @@
                 if (sessionStorage.getItem(DRAFT_HANDOFF_KEY) === raw) sessionStorage.removeItem(DRAFT_HANDOFF_KEY);
               } catch {}
             }, DRAFT_HANDOFF_TTL);
-            return true;
+            return permitOneDeparture();
           }
         }
       } catch {}
       try { sessionStorage.removeItem(DRAFT_HANDOFF_KEY); } catch {}
-      return window.confirm((supportTransferCopy[currentLang] || supportTransferCopy.es).blocked);
+      return window.confirm((supportTransferCopy[currentLang] || supportTransferCopy.es).blocked) ? permitOneDeparture() : false;
     };
     function restoreHandoff(draft) {
       categoryInput.value = draft.category;
@@ -541,6 +571,7 @@
         }
       }
       draftTouched = Boolean(draft.touched);
+      syncDraftGuard();
     }
     const incomingDraft = readHandoff();
     function partnerDraft(category, field) {
@@ -606,6 +637,7 @@
           } else if (priorMessage) clearGenerated(messageField);
         }
         renderSupportLanguage();
+        syncDraftGuard();
       });
     });
 
@@ -641,7 +673,7 @@ return;
       widget.querySelectorAll(".nx-support-category").forEach(b => b.setAttribute("aria-pressed", String(b.classList.contains("active"))));
       widget.querySelectorAll("[data-support-ui]").forEach((el) => {
         const key = el.getAttribute("data-support-ui");
-        el.textContent = key === "draft_transfer" ? (supportTransferCopy[currentLang] || supportTransferCopy.es).notice
+        el.textContent = key === "draft_transfer" ? (supportTransferCopy[currentLang] || supportTransferCopy.es).notice + " " + (supportDraftNotice[currentLang] || supportDraftNotice.es)
           : (supportPrivacy[currentLang] || supportPrivacy.es)[key] || extra["nx_sp_" + key] || copy[key] || key;
       });
       renderSupportStatus();
@@ -674,6 +706,7 @@ return;
           updateStatus(null);
           writeGenerated(messageField, value, "template", categoryInput.value, index);
           if (canGenerate(subjectField)) writeGenerated(subjectField, value, "template", categoryInput.value, index);
+          syncDraftGuard();
           messageField.focus();
 
         });
