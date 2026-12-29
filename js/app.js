@@ -149,9 +149,26 @@
   templates.sv = ["En av botarna svarar inte på min server.","Jag kan inte konfigurera kontrollpanelen.","Ett kommando fungerar inte som förväntat.","Jag behöver hjälp med att bjuda in en bot till min server."];
   partnerSupportTemplates.sv = {"urban":["Fråga om västar från Urban Studio","Fråga om anpassade fordon","Fråga om kläder och tillbehör","Fråga om skript eller resurser"],"mellis":["Fråga om fordon från Melli’s Store","Fråga om kedjor och smycken","Fråga om katalogens tillbehör","Fråga om tillgänglighet"]};
   const swedishRoute = /^\/sv(?:\/|$)/.test(location.pathname);
-  let currentLang = swedishRoute ? "sv" : (window.nxLocaleNavigation?.initialLanguage || storage.get(LANG_KEY) || storage.get("nyvex-language") || "es");
-  if (!swedishRoute && currentLang === "sv") currentLang = "es";
-  if (!uiText[currentLang] || !(window.translations && window.translations[currentLang])) currentLang = "es";
+  const staticLang = swedishRoute ? "sv" : "es";
+  let requestedLang = swedishRoute ? "sv" : (window.nxLocaleNavigation?.initialLanguage || storage.get(LANG_KEY) || storage.get("nyvex-language") || "es");
+  if (!uiText[requestedLang] || (!swedishRoute && requestedLang === "sv")) requestedLang = staticLang;
+  const catalogAvailable = lang => window.nxCatalogComplete !== false && !!window.translations?.[lang];
+  const missingAtBoot = !catalogAvailable(requestedLang);
+  let currentLang = missingAtBoot ? staticLang : requestedLang;
+  const localeSelectorLabels = {es:"Seleccionar idioma",en:"Select language",pt:"Selecionar idioma",de:"Sprache auswählen",fr:"Choisir la langue",id:"Pilih bahasa",sv:"Välj språk"};
+  function catalogNotice(unavailable) {
+    let notice = document.querySelector(".nx-catalog-notice");
+    if (!unavailable) { notice?.remove(); return; }
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.className = "nx-catalog-notice";
+      notice.setAttribute("role","status");
+      (document.querySelector("main") || document.body).prepend(notice);
+    }
+    notice.textContent = staticLang === "sv"
+      ? "Språket kunde inte läsas in. Din språkinställning har sparats; ladda om när anslutningen fungerar."
+      : "No se pudieron cargar las traducciones. Conservamos tu preferencia de idioma; recarga cuando se restablezca la conexión.";
+  }
 
   function dict() {
     return (window.translations && window.translations[currentLang]) || {};
@@ -166,12 +183,15 @@
     return window.translations || globalThis.translations || {};
   }
 
-  function translatePage(lang) {
+  function translatePage(lang, options = {}) {
     const catalog = getTranslationCatalog();
-    if (!catalog[lang]) lang = "es";
+    if (options.setRequested !== false && uiText[lang]) requestedLang = lang;
+    const available = catalogAvailable(lang);
+    if (!available) lang = staticLang;
     currentLang = lang;
     document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
-    const d = Object.assign({}, catalog.es || {}, catalog[lang] || {});
+    // A failed download must not overwrite the static localized page or preference.
+    const d = available ? Object.assign({}, catalog.es || {}, catalog[lang] || {}) : {};
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
@@ -204,13 +224,20 @@
       el.textContent = lang.toUpperCase();
     });
 
+    document.querySelectorAll("[data-lang-toggle], .lang-btn").forEach(el => {
+      el.setAttribute("aria-label", localeSelectorLabels[lang] + ": " + (langLabels[lang]?.name || lang.toUpperCase()));
+    });
+
     document.querySelectorAll("[data-language]").forEach((el) => {
       el.setAttribute("aria-current", el.getAttribute("data-language") === lang ? "true" : "false");
     });
 
-    storage.set(LANG_KEY, lang);
-    storage.set("nyvex-language", lang);
-    window.nxLocaleNavigation?.markLanguage(lang);
+    if (available && options.remember !== false) {
+      storage.set(LANG_KEY, lang);
+      storage.set("nyvex-language", lang);
+      window.nxLocaleNavigation?.markLanguage(lang);
+    }
+    catalogNotice(!available);
     window.dispatchEvent(new CustomEvent("nekronex:language", { detail: { lang } }));
     try { document.querySelector(".nx-support-widget")?._render?.(); } catch {}
     try { renderPrivacyLinkLanguage(); } catch {}
@@ -794,7 +821,13 @@ return;
     safe("smooth-anchors", setupSmoothAnchors);
     safe("storage notice", setupStorageNotice);
     safe("support-widget", createSupportWidget);
-    safe("translate", () => translatePage(currentLang));
+    safe("translate", () => translatePage(currentLang, {setRequested:false, remember:!missingAtBoot}));
+    if (missingAtBoot && window.nxCatalogReady) {
+      window.nxCatalogReady.then(ok => {
+        if (ok) safe("recovered catalog", () => translatePage(requestedLang, {setRequested:false}));
+        else catalogNotice(true);
+      });
+    }
     window.dispatchEvent(new CustomEvent("nekronex:ready"));
   }
 

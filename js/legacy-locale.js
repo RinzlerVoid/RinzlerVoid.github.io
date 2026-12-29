@@ -101,10 +101,11 @@ Object.assign(window.nxLegacyLocaleStrings, {"Respuestas reutilizables.":{"es":"
   }
   function boot() {
     const routeIsSwedish=/^\/sv(?:\/|$)/.test(location.pathname);
-    const lang=routeIsSwedish ? "sv" : normalize(window.nxLocaleNavigation?.initialLanguage || readLanguage() || document.documentElement.lang);
+    const lang=routeIsSwedish ? "sv" : window.nxCatalogComplete===false ? "es" : normalize(window.nxLocaleNavigation?.initialLanguage || readLanguage() || document.documentElement.lang);
     apply(!routeIsSwedish && lang==="sv" ? "es" : lang);
   }
   window.addEventListener("nekronex:language",event=>apply(event.detail?.lang));
+  window.nxCatalogReady?.then(ok=>{if(ok && standalone) boot();});
   if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot,{once:true});
   else boot();
 })();

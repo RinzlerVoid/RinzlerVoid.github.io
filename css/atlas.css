@@ -353,3 +353,12 @@ body,body.nx-home,body.partner-page,body.nx-premium,body.nx-support-page{backgro
  .atlas-site.nx-home .hero-eyebrow{max-width:100%;gap:6px;font-size:.56rem}
  .atlas-showcase.rift-emblem img{width:76px}
 }
+
+/* R19: leave the short viewport to the scrollable support form. */
+@media(max-height:340px){
+ .atlas-site .nx-support-widget .nx-support-head,
+ .atlas-site .nx-support-widget .nx-support-actions{position:static!important;top:auto!important;bottom:auto!important}
+ .atlas-site .nx-support-widget .nx-support-panel{overscroll-behavior:contain;scroll-padding-block:12px}
+}
+
+.nx-catalog-notice{margin:12px auto;padding:10px 14px;max-width:min(100% - 24px,960px);background:#231a38;color:#f6efff;border:1px solid #705598;border-radius:10px;font-size:.875rem;line-height:1.45}
