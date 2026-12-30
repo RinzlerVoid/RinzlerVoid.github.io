@@ -380,3 +380,8 @@ html:not(.nx-nav-ready) [data-nx-progressive-nav] :is(.nav-links,.mobile-toggle,
 .nx-static-nav-languages{border-top:1px solid #50566b;margin-top:8px;padding-top:8px}
 .nx-static-nav-languages p{margin:4px 10px;font-size:13px;color:#d1d5e0;line-height:1.4}
 @media(max-width:380px){.nx-static-nav summary{font-size:12px;padding:7px 8px}}
+
+/* R24: hide unavailable controls, preserve native contact and full-image links. */
+.portfolio-filters[hidden]{display:none!important}
+#support-contact{scroll-margin-top:100px}
+#support-contact:focus-visible{outline:2px solid #a99aff;outline-offset:4px}

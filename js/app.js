@@ -684,7 +684,22 @@
       }
     }
     launcher.addEventListener("click", () => setOpen(true));
-    document.querySelectorAll("[data-open-support]").forEach(el => el.addEventListener("click", () => setOpen(true)));
+    document.querySelectorAll("[data-open-support]").forEach(el => {
+      // The native fragment link reaches the public support contacts if this module fails.
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-haspopup", "dialog");
+      el.addEventListener("click", event => {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        setOpen(true);
+        if (widget.classList.contains("is-open")) event.preventDefault();
+      });
+      el.addEventListener("keydown", event => {
+        if (event.key === " " && !event.ctrlKey && !event.metaKey && !event.altKey) {
+          event.preventDefault();
+          el.click();
+        }
+      });
+    });
     widget.querySelectorAll("[data-support-close]").forEach((el) => el.addEventListener("click", () => setOpen(false)));
     document.addEventListener("keydown", event => {
       if (!widget.classList.contains("is-open")) return;

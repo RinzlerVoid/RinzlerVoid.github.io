@@ -10,6 +10,7 @@
   };
   galleryCopy.sv = { dialog: 'Förstorad bild', close: 'Stäng bilden', image: 'Förstorad projektbild' };
   function currentLanguage() {
+    if (/^\/sv(?:\/|$)/.test(location.pathname)) return 'sv';
     try {
       const lang = localStorage.getItem('nekronex-language-v3') || localStorage.getItem('nyvex-language') || 'es';
       return galleryCopy[lang] ? lang : 'es';
@@ -35,6 +36,8 @@
         card.hidden = value !== 'todo' && !categories.includes(value);
       });
     }));
+    // Never expose non-functional filter controls when this script is unavailable.
+    browser.querySelectorAll('.portfolio-filters').forEach(group => { group.hidden = false; });
   });
 
   function translateViewer(lang) {
@@ -96,8 +99,21 @@
     currentButton = null;
   }
   document.addEventListener('click', (event) => {
-    const button = event.target.closest('.gallery-image-button');
-    if (button) { event.preventDefault(); openViewer(button); }
+    const button = event.target instanceof Element ? event.target.closest('.gallery-image-button') : null;
+    if (!button || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    openViewer(button);
+    if (viewer && !viewer.hidden) event.preventDefault();
+  });
+  // An enhanced link behaves like the original modal button, including Space.
+  document.querySelectorAll('a.gallery-image-button[href]').forEach(link => {
+    link.setAttribute('role', 'button');
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('keydown', event => {
+      if (event.key === ' ' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault();
+        link.click();
+      }
+    });
   });
   document.addEventListener('keydown', (event) => {
     if (!viewer || viewer.hidden) return;
