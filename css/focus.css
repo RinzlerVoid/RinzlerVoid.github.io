@@ -97,3 +97,9 @@ html:not(:has(head link[href*="/css/style.css"])) body{
  padding-block:0 .85rem;
  overflow-wrap:anywhere;
 }
+
+/* R33: leave a real scrollable safe area below the home footer profile link.
+   The floating support launcher remains available without covering the credit. */
+body.atlas-site.nx-home:has(.nx-support-widget) .site-footer{
+ padding-block-end:calc(88px + env(safe-area-inset-bottom,0px));
+}
