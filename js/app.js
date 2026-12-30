@@ -580,6 +580,11 @@
       updateStatus("invalid");
       invalid[0].focus();
       form.reportValidity();
+      // Native validation can scroll again, including when the field already has focus.
+      requestAnimationFrame(() => {
+        revealSupportFocus();
+        requestAnimationFrame(revealSupportFocus);
+      });
       return false;
     }
     for (const name of draftFields) form.elements[name].addEventListener("input", () => {
@@ -786,7 +791,10 @@
         .map(([key, label]) => [label, String(data.get(key) || "").trim()])
         .filter(([, value]) => value)
         .map(([label, value]) => `${label}: ${value}\n`).join("");
-      const body = encodeURIComponent(`${details}${copy.category}: ${data.get("category")}\n\n${data.get("message")}`);
+      // Keep the internal category ID in the form; the email uses its localized label.
+      const categoryLabel = categoryButtons.find(button => button.dataset.category === data.get("category"))
+        ?.querySelector("[data-support-ui]")?.textContent.trim() || String(data.get("category") || "");
+      const body = encodeURIComponent(`${details}${copy.category}: ${categoryLabel}\n\n${data.get("message")}`);
       window.location.href = `mailto:support@nekronex.com?subject=${subject}&body=${body}`;
     });
 
