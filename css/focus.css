@@ -36,3 +36,24 @@ html:not(:has(head link[href*="/css/style.css"])) body{
 }
 @media(forced-colors:active){html:not(:has(head link[href*="/css/style.css"])) body{background-image:none}}
 @media(max-width:480px){h1,h2,h3,nav a{overflow-wrap:anywhere;min-width:0}}
+
+/* R30: keep long localized headings readable at the narrowest mobile widths.
+   Preserve normal wrapping and the emergency anywhere fallback at smaller widths. */
+@media(max-width:400px){
+ html:lang(fr) h2[data-i18n="page_cta_heading"]{
+  font-size:clamp(28px,9.5vw,36px);text-wrap:balance;
+ }
+ html:lang(de) h3[data-i18n="welcome_feature_join_title"],
+ html:lang(de) body.atlas-site.nx-docs h3[data-i18n="docs_welcome_feature_join_title"]{
+  font-size:clamp(16px,5vw,18px);text-wrap:balance;
+ }
+ html:lang(de) body.atlas-site.nx-docs h2[data-i18n="docs_welcome_features_title"]{
+  font-size:clamp(23px,7.5vw,28px);text-wrap:balance;
+ }
+ html:lang(de) h1:is([data-i18n="nx_legal_center_h0"],[data-i18n="nx_legal_community_h0"]){
+  font-size:clamp(26px,9vw,35.2px);text-wrap:balance;
+ }
+ html:is(:lang(de),:lang(sv)):not(:has(head link[href*="/css/style.css"])) main h1{
+  font-size:clamp(25px,8.5vw,32px);text-wrap:balance;
+ }
+}
