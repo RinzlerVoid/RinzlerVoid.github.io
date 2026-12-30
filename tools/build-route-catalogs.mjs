@@ -15,7 +15,7 @@ for(const f of files){
  const legal=/<script\s+src="\/js\/legal-translations\.js[^"]*"><\/script>/;
  const built=/<script\s+src="\/js\/i18n\/catalog-[a-f0-9]+\.js" data-nx-catalog="(base|full)"(\s+defer)?><\/script>/;
  const old=html.match(built);const original=html.match(source);const defer=old?old[2]:original?.[1];const isFull=old?old[1]==='full':legal.test(html);
- if(!source.test(html)&&!old) {if(legal.test(html))throw Error('Missing base on '+f);const bumped=html.replace(/\/js\/app\.js\?v=[^"]+/g,'/js/app.js?v=20261229-r19').replace(/\/js\/locale-navigation\.js\?v=[^"]+/g,'/js/locale-navigation.js?v=20261229-r19').replace(/\/js\/legacy-locale\.js\?v=[^"]+/g,'/js/legacy-locale.js?v=20261229-r19');if(bumped!==html)fs.writeFileSync(f,bumped);continue;}
+ if(!source.test(html)&&!old) {if(legal.test(html))throw Error('Missing base on '+f);continue;}
  const selected=isFull?full:base;const keys=new Set([...keysFor(html),...dynamic]);
  for(let added=true;added;){added=false;for(const k of [...keys])for(const dict of Object.values(selected))if(typeof dict[k]==='string')for(const inner of keysFor(dict[k]))if(!keys.has(inner)){keys.add(inner);added=true;}}
  const compact={};
@@ -25,9 +25,9 @@ for(const f of files){
  const hash=crypto.createHash('sha256').update(raw).digest('hex').slice(0,16);const file='catalog-'+hash+'.js';fs.writeFileSync(path.join(out,file),raw);
  bundles.add(file);let tag='<script src="/js/i18n/'+file+'" data-nx-catalog="'+(isFull?'full':'base')+'"'+(defer?' defer':'')+'></script>';
  html=html.replace(/<script\s+src="\/js\/catalog-recovery\.js[^\"]*"(?:\s+defer)?><\/script>/g,'');
- const recovery='<script src="/js/catalog-recovery.js?v=20261229-r19"'+(defer?' defer':'')+'></script>';
+ const recovery='<script src="/js/catalog-recovery.js?v=20261229-r23"'+(defer?' defer':'')+'></script>';
  html=old?html.replace(built,tag+recovery):html.replace(source,tag+recovery).replace(legal,'');
- html=html.replace(/\/js\/app\.js\?v=[^"]+/g,'/js/app.js?v=20261229-r19').replace(/\/js\/locale-navigation\.js\?v=[^"]+/g,'/js/locale-navigation.js?v=20261229-r19').replace(/\/js\/legacy-locale\.js\?v=[^"]+/g,'/js/legacy-locale.js?v=20261229-r19');
+
  fs.writeFileSync(f,html);
  results.push({page:path.relative(root,f),bundle:file,keys:keys.size,decoded:Buffer.byteLength(raw)});
 }
