@@ -341,6 +341,11 @@
       if (!target.closest(".lang")) closeAll();
     }, true);
 
+    // Close when keyboard focus leaves the popover, without stealing the new focus.
+    document.addEventListener("focusin", (event) => {
+      if (event.target instanceof Element && !wraps.some(w => w.contains(event.target))) closeAll();
+    });
+
     // Keyboard accessibility.
     wraps.forEach((wrap) => {
       const toggle = wrap.querySelector("[data-lang-toggle], .lang-btn");
@@ -402,6 +407,9 @@
       if (event.target.closest(".nav-menu-group")) return;
       closeDesktopMenus();
     });
+    document.addEventListener("focusin", (event) => {
+      if (event.target instanceof Element) closeDesktopMenus(event.target.closest(".nav-menu-group"));
+    });
   }
 
   function setupMobile() {
@@ -416,7 +424,12 @@
         menu.classList.toggle("open", open);
         menu.classList.toggle("active", open);
         button.setAttribute("aria-expanded", String(open));
-
+        if (open) {
+          // The language toggle is between this trigger and its menu in DOM order.
+          // Move into the opened menu so Tab can traverse its links before it closes.
+          menu.scrollTop = 0;
+          menu.querySelector("a[href]")?.focus({preventScroll:true});
+        }
       });
     });
     document.addEventListener("keydown", (event) => {
@@ -429,6 +442,10 @@
       event.preventDefault();
       closeMobileMenus();
       button.focus({preventScroll:true});
+    });
+    document.addEventListener("focusin", (event) => {
+      const target = event.target;
+      if (target instanceof Element && !target.closest(".mobile-menu, #mobile-menu, .mobile-toggle, #mobile-menu-button")) closeMobileMenus();
     });
     document.querySelectorAll(".mobile-menu a").forEach((link) => {
       link.addEventListener("click", closeMobileMenus);

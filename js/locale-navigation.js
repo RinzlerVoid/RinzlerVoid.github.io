@@ -14,6 +14,14 @@
     const table = document.querySelector(COMPARISON);
     return table ? [Math.round(Math.max(0, table.scrollLeft)), Math.round(Math.max(0, table.scrollTop))] : null;
   };
+  // Only existing public filter identifiers travel between the paired language pages.
+  const validFilter = value => typeof value === "string" && /^[A-Za-z0-9_-]{1,32}$/.test(value);
+  function galleryPosition() {
+    const groups = [...document.querySelectorAll(".portfolio-browser")];
+    if (!groups.length || groups.length > 2) return undefined;
+    const values = groups.map(group => group.querySelector('[data-filter][aria-pressed="true"]')?.dataset.filter);
+    return values.every(validFilter) ? values : undefined;
+  }
   const BLOCKS = "h1,h2,h3,h4,h5,p,li,article,section,dt,dd,summary,figcaption";
   const swedish = path => /^\/sv(?:\/|$)/.test(path);
   const neutralPath = path => path.replace(/^\/sv(?=\/|$)/, "") || "/";
@@ -116,7 +124,9 @@
     if (LOCALES.has(oldLanguage)) markLanguage(oldLanguage);
     const target = destination.pathname + destination.search + destination.hash;
     const item = { l: lang, y: Math.round(scrollY), x: Math.round(scrollX),
-                   a: scrollY > 0 ? sectionPosition() : null, c: comparisonPosition(), u: target, t: Date.now() };
+                   a: scrollY > 0 ? sectionPosition() : null, c: comparisonPosition(),
+                   g: neutralPath(destination.pathname) === neutralPath(location.pathname) ? galleryPosition() : undefined,
+                   u: target, t: Date.now() };
     let stored = false;
     try {
       const data = JSON.stringify(item);
@@ -126,9 +136,9 @@
     if (!stored) {
       // When storage is disabled, use a one-time, same-origin transfer and
       // remove it before the page hydrates. Do not forward the original URL.
-      const { l, y, x, a, c } = item;
+      const { l, y, x, a, c, g } = item;
       destination.search += (destination.search ? "&" : "?") + PARAM + "=" +
-        encodeURIComponent(JSON.stringify({ l, y, x, a, c }));
+        encodeURIComponent(JSON.stringify({ l, y, x, a, c, g }));
     }
     languageNavigation = !noMotion();
     location.assign(destination.href);
@@ -159,6 +169,7 @@
         ![info.x,info.y].every(validScroll)) return null;
     // Optional, bounded coordinates only; old transfers and non-plan pages remain compatible.
     info.c = Array.isArray(info.c) && info.c.length === 2 && info.c.every(validScroll) ? info.c : null;
+    info.g = Array.isArray(info.g) && info.g.length >= 1 && info.g.length <= 2 && info.g.every(validFilter) ? info.g : null;
     // The browser may perform its default fragment scroll after DOMContentLoaded.
     // Restore the original address (without triggering a fragment navigation)
     // only after placing the viewport, leaving auth fragments alone.
@@ -194,8 +205,20 @@
     for (const type of ["wheel", "touchmove", "keydown"]) removeEventListener(type, noteInput);
     if (previousScrollRestoration) history.scrollRestoration = previousScrollRestoration;
   }
+  let filtersRestored = false;
+  function restoreFilters() {
+    if (filtersRestored || !pending.g) return;
+    const groups = [...document.querySelectorAll(".portfolio-browser")];
+    if (groups.length !== pending.g.length || groups.some(group => group.querySelector(".portfolio-filters")?.hidden !== false)) return;
+    filtersRestored = true;
+    groups.forEach((group, index) => {
+      const filter = [...group.querySelectorAll("[data-filter]")].find(button => button.dataset.filter === pending.g[index]);
+      if (filter && filter.getAttribute("aria-pressed") !== "true") filter.click();
+    });
+  }
   function restore() {
     if (complete || moved) return;
+    restoreFilters();
     let y = pending.y;
     const ref = pending.a;
     if (Array.isArray(ref) && ROOTS.includes(ref[0]) && Array.isArray(ref[1]) &&
@@ -218,6 +241,7 @@
     const ref = pending.a;
     let node = Array.isArray(ref) && ROOTS.includes(ref[0]) ? document.querySelector(ref[0]) : null;
     if (node && Array.isArray(ref[1])) for (const n of ref[1]) node = node?.children[n];
+    restoreFilters();
     const anchorReady = !ref || (node?.tagName === ref[2] && node.getBoundingClientRect().height > 0);
     const table = pending.c ? document.querySelector(COMPARISON) : null;
     // In a fast stream pagereveal can occur while the HTML parser is still
