@@ -25,6 +25,20 @@
   const BLOCKS = "h1,h2,h3,h4,h5,p,li,article,section,dt,dd,summary,figcaption";
   const swedish = path => /^\/sv(?:\/|$)/.test(path);
   const neutralPath = path => path.replace(/^\/sv(?=\/|$)/, "") || "/";
+  function pairedNeutralPath() {
+    const current = neutralPath(location.pathname);
+    if (!current.startsWith("/pages/")) return current;
+    // Legacy documents publish their canonical counterpart; pair it with its localized page.
+    // This affects only local display state, never the authorized destination.
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) return current;
+    try {
+      const url = new URL(canonical.href, location.href);
+      if ((url.origin === location.origin || url.origin === "https://nekronex.com") && !url.search && !url.hash)
+        return neutralPath(url.pathname);
+    } catch {}
+    return current;
+  }
   const noMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   let languageNavigation = false;
   let prefetched = false;
@@ -55,7 +69,7 @@
     // speculative requests. One alternate HTML document at most per page.
     if (prefetched || location.search || location.hash || navigator.connection?.saveData ||
         /(^|-)2g$/.test(navigator.connection?.effectiveType || "")) return;
-    const otherPath = swedish(location.pathname) ? neutralPath(location.pathname) : "/sv" + neutralPath(location.pathname);
+    const otherPath = swedish(location.pathname) ? pairedNeutralPath() : "/sv" + pairedNeutralPath();
     const locale = swedish(location.pathname) ? "es" : "sv";
     const alternate = document.querySelector('link[rel="alternate"][hreflang="'+locale+'"]');
     if (!alternate) return;
@@ -125,7 +139,7 @@
     const target = destination.pathname + destination.search + destination.hash;
     const item = { l: lang, y: Math.round(scrollY), x: Math.round(scrollX),
                    a: scrollY > 0 ? sectionPosition() : null, c: comparisonPosition(),
-                   g: neutralPath(destination.pathname) === neutralPath(location.pathname) ? galleryPosition() : undefined,
+                   g: neutralPath(destination.pathname) === pairedNeutralPath() ? galleryPosition() : undefined,
                    u: target, t: Date.now() };
     let stored = false;
     try {
