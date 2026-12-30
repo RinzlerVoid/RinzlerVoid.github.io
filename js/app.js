@@ -246,6 +246,21 @@
     try { document.querySelector(".nx-support-widget")?._render?.(); } catch {}
     try { renderPrivacyLinkLanguage(); } catch {}
   }
+  // Header popovers share one visible interaction surface. Closing a peer
+  // also clears its ARIA state, without moving focus away from the new trigger.
+  function closeDesktopMenus(except = null) {
+    document.querySelectorAll(".nav-menu-group").forEach(group => {
+      if (group === except) return;
+      group.classList.remove("open");
+      group.querySelector(".nav-menu-trigger")?.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  function closeMobileMenus() {
+    document.querySelectorAll(".mobile-menu, #mobile-menu").forEach(menu => menu.classList.remove("open", "active"));
+    document.querySelectorAll(".mobile-toggle, #mobile-menu-button").forEach(button => button.setAttribute("aria-expanded", "false"));
+  }
+
   function setupLanguage() {
     const wraps = [...document.querySelectorAll(".lang")];
     if (!wraps.length) return;
@@ -315,10 +330,11 @@
         const opening = !wrap.classList.contains("open");
         closeAll();
         if (opening) {
+          closeDesktopMenus();
+          closeMobileMenus();
           wrap.classList.add("open");
           toggle.setAttribute("aria-expanded", "true");
-
-}
+        }
         return;
       }
 
@@ -365,7 +381,8 @@
       trigger.addEventListener("click", (event) => {
         event.stopPropagation();
         const open = !group.classList.contains("open");
-        groups.forEach((g) => { if (g !== group) { g.classList.remove("open"); g.querySelector(".nav-menu-trigger")?.setAttribute("aria-expanded", "false"); } });
+        closeDesktopMenus(group);
+        if (open) closeMobileMenus();
         group.classList.toggle("open", open);
         trigger.setAttribute("aria-expanded", String(open));
 
@@ -383,7 +400,7 @@
     });
     document.addEventListener("click", (event) => {
       if (event.target.closest(".nav-menu-group")) return;
-      groups.forEach((group) => { group.classList.remove("open"); group.querySelector(".nav-menu-trigger")?.setAttribute("aria-expanded", "false"); });
+      closeDesktopMenus();
     });
   }
 
@@ -394,6 +411,8 @@
         const menu = document.querySelector(".mobile-menu, #mobile-menu");
         if (!menu) return;
         const open = !menu.classList.contains("open") && !menu.classList.contains("active");
+        if (open) closeDesktopMenus();
+        closeMobileMenus();
         menu.classList.toggle("open", open);
         menu.classList.toggle("active", open);
         button.setAttribute("aria-expanded", String(open));
@@ -408,12 +427,11 @@
       if (!menu || !button || !(menu.classList.contains("open") || menu.classList.contains("active")) ||
           !(menu.contains(document.activeElement) || button === document.activeElement)) return;
       event.preventDefault();
-      menu.classList.remove("open", "active");
-      document.querySelectorAll(".mobile-toggle, #mobile-menu-button").forEach(b => b.setAttribute("aria-expanded", "false"));
+      closeMobileMenus();
       button.focus({preventScroll:true});
     });
     document.querySelectorAll(".mobile-menu a").forEach((link) => {
-      link.addEventListener("click", () => { document.querySelector(".mobile-menu")?.classList.remove("open", "active"); document.querySelectorAll(".mobile-toggle, #mobile-menu-button").forEach((button) => button.setAttribute("aria-expanded", "false")); });
+      link.addEventListener("click", closeMobileMenus);
     });
   }
 

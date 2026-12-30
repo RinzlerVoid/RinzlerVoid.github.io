@@ -213,6 +213,7 @@
     document.body.classList.add("nx-auth-feedback-active");
 
     const page = el("main", `nx-auth-feedback ${success ? "is-success" : "is-error"}`);
+    page.tabIndex = -1;
     page.setAttribute("aria-live", "polite");
     page.setAttribute("aria-label", "NEKRONEX Social");
 
@@ -318,15 +319,24 @@
 
     shell.append(header, content, progress, footer);
     page.appendChild(shell);
-    // Hide the underlying site's landmarks and interactive controls from assistive technology.
+    // The feedback page replaces the underlying site, including its standalone
+    // skip link. Hidden/inert siblings cannot be reached by pointer or keyboard.
     for (const node of document.body.children) {
-      if (["HEADER", "MAIN", "FOOTER"].includes(node.tagName)) node.hidden = true;
+      if (["SCRIPT", "STYLE", "LINK"].includes(node.tagName)) continue;
+      node.hidden = true;
+      node.inert = true;
     }
     document.body.appendChild(page);
 
     function render(language) {
       const lang = LANGUAGES.includes(language) ? language : "es";
       const selected = MESSAGES[lang];
+      const home = lang === "sv" ? "/sv/" : "/";
+      // Swedish has its own canonical route. Both return controls follow the
+      // selected language, never the discarded callback query or fragment.
+      brand.href = home;
+      action.href = home;
+      brand.setAttribute("aria-label", selected[success ? "successAction" : "errorAction"]);
       document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
       document.title = `NEKRONEX Social · ${selected[success ? "successTitle" : "errorTitle"]}`;
       languageSelect.value = lang;
@@ -346,6 +356,7 @@
       render(event.detail?.lang || getLanguage());
     });
     render(getLanguage());
+    page.focus({preventScroll:true});
   }
 
   if (document.readyState === "loading") {
