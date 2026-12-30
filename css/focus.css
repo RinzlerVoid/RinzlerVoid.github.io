@@ -57,3 +57,30 @@ html:not(:has(head link[href*="/css/style.css"])) body{
   font-size:clamp(25px,8.5vw,32px);text-wrap:balance;
  }
 }
+
+/* R31: keep the language popover reachable in short landscape windows.
+   The open menu sits above the closed, floating support launcher. */
+@media(max-height:440px){
+ .atlas-site .lang-menu.nx-language-menu{
+  max-block-size:calc(100vh - 88px);
+  max-block-size:calc(100dvh - 88px);
+  overflow-y:auto;overscroll-behavior-y:contain;scroll-padding-block:6px;
+ }
+ body.atlas-site:has(.lang.open) .site-header{z-index:2147482500}
+}
+
+/* Reserve a full row for collaborator copy before placing the two actions. */
+@media(min-width:621px) and (max-width:850px){
+ .atlas-site .partner-contact-box{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;gap:14px 16px;
+ }
+ .atlas-site .partner-contact-box>div{grid-column:1/-1;min-width:0}
+ .atlas-site .partner-contact-box>.button{
+  min-width:0;width:100%;justify-content:center;text-align:center;
+  white-space:normal;overflow-wrap:anywhere;
+ }
+}
+@media(min-width:641px) and (max-width:850px){
+ html:lang(en) h2[data-i18n="nx_sp_faq_heading"]{font-size:clamp(22px,3.4vw,26px);text-wrap:balance}
+}
