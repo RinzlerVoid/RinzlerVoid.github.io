@@ -700,6 +700,29 @@
         (previousFocus?.isConnected && previousFocus !== document.body ? previousFocus : launcher).focus({preventScroll:true});
       }
     }
+    // Native focus scrolling does not account for overlapping sticky bars.
+    // Keep the focused form control inside the unobscured panel viewport.
+    const supportHead = panel.querySelector(".nx-support-head");
+    const supportActions = panel.querySelector(".nx-support-actions");
+    function revealSupportFocus() {
+      const target = document.activeElement;
+      if (!widget.classList.contains("is-open") || !target || !panel.contains(target)
+        || supportHead.contains(target) || supportActions.contains(target)) return;
+      const box = panel.getBoundingClientRect();
+      const head = supportHead.getBoundingClientRect();
+      const actions = supportActions.getBoundingClientRect();
+      const stickyHead = getComputedStyle(supportHead).position === "sticky";
+      const stickyActions = getComputedStyle(supportActions).position === "sticky";
+      const top = Math.max(box.top + panel.clientTop, stickyHead ? head.bottom : box.top) + 6;
+      const bottom = Math.min(box.top + panel.clientTop + panel.clientHeight,
+        stickyActions ? actions.top : box.bottom) - 6;
+      if (bottom <= top) return;
+      const rect = target.getBoundingClientRect();
+      const delta = rect.height > bottom - top || rect.top < top
+        ? rect.top - top : rect.bottom > bottom ? rect.bottom - bottom : 0;
+      if (Math.abs(delta) > 0.5) panel.scrollBy({ top: delta, behavior: "instant" });
+    }
+    panel.addEventListener("focusin", () => requestAnimationFrame(revealSupportFocus));
     launcher.addEventListener("click", () => setOpen(true));
     document.querySelectorAll("[data-open-support]").forEach(el => {
       // The native fragment link reaches the public support contacts if this module fails.
