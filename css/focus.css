@@ -103,3 +103,18 @@ html:not(:has(head link[href*="/css/style.css"])) body{
 body.atlas-site.nx-home:has(.nx-support-widget) .site-footer{
  padding-block-end:calc(88px + env(safe-area-inset-bottom,0px));
 }
+
+/* R34: in short windows, align the final product card's heading rather than
+   leaving its internal top padding below the viewport after a fragment jump. */
+@media(max-height:360px){
+ .atlas-site.nx-product .cta.nova-content-section[id^="nx-section-"]{
+  scroll-margin-top:-56px;
+ }
+}
+
+/* At very narrow, very short sizes, leave room for multi-line localized titles. */
+@media(max-height:260px) and (max-width:360px){
+ .atlas-site.nx-product .cta.nova-content-section[id^="nx-section-"]{
+  scroll-margin-top:-86px;
+ }
+}
