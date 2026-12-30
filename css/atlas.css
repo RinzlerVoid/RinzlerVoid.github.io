@@ -365,3 +365,18 @@ body,body.nx-home,body.partner-page,body.nx-premium,body.nx-support-page{backgro
 
 /* R20: invalid support fields remain visibly identifiable. */
 .nx-support-panel .nx-support-fields [aria-invalid="true"]{border-color:#fca5a5;outline:1px solid #fca5a5;outline-offset:1px}
+
+/* R22: native navigation remains available until all enhanced header controls initialise. */
+html:not(.nx-nav-ready) [data-nx-progressive-nav] :is(.nav-links,.mobile-toggle,.lang,.mobile-menu,.cta-nav){display:none!important}
+.nx-nav-ready [data-nx-progressive-nav] .nx-static-nav,
+[data-nx-progressive-nav] .nx-static-nav[hidden]{display:none!important}
+[data-nx-progressive-nav] .nx-static-nav{position:relative;margin-inline-start:auto;color:inherit;min-width:0}
+.nx-static-nav summary{cursor:pointer;white-space:nowrap;padding:8px 12px;border:1px solid #50566b;border-radius:10px;font-weight:600;font-size:14px}
+.nx-static-nav summary:focus-visible,.nx-static-nav a:focus-visible{outline:2px solid #a99aff;outline-offset:3px}
+.nx-static-nav-panel{position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:100;width:min(340px,calc(100vw - 32px));max-height:min(65vh,520px);max-height:min(65dvh,520px);overflow:auto;overscroll-behavior:contain;background:#141821;color:#f0f2f8;border:1px solid #50566b;border-radius:12px;padding:10px;box-shadow:0 12px 32px #0008}
+.nx-static-nav:not([open]) .nx-static-nav-panel{display:none}
+.nx-static-nav-panel a{display:block;padding:8px 10px;color:inherit;line-height:1.35;overflow-wrap:anywhere;border-radius:6px;text-decoration:none}
+.nx-static-nav-panel a:hover,.nx-static-nav-panel a:focus-visible{background:#252b3a}
+.nx-static-nav-languages{border-top:1px solid #50566b;margin-top:8px;padding-top:8px}
+.nx-static-nav-languages p{margin:4px 10px;font-size:13px;color:#d1d5e0;line-height:1.4}
+@media(max-width:380px){.nx-static-nav summary{font-size:12px;padding:7px 8px}}

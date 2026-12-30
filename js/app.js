@@ -858,18 +858,23 @@
     // module (say, the cookie panel or support widget) can never block
     // translatePage() from running — that's what was leaving the
     // language flag and other data-i18n text un-translated.
-    const safe = (name, fn) => { try { fn(); } catch (err) { console.error(`[NekroApp] "${name}" failed, continuing:`, err); } };
+    const safe = (name, fn) => { try { fn(); return true; } catch (err) { console.error(`[NekroApp] "${name}" failed, continuing:`, err); } };
     safe("error locale navigation", () => {
       if (!swedishRoute || document.body.dataset.prism !== "error") return;
       document.querySelectorAll('a[href^="/"]').forEach(link => {
+        if (link.hasAttribute("data-nx-static-locale")) return;
         const href = link.getAttribute("href");
         if (href && !href.startsWith("//") && !/^\/sv(?:\/|$)/.test(href))
           link.setAttribute("href", "/sv" + href);
       });
     });
-    safe("language", setupLanguage);
-    safe("nav-menus", setupNavMenus);
-    safe("mobile", setupMobile);
+    const languageReady = safe("language", setupLanguage);
+    const menusReady = safe("nav-menus", setupNavMenus);
+    const mobileReady = safe("mobile", setupMobile);
+    if (languageReady && menusReady && mobileReady) {
+      document.documentElement.classList.add("nx-nav-ready");
+      document.querySelectorAll(".nx-static-nav").forEach(nav => { nav.hidden = true; });
+    }
     safe("faq", setupFaq);
     safe("portal-lights", setupPortalLights);
     safe("smooth-anchors", setupSmoothAnchors);
