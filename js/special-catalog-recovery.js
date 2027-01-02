@@ -3,7 +3,7 @@
   if (window.nxSpecialCatalogReady) return;
   const required = [
     { key: "partner", selector: 'script[src^="/js/partner/partner-"]', loaded: () => window.nxPartnerCatalogLoaded === true, starting: () => window.nxPartnerCatalogStarting === true, url: "/js/partner-translations.js?v=20261229-r26-source" },
-    { key: "legacy", selector: 'script[src^="/js/legacy/legacy-"]', loaded: () => window.nxLegacyCatalogLoaded === true, starting: () => window.nxLegacyCatalogStarting === true, url: "/js/legacy-locale.js?v=20261229-r26-source" }
+    { key: "legacy", selector: 'script[src^="/js/legacy/legacy-"]', loaded: () => window.nxLegacyCatalogLoaded === true, starting: () => window.nxLegacyCatalogStarting === true, url: "/js/legacy-locale.js?v=20270102-guard-r36-source" }
   ].filter(item => document.querySelector(item.selector));
   const notices = {
     es: "No se pudieron cargar algunos textos traducidos. Recarga la página cuando se restablezca la conexión.",

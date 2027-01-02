@@ -43,7 +43,7 @@ results=[];legacyurls=set()
 for p,s in contents.items():
  if not ltag.search(s):continue
  # Include a tiny fixed-source recovery loader immediately after the compact legacy script.
- recovery='<script src="/js/special-catalog-recovery.js?v=20261229-r26" defer></script>'
+ recovery='<script src="/js/special-catalog-recovery.js?v=20270102-guard-r36" defer></script>'
  if '/js/special-catalog-recovery.js' not in s:
   s,n=re.subn(r'(<script\b[^>]*src="/js/(?:legacy-locale\.js\?v=[^"]+|legacy/legacy-[a-f0-9]+\.js)"[^>]*></script>)',lambda m:m[1]+recovery,s,count=1)
   assert n==1,p

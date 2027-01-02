@@ -24,7 +24,7 @@
   }
   window.nxCatalogReady = (async () => {
     // No extra downloads in normal operation. Keep both fallback URLs fixed and same-origin.
-    if (!valid() && !await load("/js/translations.js?v=20261229-r23-source")) return false;
+    if (!valid() && !await load("/js/translations.js?v=20270102-guard-r36-source")) return false;
     if (full && !await load("/js/legal-translations.js?v=20261229-r19-source")) return false;
     window.nxCatalogComplete = valid();
     return window.nxCatalogComplete;

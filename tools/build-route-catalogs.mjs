@@ -25,7 +25,7 @@ for(const f of files){
  const hash=crypto.createHash('sha256').update(raw).digest('hex').slice(0,16);const file='catalog-'+hash+'.js';fs.writeFileSync(path.join(out,file),raw);
  bundles.add(file);let tag='<script src="/js/i18n/'+file+'" data-nx-catalog="'+(isFull?'full':'base')+'"'+(defer?' defer':'')+'></script>';
  html=html.replace(/<script\s+src="\/js\/catalog-recovery\.js[^\"]*"(?:\s+defer)?><\/script>/g,'');
- const recovery='<script src="/js/catalog-recovery.js?v=20261229-r23"'+(defer?' defer':'')+'></script>';
+ const recovery='<script src="/js/catalog-recovery.js?v=20270102-guard-r36"'+(defer?' defer':'')+'></script>';
  html=old?html.replace(built,tag+recovery):html.replace(source,tag+recovery).replace(legal,'');
 
  fs.writeFileSync(f,html);
